@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест: Птицы</title>
+    <style>
+        body { font-family: system-ui, sans-serif; background: #121212; color: #fff; margin: 0; padding: 20px; display: flex; justify-content: center; }
+        #app { width: 100%; max-width: 600px; }
+        .card { background: #1e1e1e; border-radius: 12px; padding: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.5); }
+        h1, h2 { margin-top: 0; text-align: center; }
+        .filter-box { margin-bottom: 20px; text-align: center; }
+        select { padding: 10px; border-radius: 8px; background: #2c2c2c; color: #fff; border: 1px solid #444; font-size: 16px; width: 100%; max-width: 300px; }
+        .btn { display: block; width: 100%; padding: 15px; margin-bottom: 10px; background: #007bff; color: white; border: none; border-radius: 8px; font-size: 16px; cursor: pointer; text-align: center; text-decoration: none; }
+        .btn:hover { background: #0056b3; }
+        .btn.secondary { background: #333; }
+        .btn.secondary:hover { background: #444; }
+        .photo-container { width: 100%; height: 300px; background: #000; border-radius: 8px; margin-bottom: 15px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+        .photo-container img { max-width: 100%; max-height: 100%; object-fit: contain; }
+        .options { display: grid; gap: 10px; }
+        .option { padding: 15px; background: #2c2c2c; border: 2px solid #444; border-radius: 8px; cursor: pointer; font-size: 16px; text-align: left; color: #fff; transition: 0.2s; }
+        .option:hover { background: #3a3a3a; }
+        .option.correct { background: #1e5a2e; border-color: #2ecc71; }
+        .option.wrong { background: #5a1e1e; border-color: #e74c3c; }
+        .stats { text-align: center; margin-bottom: 15px; font-size: 14px; color: #aaa; }
+        .transcription { margin-top: 15px; padding: 15px; background: #2c2c2c; border-radius: 8px; text-align: center; display: none; }
+        .transcription strong { color: #2ecc71; font-size: 18px; }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <div class="card" id="menu-screen">
+            <h1>Орнитофауна</h1>
+            <div class="filter-box">
+                <label for="family-filter">Фильтр по семейству:</label><br><br>
+                <select id="family-filter">
+                    <option value="all">Все птицы (77)</option>
+                </select>
+            </div>
+            <button class="btn" onclick="startTest('ru')">Тренировка (Русские названия)</button>
+            <button class="btn" onclick="startTest('latin')">Тренировка (Латынь)</button>
+            <button class="btn secondary" onclick="startTest('mixed')">Смешанный экзамен</button>
+            <button class="btn secondary" onclick="startReview()" style="background: #d35400;">Работа над ошибками (<span id="mistakes-count">0</span>)</button>
+            <div style="text-align: center; margin-top: 20px; font-size: 12px; color: #666;">
+                Прогресс сохраняется автоматически в вашем браузере.
+                <br><a href="#" onclick="resetProgress()" style="color: #e74c3c;">Сбросить прогресс</a>
+            </div>
+        </div>
+
+        <div class="card" id="test-screen" style="display: none;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                <button onclick="if(confirm('Выйти в главное меню? Текущий прогресс теста сбросится, но статистика ошибок сохранится.')) location.reload()" style="background: #444; color: white; border: none; padding: 8px 16px; border-radius: 8px; cursor: pointer; font-size: 14px; transition: 0.2s;">← В меню</button>
+                <div class="stats" id="progress-bar" style="margin-bottom: 0; text-align: right;"></div>
+            </div>
+            <div class="photo-container">
+                <img id="bird-photo" src="" alt="Птица">
+            </div>
+            <div class="options" id="options-container"></div>
+            <div class="transcription" id="transcription-box"></div>
+        </div>
+
+        <div class="card" id="result-screen" style="display: none;">
+            <h2>Результат</h2>
+            <p id="result-text" style="text-align: center; font-size: 18px;"></p>
+            <button class="btn" onclick="location.reload()">В главное меню</button>
+        </div>
+    </div>
+
+    <script src="birds.js"></script>
+    <script>
+        const BIRDS = window.BIRDS || [];
+        let currentTestBirds = [];
+        let currentIndex = 0;
+        let score = 0;
+        let mode = 'ru';
+        let isReviewMode = false;
+        let answered = false;
+
+        let progress = JSON.parse(localStorage.getItem('birdProgress')) || {};
+        
+        function saveProgress() {
+            localStorage.setItem('birdProgress', JSON.stringify(progress));
+            updateMenuStats();
+        }
+
+        function updateMenuStats() {
+            let mistakes = 0;
+            for (let id in progress) {
+                if (progress[id].inMistakes) mistakes++;
+            }
+            document.getElementById('mistakes-count').innerText = mistakes;
+        }
+
+        function initMenu() {
+            const families = [...new Set(BIRDS.map(b => b.family))].sort();
+            const filter = document.getElementById('family-filter');
+            families.forEach(f => {
+                let opt = document.createElement('option');
+                opt.value = f;
+                opt.innerText = f;
+                filter.appendChild(opt);
+            });
+            updateMenuStats();
+        }
+
+        function getFilteredBirds() {
+            const family = document.getElementById('family-filter').value;
+            return family === 'all' ? BIRDS : BIRDS.filter(b => b.family === family);
+        }
+
+        function startTest(selectedMode) {
+            mode = selectedMode;
+            isReviewMode = false;
+            currentTestBirds = [...getFilteredBirds()].sort(() => Math.random() - 0.5);
+            currentIndex = 0;
+            score = 0;
+            document.getElementById('menu-screen').style.display = 'none';
+            document.getElementById('test-screen').style.display = 'block';
+            showQuestion();
+        }
+
+        function startReview() {
+            isReviewMode = true;
+            currentTestBirds = BIRDS.filter(b => progress[b.id] && progress[b.id].inMistakes);
+            if (currentTestBirds.length === 0) {
+                alert("Пока нет птиц с ошибками! Сначала пройдите тренировку.");
+                return;
+            }
+            currentTestBirds = currentTestBirds.sort(() => Math.random() - 0.5);
+            currentIndex = 0;
+            score = 0;
+            mode = 'mixed';
+            document.getElementById('menu-screen').style.display = 'none';
+            document.getElementById('test-screen').style.display = 'block';
+            showQuestion();
+        }
+
+        function showQuestion() {
+            if (currentIndex >= currentTestBirds.length) {
+                showResult();
+                return;
+            }
+
+            answered = false;
+            const bird = currentTestBirds[currentIndex];
+            document.getElementById('progress-bar').innerText = `Вопрос ${currentIndex + 1} из ${currentTestBirds.length} | Правильно: ${score}`;
+            
+            const img = document.getElementById('bird-photo');
+            img.src = bird.photo;
+            img.onerror = function() { this.src = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><rect width="200" height="200" fill="%23333"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="%23ff5555" font-size="16">Фото не найдено</text></svg>'; };
+
+            let askLatin = mode === 'latin' || (mode === 'mixed' && Math.random() > 0.5);
+            let correctAnswer = askLatin ? bird.latin : bird.ru;
+
+            let options = [correctAnswer];
+            let pool = BIRDS.filter(b => b.id !== bird.id);
+            
+            while (options.length < 4 && pool.length > 0) {
+                let randBird = pool.splice(Math.floor(Math.random() * pool.length), 1)[0];
+                let randAnswer = askLatin ? randBird.latin : randBird.ru;
+                if (!options.includes(randAnswer)) options.push(randAnswer);
+            }
+            options.sort(() => Math.random() - 0.5);
+
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+            document.getElementById('transcription-box').style.display = 'none';
+
+            options.forEach(opt => {
+                let btn = document.createElement('button');
+                btn.className = 'option';
+                btn.innerText = opt;
+                btn.onclick = () => checkAnswer(btn, opt, correctAnswer, bird);
+                container.appendChild(btn);
+            });
+        }
+
+                        function checkAnswer(btn, selected, correct, bird) {
+            if (answered) return;
+            answered = true;
+
+            const buttons = document.querySelectorAll('.option');
+            buttons.forEach(b => {
+                if (b.innerText === correct) b.classList.add('correct');
+                b.style.pointerEvents = 'none';
+            });
+
+            if (!progress[bird.id]) progress[bird.id] = { correct: 0, wrong: 0, inMistakes: false, reviewStreak: 0 };
+
+            if (selected === correct) {
+                score++;
+                btn.classList.add('correct');
+                progress[bird.id].correct++;
+                
+                if (isReviewMode) {
+                    progress[bird.id].reviewStreak = (progress[bird.id].reviewStreak || 0) + 1;
+                    if (progress[bird.id].reviewStreak >= 2) {
+                        progress[bird.id].inMistakes = false;
+                        progress[bird.id].reviewStreak = 0;
+                    }
+                }
+                saveProgress();
+
+                // Если ответ ВЕРНЫЙ — автоматически летим дальше через 1 секунду
+                setTimeout(() => {
+                    currentIndex++;
+                    showQuestion();
+                }, 1000);
+
+            } else {
+                btn.classList.add('wrong');
+                progress[bird.id].wrong++;
+                progress[bird.id].inMistakes = true;
+                progress[bird.id].reviewStreak = 0;
+                
+                // Если ответ НЕВЕРНЫЙ — показываем текст и кнопку "Дальше"
+                const transBox = document.getElementById('transcription-box');
+                transBox.style.display = 'block';
+                transBox.innerHTML = `Правильный ответ: <strong>${bird.ru}</strong><br><i>${bird.latin}</i>
+                <br><br><span style="color:#e74c3c; font-size:14px; font-weight:bold;">+2 дополнительных вопроса добавлено в конец теста!</span>
+                <br><button class="btn" style="margin-top: 15px; background: #007bff;" onclick="nextQuestionManual()">Дальше →</button>`;
+
+                let mistakePool = BIRDS.filter(b => progress[b.id] && progress[b.id].inMistakes);
+                if (mistakePool.length === 0) mistakePool = [bird];
+
+                let extraBird1 = mistakePool[Math.floor(Math.random() * mistakePool.length)];
+                let extraBird2 = mistakePool[Math.floor(Math.random() * mistakePool.length)];
+
+                currentTestBirds.push(extraBird1);
+                currentTestBirds.push(extraBird2);
+                
+                saveProgress();
+            }
+        }
+
+        // Новая функция для кнопки ручного перехода
+        function nextQuestionManual() {
+            currentIndex++;
+            showQuestion();
+        }
+        function showResult() {
+            document.getElementById('test-screen').style.display = 'none';
+            document.getElementById('result-screen').style.display = 'block';
+            document.getElementById('result-text').innerText = `Вы ответили правильно на ${score} из ${currentTestBirds.length} вопросов.`;
+        }
+
+        function resetProgress() {
+            if(confirm("Вы уверены, что хотите сбросить весь прогресс?")) {
+                progress = {};
+                saveProgress();
+                alert("Прогресс сброшен.");
+            }
+        }
+
+        if (BIRDS.length === 0) {
+            document.getElementById('menu-screen').innerHTML = '<h1 style="color:red">Ошибка: birds.js не загружен или пуст!</h1><p>Убедитесь, что файл birds.js лежит в той же папке.</p>';
+        } else {
+            initMenu();
+        }
+    </script>
+</body>
+</html>
