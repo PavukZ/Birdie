@@ -1,31 +1,23 @@
 {
-  "name": "Птушки",
-  "short_name": "Птушки",
+  "name": "Тест: Птицы",
+  "short_name": "Птицы",
   "description": "Приложение для изучения птиц на русском и латыни",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#121212",
   "theme_color": "#007bff",
-  "orientation": "portrait",
-    "icons": [
+  "icons": [
     {
-      "src": "icon-192.png",
+      "src": "https://raw.githubusercontent.com/technyon/nuki_hub/master/icon/icon-192x192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icon-512.png",
+      "src": "https://raw.githubusercontent.com/dvb-projekt/dvb-WarpPool/main/ui/static/icons/icon-512x512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
-    }
-  ]
-  "screenshots": [
-    {
-      "src": "https://picsum.photos/1080/1920",
-      "sizes": "1080x1920",
-      "type": "image/png"
     }
   ]
 }
