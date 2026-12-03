@@ -1,6 +1,6 @@
 {
-  "name": "Тест: Птицы",
-  "short_name": "Птицы",
+  "name": "Птушки",
+  "short_name": "Птушки",
   "description": "Приложение для изучения птиц на русском и латыни",
   "start_url": "./index.html",
   "display": "standalone",
