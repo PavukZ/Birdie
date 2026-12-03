@@ -8,13 +8,13 @@
   "theme_color": "#007bff",
   "icons": [
     {
-      "src": "https://raw.githubusercontent.com/technyon/nuki_hub/master/icon/icon-192x192.png",
+      "src": "https://placehold.co/192x192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "https://raw.githubusercontent.com/dvb-projekt/dvb-WarpPool/main/ui/static/icons/icon-512x512.png",
+      "src": "https://placehold.co/512x512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
