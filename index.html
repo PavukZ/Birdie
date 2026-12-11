@@ -16,84 +16,33 @@
 
     <style>
         :root {
-            --bg: #0a0d12;
-            --bg-elev: #12161d;
-            --card-bg: #161b24;
-            --card-bg-2: #1b2230;
-            --border: rgba(255, 255, 255, 0.06);
-            --border-strong: rgba(255, 255, 255, 0.12);
-            --text: #f4f6fa;
-            --text-dim: #9aa3b2;
-            --text-mute: #6b7280;
-
-            --emerald: #10b981;
-            --emerald-deep: #059669;
-            --emerald-glow: rgba(16, 185, 129, 0.35);
-
-            --gold: #f59e0b;
-            --gold-deep: #d97706;
-
-            --sapphire: #3b82f6;
-            --sapphire-deep: #1d4ed8;
-
-            --correct: #10b981;
-            --correct-bg: linear-gradient(135deg, #065f46 0%, #10b981 100%);
-            --wrong: #ef4444;
-            --wrong-bg: linear-gradient(135deg, #7f1d1d 0%, #ef4444 100%);
-
-            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
-            --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.4);
-            --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.55);
-            --shadow-glow: 0 0 40px rgba(16, 185, 129, 0.25);
+            --bg: #0a0d12; --bg-elev: #12161d; --card-bg: #161b24; --card-bg-2: #1b2230;
+            --border: rgba(255, 255, 255, 0.06); --border-strong: rgba(255, 255, 255, 0.12);
+            --text: #f4f6fa; --text-dim: #9aa3b2; --text-mute: #6b7280;
+            --emerald: #10b981; --emerald-deep: #059669; --emerald-glow: rgba(16, 185, 129, 0.35);
+            --gold: #f59e0b; --gold-deep: #d97706; --sapphire: #3b82f6; --sapphire-deep: #1d4ed8;
+            --correct: #10b981; --correct-bg: linear-gradient(135deg, #065f46 0%, #10b981 100%);
+            --wrong: #ef4444; --wrong-bg: linear-gradient(135deg, #7f1d1d 0%, #ef4444 100%);
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3); --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.4);
+            --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.55); --shadow-glow: 0 0 40px rgba(16, 185, 129, 0.25);
         }
 
         * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-
-        html, body {
-            background: var(--bg); color: var(--text); margin: 0; padding: 0;
-            font-family: 'Manrope', system-ui, -apple-system, sans-serif;
-            font-weight: 500; letter-spacing: -0.01em;
-            -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
-        }
-
-        body {
-            background:
-                radial-gradient(1200px 600px at 10% -10%, rgba(16, 185, 129, 0.08), transparent 60%),
-                radial-gradient(900px 500px at 110% 10%, rgba(59, 130, 246, 0.06), transparent 60%),
-                var(--bg);
-            min-height: 100vh;
-        }
+        html, body { background: var(--bg); color: var(--text); margin: 0; padding: 0; font-family: 'Manrope', system-ui, -apple-system, sans-serif; font-weight: 500; letter-spacing: -0.01em; -webkit-font-smoothing: antialiased; }
+        body { background: radial-gradient(1200px 600px at 10% -10%, rgba(16, 185, 129, 0.08), transparent 60%), radial-gradient(900px 500px at 110% 10%, rgba(59, 130, 246, 0.06), transparent 60%), var(--bg); min-height: 100vh; }
 
         #app { width: 100%; max-width: 600px; margin: 0 auto; padding: 20px 16px 40px; display: flex; flex-direction: column; min-height: 100vh; position: relative; }
-
         .screen { display: none; flex-direction: column; width: 100%; }
         .screen.active { display: flex; }
 
-        h1 {
-            font-family: 'Manrope', sans-serif; font-weight: 850; font-size: 40px; line-height: 1.05;
-            margin: 12px 0 6px; text-align: center;
-            background: linear-gradient(135deg, #f4f6fa 0%, #10b981 60%, #f59e0b 100%);
-            -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
-            letter-spacing: -0.03em;
-        }
+        h1 { font-family: 'Manrope', sans-serif; font-weight: 850; font-size: 40px; line-height: 1.05; margin: 12px 0 6px; text-align: center; background: linear-gradient(135deg, #f4f6fa 0%, #10b981 60%, #f59e0b 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: -0.03em; }
         h1::after { content: ""; display: block; width: 60px; height: 2px; margin: 14px auto 0; background: linear-gradient(90deg, transparent, var(--emerald), transparent); border-radius: 2px; }
         .subtitle { text-align: center; color: var(--text-dim); font-size: 13px; margin: 0 0 28px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
         h2 { font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 22px; margin: 0; letter-spacing: -0.02em; }
 
-        .menu-card {
-            background: linear-gradient(180deg, var(--card-bg-2) 0%, var(--card-bg) 100%);
-            border: 1px solid var(--border); border-radius: 24px; padding: 22px;
-            box-shadow: var(--shadow-md); display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px;
-        }
+        .menu-card { background: linear-gradient(180deg, var(--card-bg-2) 0%, var(--card-bg) 100%); border: 1px solid var(--border); border-radius: 24px; padding: 22px; box-shadow: var(--shadow-md); display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; }
 
-        .btn {
-            display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%;
-            padding: 16px 20px; background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
-            color: var(--text); border: 1px solid var(--border-strong); border-radius: 16px;
-            font-size: 15px; font-weight: 600; font-family: inherit; cursor: pointer;
-            text-align: center; text-decoration: none; transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-            letter-spacing: -0.01em;
-        }
+        .btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 16px 20px; background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); color: var(--text); border: 1px solid var(--border-strong); border-radius: 16px; font-size: 15px; font-weight: 600; font-family: inherit; cursor: pointer; text-align: center; text-decoration: none; transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1); letter-spacing: -0.01em; }
         .btn:active { transform: scale(0.97); }
         .btn.primary { background: linear-gradient(135deg, var(--emerald) 0%, var(--emerald-deep) 100%); border-color: rgba(16, 185, 129, 0.3); color: #fff; box-shadow: 0 8px 20px rgba(16, 185, 129, 0.25); }
         .btn.gold { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); border-color: rgba(245, 158, 11, 0.3); color: #1a1206; box-shadow: 0 8px 20px rgba(245, 158, 11, 0.25); font-weight: 700; }
@@ -116,7 +65,6 @@
         .option.wrong { background: var(--wrong-bg); border-color: var(--wrong); color: #fff; animation: shake 0.5s; }
         @keyframes shake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-8px); } 40% { transform: translateX(8px); } 60% { transform: translateX(-6px); } 80% { transform: translateX(6px); } }
 
-        /* ============ ГЛОССАРИЙ ============ */
         .glossary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding-bottom: 20px; align-content: start; }
         .mini-card { display: flex; flex-direction: column; border-radius: 18px; overflow: hidden; cursor: pointer; background: var(--card-bg); width: 100%; box-shadow: var(--shadow-sm); border: 1px solid var(--border); transition: all 0.3s; position: relative; aspect-ratio: 3 / 4; }
         .mini-card:hover { transform: translateY(-4px) scale(1.02); box-shadow: var(--shadow-lg); border-color: var(--emerald); }
@@ -127,7 +75,6 @@
         .mini-card-info { position: absolute; left: 0; right: 0; bottom: 0; padding: 30px 12px 14px; background: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.4) 30%, rgba(0,0,0,0.85) 100%); display: flex; align-items: flex-end; justify-content: center; text-align: center; }
         .mini-card-title { font-weight: 700; font-size: 14px; line-height: 1.2; color: #fff; text-shadow: 0 2px 8px rgba(0,0,0,0.6); }
 
-        /* ============ АНКЕТА ============ */
         .full-card-container { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; width: 100%; height: calc(100vh - 100px); border-radius: 20px; gap: 14px; scroll-behavior: smooth; }
         .full-card-container::-webkit-scrollbar { display: none; }
         .full-card { position: relative; flex: 0 0 100%; scroll-snap-align: center; background: var(--card-bg); border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; border: 1px solid var(--border); box-shadow: var(--shadow-md); }
@@ -136,28 +83,8 @@
         .full-card-img-wrapper::before { content: ""; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-size: cover; background-position: center; filter: blur(25px) brightness(0.5) saturate(1.3); transform: scale(1.15); z-index: 1; }
         .full-card-img-wrapper img { position: relative; z-index: 3; width: 100%; height: 100%; object-fit: contain; padding: 10px; }
 
-        /* БЕЙДЖ КРАСНОЙ КНИГИ (Компактный) */
-        .kk-container {
-            position: absolute;
-            bottom: 8px; /* Опущен ниже, чтобы наезжать на фото */
-            right: 12px;
-            z-index: 10;
-            display: flex;
-            align-items: flex-end;
-            gap: 1px; /* Стрелка почти вплотную */
-        }
-        .kk-shield {
-            position: relative;
-            width: 38px; /* Уменьшен */
-            height: 46px;
-            clip-path: polygon(50% 0%, 100% 14%, 100% 68%, 50% 100%, 0% 68%, 0% 14%);
-            display: flex; justify-content: center; align-items: center;
-            color: #fff; font-size: 17px; font-weight: 900;
-            text-shadow: 0 1px 2px rgba(0,0,0,0.9), 0 0 6px rgba(0,0,0,0.6);
-            font-family: 'Manrope', sans-serif;
-            box-shadow: inset 0 1px 2px rgba(255,255,255,0.35), inset 0 -3px 6px rgba(0,0,0,0.5), 0 4px 12px rgba(0,0,0,0.7);
-            border: none;
-        }
+        .kk-container { position: absolute; bottom: 8px; right: 12px; z-index: 10; display: flex; align-items: flex-end; gap: 1px; cursor: pointer; }
+        .kk-shield { position: relative; width: 38px; height: 46px; clip-path: polygon(50% 0%, 100% 14%, 100% 68%, 50% 100%, 0% 68%, 0% 14%); display: flex; justify-content: center; align-items: center; color: #fff; font-size: 17px; font-weight: 900; text-shadow: 0 1px 2px rgba(0,0,0,0.9), 0 0 6px rgba(0,0,0,0.6); font-family: 'Manrope', sans-serif; box-shadow: inset 0 1px 2px rgba(255,255,255,0.35), inset 0 -3px 6px rgba(0,0,0,0.5), 0 4px 12px rgba(0,0,0,0.7); border: none; }
         .kk-shield::before { content: ""; position: absolute; inset: 3px; clip-path: polygon(50% 0%, 100% 14%, 100% 68%, 50% 100%, 0% 68%, 0% 14%); background: linear-gradient(180deg, rgba(255,255,255,0.22) 0%, transparent 35%, rgba(0,0,0,0.25) 100%); pointer-events: none; }
         .kk-shield::after { content: ""; position: absolute; top: 8px; left: 50%; transform: translateX(-50%); width: 3px; height: 3px; border-radius: 50%; background: rgba(255,255,255,0.7); box-shadow: 0 0 4px rgba(255,255,255,0.8); }
         .kk-0 { background: linear-gradient(160deg, #2a2a2a 0%, #4a4a4a 45%, #0a0a0a 100%); }
@@ -167,13 +94,7 @@
         .kk-4 { background: linear-gradient(160deg, #66bb6a 0%, #2e7d32 50%, #1b5e20 100%); }
         .kk-5 { background: linear-gradient(160deg, #4fc3f7 0%, #0277bd 50%, #01579b 100%); }
 
-        .trend-icon {
-            width: 0; height: 0;
-            border-left: 7px solid transparent; /* Уменьшена */
-            border-right: 7px solid transparent;
-            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.7));
-            margin-bottom: 4px;
-        }
+        .trend-icon { width: 0; height: 0; border-left: 7px solid transparent; border-right: 7px solid transparent; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.7)); margin-bottom: 4px; }
         .trend-up { border-bottom: 12px solid var(--correct); }
         .trend-down { border-top: 12px solid var(--wrong); }
 
@@ -192,7 +113,6 @@
         .round-btn:active { transform: scale(0.9); }
         .round-btn.mail { background: linear-gradient(135deg, rgba(239, 68, 68, 0.2) 0%, rgba(239, 68, 68, 0.1) 100%); border-color: rgba(239, 68, 68, 0.3); }
 
-        /* КУРИЦА */
         .chicken-btn { position: relative; width: 72px; height: 72px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; background: linear-gradient(135deg, rgba(245, 158, 11, 0.25) 0%, rgba(245, 158, 11, 0.08) 100%); border: 1px solid rgba(245, 158, 11, 0.35); box-shadow: 0 8px 24px rgba(245, 158, 11, 0.2), inset 0 1px 0 rgba(255,255,255,0.1); transition: transform 0.15s; overflow: visible; }
         .chicken-btn:active { transform: scale(0.92); }
         .chicken-svg { width: 52px; height: 62px; transition: transform 0.2s; filter: drop-shadow(0 3px 6px rgba(0,0,0,0.4)); animation: chickenIdle 2.8s ease-in-out infinite; }
@@ -206,7 +126,6 @@
         .chicken-btn::before { content: ""; position: absolute; inset: -5px; border-radius: 50%; background: radial-gradient(circle, rgba(245, 158, 11, 0.35) 0%, transparent 70%); opacity: 0.6; z-index: -1; animation: pulse 2.2s ease-in-out infinite; }
         @keyframes pulse { 0%, 100% { opacity: 0.3; transform: scale(1); } 50% { opacity: 0.6; transform: scale(1.12); } }
 
-        /* ОСТАЛЬНОЕ */
         .overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(10, 13, 18, 0.85); backdrop-filter: blur(10px); z-index: 100; justify-content: center; align-items: center; padding: 20px; }
         .overlay-content { background: linear-gradient(180deg, var(--card-bg-2) 0%, var(--card-bg) 100%); padding: 28px 24px; border-radius: 24px; text-align: center; max-width: 380px; width: 100%; box-shadow: var(--shadow-lg); border: 1px solid var(--border-strong); }
         .error-icon { font-size: 48px; margin-bottom: 12px; }
@@ -220,6 +139,11 @@
 
         .particle-burst { position: fixed; background-size: contain; background-repeat: no-repeat; background-position: center; pointer-events: none; z-index: 9999; animation: fly 2.5s cubic-bezier(0.15, 0.85, 0.3, 1) forwards; }
         @keyframes fly { 0% { opacity: 1; transform: scale(0.3) translate(0, 0) rotate(0deg); } 30% { opacity: 1; } 100% { opacity: 0; transform: scale(1.2) translate(var(--tx), var(--ty)) rotate(var(--rot)); } }
+
+        /* Стили для модалки КК */
+        .kk-info-title { font-family: 'Manrope', sans-serif; font-weight: 800; font-size: 22px; margin: 0 0 10px; color: var(--text); }
+        .kk-info-text { font-size: 15px; line-height: 1.5; color: var(--text-dim); margin-bottom: 20px; text-align: left; }
+        .kk-info-text b { color: var(--text); }
 
         @media (max-width: 380px) {
             h1 { font-size: 34px; }
@@ -289,6 +213,7 @@
             <div class="full-card-container" id="full-card-container"></div>
         </div>
 
+        <!-- Всплывающее окно с ошибкой теста -->
         <div class="overlay" id="error-popup">
             <div class="overlay-content">
                 <div class="error-icon">❌</div>
@@ -299,10 +224,19 @@
             </div>
         </div>
 
+        <!-- Всплывающее окно с информацией о КК -->
+        <div class="overlay" id="kk-info-popup">
+            <div class="overlay-content">
+                <div class="kk-info-title" id="kk-popup-title">Красная книга</div>
+                <div class="kk-info-text" id="kk-popup-text"></div>
+                <button class="btn primary" onclick="document.getElementById('kk-info-popup').style.display='none'">Понятно</button>
+            </div>
+        </div>
+
         <div id="success-sticker">💚</div>
     </div>
 
-    <script src="birds.js?v=14"></script>
+    <script src="birds.js?v=15"></script>
     <script>
         const MY_EMAIL = "pauk.birdie@yandex.ru";
 
@@ -504,10 +438,11 @@
                 if (bird.kk) {
                     let trendClass = bird.trend === 'up' ? 'trend-up' : (bird.trend === 'down' ? 'trend-down' : '');
                     let trendHtml = trendClass ? `<div class="trend-icon ${trendClass}"></div>` : '';
+                    // Добавлен класс btn-interactive и вызов showKkInfo
                     kkHtml = `
-                        <div class="kk-container">
+                        <div class="kk-container btn-interactive" onclick="event.stopPropagation(); showKkInfo('${bird.kk}', '${bird.trend || ''}')">
                             ${trendHtml}
-                            <div class="kk-shield kk-${bird.kk}" title="Красная книга: Категория ${bird.kk}">${bird.kk}</div>
+                            <div class="kk-shield kk-${bird.kk}">${bird.kk}</div>
                         </div>
                     `;
                 }
@@ -528,8 +463,8 @@
                         <div class="card-latin">${bird.latin}</div>
                         <div class="admin-notes"><i>Семейство · ${bird.family}</i><br>${note ? note : ''}</div>
                         <div class="action-btns">
-                            <a href="${mailtoLink}" class="round-btn mail" title="Сообщить об ошибке" onclick="event.stopPropagation()">✉️</a>
-                            <button class="chicken-btn" onclick="event.stopPropagation(); playAudio('${bird.id}', this)" title="Голос птицы">
+                            <a href="${mailtoLink}" class="round-btn mail btn-interactive" title="Сообщить об ошибке">✉️</a>
+                            <button class="chicken-btn btn-interactive" onclick="playAudio('${bird.id}', this)" title="Голос птицы">
                                 ${CHICKEN_SVG}
                                 ${HAND_SVG}
                             </button>
@@ -541,6 +476,33 @@
 
             setTimeout(() => { const cards = container.querySelectorAll('.full-card'); if(cards[index]) cards[index].scrollIntoView({ behavior: 'instant', inline: 'start' }); }, 50);
             currentCardIndex = index; sessionStorage.setItem('natureAppCardIndex', currentCardIndex); showScreen('screen-card', save);
+        }
+
+        // Функция показа модалки КК
+        function showKkInfo(category, trend) {
+            const titleEl = document.getElementById('kk-popup-title');
+            const textEl = document.getElementById('kk-popup-text');
+
+            const categories = {
+                "0": "Категория 0 — Вероятно исчезнувшие. Таксоны и популяции, известные ранее на территории (или акватории) и нахождение которых не подтверждено за последние 50 лет.",
+                "1": "Категория 1 — Находящиеся под угрозой исчезновения. Таксоны и популяции, численность особей которых уменьшилась до критического уровня.",
+                "2": "Категория 2 — Сокращающиеся в численности. Таксоны и популяции с неуклонно сокращающейся численностью.",
+                "3": "Категория 3 — Редкие. Таксоны и популяции, которые имеют малую численность и распространены на ограниченной территории.",
+                "4": "Категория 4 — Неопределенные по статусу. Таксоны и популяции, которые, вероятно, относятся к одной из предыдущих категорий, но достаточных сведений об их состоянии в природе в настоящее время нет.",
+                "5": "Категория 5 — Восстанавливаемые и восстанавливающиеся. Таксоны и популяции, численность и распространение которых под воздействием естественных причин или в результате принятых мер охраны начали восстанавливаться."
+            };
+
+            titleEl.innerText = `Красная книга РФ · Категория ${category}`;
+            
+            let trendText = "";
+            if (trend === 'up') {
+                trendText = "<br><br><b style='color: var(--correct);'>Тренд: Рост численности.</b> Популяция восстанавливается (зеленая стрелка вверх).";
+            } else if (trend === 'down') {
+                trendText = "<br><br><b style='color: var(--wrong);'>Тренд: Снижение численности.</b> Популяция сокращается (красная стрелка вниз).";
+            }
+
+            textEl.innerHTML = (categories[category] || "Информация уточняется.") + trendText;
+            document.getElementById('kk-info-popup').style.display = 'flex';
         }
 
         function playAudio(id, btn) {
@@ -586,8 +548,15 @@
 
         const container = document.getElementById('full-card-container');
         let startX = 0, startY = 0, lastTap = 0;
+        let isInteractive = false;
 
         function handleStart(e) {
+            if (e.target.closest('.btn-interactive')) {
+                isInteractive = true;
+                return;
+            }
+            isInteractive = false;
+
             let clientX, clientY;
             if (e.type === 'touchstart') { clientX = e.touches[0].clientX; clientY = e.touches[0].clientY; }
             else { clientX = e.clientX; clientY = e.clientY; }
@@ -595,6 +564,8 @@
         }
 
         function handleEnd(e) {
+            if (isInteractive) return;
+
             let clientX, clientY;
             if (e.type === 'touchend' || e.type === 'touchcancel') { clientX = e.changedTouches[0].clientX; clientY = e.changedTouches[0].clientY; }
             else { clientX = e.clientX; clientY = e.clientY; }
