@@ -296,15 +296,16 @@
         let answered = false;
         let currentCardIndex = 0;
 
+        // --- ИСПОЛЬЗУЕМ LOCALSTORAGE ВМЕСТО SESSIONSTORAGE ---
         function showScreen(id, saveToStorage = true) {
             document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
             document.getElementById(id).classList.add('active');
-            if (saveToStorage) sessionStorage.setItem('natureAppCurrentScreen', id);
+            if (saveToStorage) localStorage.setItem('natureAppCurrentScreen', id);
             if (id !== 'screen-card') window.scrollTo(0, 0);
         }
 
         function restoreLastScreen() {
-            const lastScreen = sessionStorage.getItem('natureAppCurrentScreen');
+            const lastScreen = localStorage.getItem('natureAppCurrentScreen');
             if (lastScreen) {
                 if (lastScreen === 'screen-glossary') {
                     openGlossary(false);
@@ -318,7 +319,8 @@
                         div.innerHTML = `<div class="mini-card-img-box"><img src="${bird.photo}" onerror="this.style.display='none'"></div><div class="mini-card-info"><div class="mini-card-title">${bird.ru}</div></div>`;
                         grid.appendChild(div);
                     });
-                    const savedIndex = parseInt(sessionStorage.getItem('natureAppCardIndex')) || 0;
+                    // Восстанавливаем конкретную карточку по индексу
+                    const savedIndex = parseInt(localStorage.getItem('natureAppCardIndex')) || 0;
                     openFullCard(savedIndex, false);
                 } else if (lastScreen === 'screen-test') {
                     showScreen('screen-birds', true);
@@ -477,7 +479,7 @@
             });
 
             setTimeout(() => { const cards = container.querySelectorAll('.full-card'); if(cards[index]) cards[index].scrollIntoView({ behavior: 'instant', inline: 'start' }); }, 50);
-            currentCardIndex = index; sessionStorage.setItem('natureAppCardIndex', currentCardIndex); showScreen('screen-card', save);
+            currentCardIndex = index; localStorage.setItem('natureAppCardIndex', currentCardIndex); showScreen('screen-card', save);
         }
 
         function showKkInfo(category) {
@@ -565,9 +567,11 @@
             const diffX = startX - clientX;
             const diffY = startY - clientY;
 
+            // Обрабатываем ТОЛЬКО свайпы.
             if (Math.abs(diffX) > 40 && Math.abs(diffY) < 80) {
                 let direction = diffX > 0 ? 'right' : 'left';
                 triggerParticles(startX, startY, direction);
+                // Автоматическое перелистывание карточки при свайпе происходит за счет scroll-snap
             }
         }
 
