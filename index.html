@@ -75,7 +75,8 @@
         .mini-card-info { position: absolute; left: 0; right: 0; bottom: 0; padding: 30px 12px 14px; background: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.4) 30%, rgba(0,0,0,0.85) 100%); display: flex; align-items: flex-end; justify-content: center; text-align: center; }
         .mini-card-title { font-weight: 700; font-size: 14px; line-height: 1.2; color: #fff; text-shadow: 0 2px 8px rgba(0,0,0,0.6); }
 
-        .full-card-container { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; width: 100%; height: calc(100vh - 100px); border-radius: 20px; gap: 14px; scroll-behavior: smooth; }
+        /* Контейнер со свайпами. touch-action: pan-x разрешает только горизонтальный скролл */
+        .full-card-container { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; width: 100%; height: calc(100vh - 100px); border-radius: 20px; gap: 14px; scroll-behavior: smooth; touch-action: pan-x; }
         .full-card-container::-webkit-scrollbar { display: none; }
         .full-card { position: relative; flex: 0 0 100%; scroll-snap-align: center; background: var(--card-bg); border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; border: 1px solid var(--border); box-shadow: var(--shadow-md); }
 
@@ -208,12 +209,11 @@
         <div id="screen-card" class="screen">
             <div class="top-bar">
                 <button class="back-btn" onclick="openGlossary()">← Назад</button>
-                <div style="font-size: 12px; color: var(--text-mute); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;">Двойной тап по краю</div>
+                <div style="font-size: 12px; color: var(--text-mute); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;">Свайп влево/вправо</div>
             </div>
             <div class="full-card-container" id="full-card-container"></div>
         </div>
 
-        <!-- Всплывающее окно с ошибкой теста -->
         <div class="overlay" id="error-popup">
             <div class="overlay-content">
                 <div class="error-icon">❌</div>
@@ -224,7 +224,6 @@
             </div>
         </div>
 
-        <!-- Всплывающее окно с информацией о КК -->
         <div class="overlay" id="kk-info-popup">
             <div class="overlay-content">
                 <div class="kk-info-title" id="kk-popup-title">Красная книга</div>
@@ -236,7 +235,7 @@
         <div id="success-sticker">💚</div>
     </div>
 
-    <script src="birds.js?v=15"></script>
+    <script src="birds.js?v=17"></script>
     <script>
         const MY_EMAIL = "pauk.birdie@yandex.ru";
 
@@ -438,9 +437,8 @@
                 if (bird.kk) {
                     let trendClass = bird.trend === 'up' ? 'trend-up' : (bird.trend === 'down' ? 'trend-down' : '');
                     let trendHtml = trendClass ? `<div class="trend-icon ${trendClass}"></div>` : '';
-                    // Добавлен класс btn-interactive и вызов showKkInfo
                     kkHtml = `
-                        <div class="kk-container btn-interactive" onclick="event.stopPropagation(); showKkInfo('${bird.kk}', '${bird.trend || ''}')">
+                        <div class="kk-container btn-interactive" onclick="event.stopPropagation(); showKkInfo('${bird.kk}')">
                             ${trendHtml}
                             <div class="kk-shield kk-${bird.kk}">${bird.kk}</div>
                         </div>
@@ -478,8 +476,7 @@
             currentCardIndex = index; sessionStorage.setItem('natureAppCardIndex', currentCardIndex); showScreen('screen-card', save);
         }
 
-        // Функция показа модалки КК
-        function showKkInfo(category, trend) {
+        function showKkInfo(category) {
             const titleEl = document.getElementById('kk-popup-title');
             const textEl = document.getElementById('kk-popup-text');
 
@@ -493,15 +490,7 @@
             };
 
             titleEl.innerText = `Красная книга РФ · Категория ${category}`;
-            
-            let trendText = "";
-            if (trend === 'up') {
-                trendText = "<br><br><b style='color: var(--correct);'>Тренд: Рост численности.</b> Популяция восстанавливается (зеленая стрелка вверх).";
-            } else if (trend === 'down') {
-                trendText = "<br><br><b style='color: var(--wrong);'>Тренд: Снижение численности.</b> Популяция сокращается (красная стрелка вниз).";
-            }
-
-            textEl.innerHTML = (categories[category] || "Информация уточняется.") + trendText;
+            textEl.innerHTML = categories[category] || "Информация уточняется.";
             document.getElementById('kk-info-popup').style.display = 'flex';
         }
 
@@ -547,15 +536,12 @@
         }
 
         const container = document.getElementById('full-card-container');
-        let startX = 0, startY = 0, lastTap = 0;
-        let isInteractive = false;
+        let startX = 0, startY = 0;
 
         function handleStart(e) {
             if (e.target.closest('.btn-interactive')) {
-                isInteractive = true;
                 return;
             }
-            isInteractive = false;
 
             let clientX, clientY;
             if (e.type === 'touchstart') { clientX = e.touches[0].clientX; clientY = e.touches[0].clientY; }
@@ -564,7 +550,9 @@
         }
 
         function handleEnd(e) {
-            if (isInteractive) return;
+            if (e.target.closest('.btn-interactive')) {
+                return;
+            }
 
             let clientX, clientY;
             if (e.type === 'touchend' || e.type === 'touchcancel') { clientX = e.changedTouches[0].clientX; clientY = e.changedTouches[0].clientY; }
@@ -572,28 +560,12 @@
 
             const diffX = startX - clientX;
             const diffY = startY - clientY;
-            const rect = container.getBoundingClientRect();
-            const tapX = clientX - rect.left;
 
+            // Обрабатываем ТОЛЬКО свайпы. Одиночные и двойные тапы отключены.
             if (Math.abs(diffX) > 40 && Math.abs(diffY) < 80) {
                 let direction = diffX > 0 ? 'right' : 'left';
                 triggerParticles(startX, startY, direction);
-            }
-            else if (Math.abs(diffX) < 10 && Math.abs(diffY) < 10) {
-                const now = Date.now();
-                const timesince = now - lastTap;
-                if (timesince < 300 && timesince > 0) {
-                    let direction = null;
-                    if (tapX < rect.width * 0.3) direction = 'left';
-                    else if (tapX > rect.width * 0.7) direction = 'right';
-
-                    if (direction) {
-                        swipeCard(direction === 'left' ? -1 : 1, clientX, clientY, direction);
-                    }
-                    lastTap = 0;
-                } else {
-                    lastTap = now;
-                }
+                // Автоматическое перелистывание карточки при свайпе происходит за счет scroll-snap
             }
         }
 
@@ -601,23 +573,6 @@
         container.addEventListener('touchend', handleEnd);
         container.addEventListener('mousedown', handleStart);
         container.addEventListener('mouseup', handleEnd);
-
-        function swipeCard(direction, x, y, featherDir) {
-            currentCardIndex += direction;
-            const cards = container.querySelectorAll('.full-card');
-            if (currentCardIndex < 0) currentCardIndex = 0;
-            if (currentCardIndex >= cards.length) currentCardIndex = cards.length - 1;
-
-            cards[currentCardIndex].scrollIntoView({ behavior: 'smooth', inline: 'start' });
-            sessionStorage.setItem('natureAppCardIndex', currentCardIndex);
-            triggerParticles(x, y, featherDir);
-        }
-
-        function updateCardIndex() {
-            const cardWidth = container.offsetWidth;
-            currentCardIndex = Math.round(container.scrollLeft / cardWidth);
-            sessionStorage.setItem('natureAppCardIndex', currentCardIndex);
-        }
 
         initFilters();
         container.addEventListener('scroll', updateCardIndex);
