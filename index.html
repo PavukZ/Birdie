@@ -75,8 +75,8 @@
         .mini-card-info { position: absolute; left: 0; right: 0; bottom: 0; padding: 30px 12px 14px; background: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.4) 30%, rgba(0,0,0,0.85) 100%); display: flex; align-items: flex-end; justify-content: center; text-align: center; }
         .mini-card-title { font-weight: 700; font-size: 14px; line-height: 1.2; color: #fff; text-shadow: 0 2px 8px rgba(0,0,0,0.6); }
 
-        /* Контейнер со свайпами. touch-action: pan-x разрешает только горизонтальный скролл */
-        .full-card-container { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; width: 100%; height: calc(100vh - 100px); border-radius: 20px; gap: 14px; scroll-behavior: smooth; touch-action: pan-x; }
+        /* Убран touch-action */
+        .full-card-container { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; width: 100%; height: calc(100vh - 100px); border-radius: 20px; gap: 14px; scroll-behavior: smooth; }
         .full-card-container::-webkit-scrollbar { display: none; }
         .full-card { position: relative; flex: 0 0 100%; scroll-snap-align: center; background: var(--card-bg); border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; border: 1px solid var(--border); box-shadow: var(--shadow-md); }
 
@@ -141,7 +141,6 @@
         .particle-burst { position: fixed; background-size: contain; background-repeat: no-repeat; background-position: center; pointer-events: none; z-index: 9999; animation: fly 2.5s cubic-bezier(0.15, 0.85, 0.3, 1) forwards; }
         @keyframes fly { 0% { opacity: 1; transform: scale(0.3) translate(0, 0) rotate(0deg); } 30% { opacity: 1; } 100% { opacity: 0; transform: scale(1.2) translate(var(--tx), var(--ty)) rotate(var(--rot)); } }
 
-        /* Стили для модалки КК */
         .kk-info-title { font-family: 'Manrope', sans-serif; font-weight: 800; font-size: 22px; margin: 0 0 10px; color: var(--text); }
         .kk-info-text { font-size: 15px; line-height: 1.5; color: var(--text-dim); margin-bottom: 20px; text-align: left; }
         .kk-info-text b { color: var(--text); }
@@ -561,7 +560,7 @@
             const diffX = startX - clientX;
             const diffY = startY - clientY;
 
-            // Обрабатываем ТОЛЬКО свайпы. Одиночные и двойные тапы отключены.
+            // Обрабатываем ТОЛЬКО свайпы.
             if (Math.abs(diffX) > 40 && Math.abs(diffY) < 80) {
                 let direction = diffX > 0 ? 'right' : 'left';
                 triggerParticles(startX, startY, direction);
