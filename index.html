@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Мир Природы · Орнитология</title>
+
+    <meta name="theme-color" content="#0a0d12">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #0a0d12;
+            --bg-elev: #12161d;
+            --card-bg: #161b24;
+            --card-bg-2: #1b2230;
+            --border: rgba(255, 255, 255, 0.06);
+            --border-strong: rgba(255, 255, 255, 0.12);
+            --text: #f4f6fa;
+            --text-dim: #9aa3b2;
+            --text-mute: #6b7280;
+
+            --emerald: #10b981;
+            --emerald-deep: #059669;
+            --emerald-glow: rgba(16, 185, 129, 0.35);
+
+            --gold: #f59e0b;
+            --gold-deep: #d97706;
+
+            --sapphire: #3b82f6;
+            --sapphire-deep: #1d4ed8;
+
+            --correct: #10b981;
+            --correct-bg: linear-gradient(135deg, #065f46 0%, #10b981 100%);
+            --wrong: #ef4444;
+            --wrong-bg: linear-gradient(135deg, #7f1d1d 0%, #ef4444 100%);
+
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+            --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.4);
+            --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.55);
+            --shadow-glow: 0 0 40px rgba(16, 185, 129, 0.25);
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        html, body {
+            background: var(--bg); color: var(--text); margin: 0; padding: 0;
+            font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+            font-weight: 500; letter-spacing: -0.01em;
+            -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            background:
+                radial-gradient(1200px 600px at 10% -10%, rgba(16, 185, 129, 0.08), transparent 60%),
+                radial-gradient(900px 500px at 110% 10%, rgba(59, 130, 246, 0.06), transparent 60%),
+                var(--bg);
+            min-height: 100vh;
+        }
+
+        #app { width: 100%; max-width: 600px; margin: 0 auto; padding: 20px 16px 40px; display: flex; flex-direction: column; min-height: 100vh; position: relative; }
+
+        .screen { display: none; flex-direction: column; width: 100%; }
+        .screen.active { display: flex; }
+
+        h1 {
+            font-family: 'Playfair Display', serif; font-style: italic; font-weight: 600;
+            font-size: 42px; line-height: 1.05; margin: 12px 0 6px; text-align: center;
+            background: linear-gradient(135deg, #f4f6fa 0%, #10b981 60%, #f59e0b 100%);
+            -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+            letter-spacing: -0.02em;
+        }
+        h1::after { content: ""; display: block; width: 60px; height: 2px; margin: 14px auto 0; background: linear-gradient(90deg, transparent, var(--emerald), transparent); border-radius: 2px; }
+        .subtitle { text-align: center; color: var(--text-dim); font-size: 14px; margin: 0 0 28px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; }
+        h2 { font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 22px; margin: 0; letter-spacing: -0.02em; }
+
+        .menu-card {
+            background: linear-gradient(180deg, var(--card-bg-2) 0%, var(--card-bg) 100%);
+            border: 1px solid var(--border); border-radius: 24px; padding: 22px;
+            box-shadow: var(--shadow-md); display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px;
+            position: relative; overflow: hidden;
+        }
+        .menu-card::before { content: ""; position: absolute; top: -1px; left: -1px; right: -1px; height: 1px; background: linear-gradient(90deg, transparent, rgba(16, 185, 129, 0.4), transparent); }
+
+        .btn {
+            display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%;
+            padding: 16px 20px; background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            color: var(--text); border: 1px solid var(--border-strong); border-radius: 16px;
+            font-size: 15px; font-weight: 600; font-family: inherit; cursor: pointer;
+            text-align: center; text-decoration: none; transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative; overflow: hidden; letter-spacing: -0.01em;
+        }
+        .btn::before { content: ""; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(255,255,255,0.08), transparent); opacity: 0; transition: opacity 0.25s; }
+        .btn:hover::before { opacity: 1; }
+        .btn:active { transform: scale(0.97); }
+        .btn.primary { background: linear-gradient(135deg, var(--emerald) 0%, var(--emerald-deep) 100%); border-color: rgba(16, 185, 129, 0.3); color: #fff; box-shadow: 0 8px 20px rgba(16, 185, 129, 0.25), inset 0 1px 0 rgba(255,255,255,0.15); }
+        .btn.primary:hover { box-shadow: 0 12px 28px rgba(16, 185, 129, 0.4), inset 0 1px 0 rgba(255,255,255,0.2); }
+        .btn.gold { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); border-color: rgba(245, 158, 11, 0.3); color: #1a1206; box-shadow: 0 8px 20px rgba(245, 158, 11, 0.25), inset 0 1px 0 rgba(255,255,255,0.2); font-weight: 700; }
+        .btn.secondary { background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); border-color: var(--border-strong); }
+        .btn.outline { background: transparent; border: 1.5px solid var(--border-strong); color: var(--text); }
+        .btn.outline:hover { border-color: var(--emerald); color: var(--emerald); }
+        .btn.disabled { background: #1a1f29; color: #4b5563; cursor: not-allowed; border-color: var(--border); }
+        .btn.disabled:active { transform: none; }
+
+        .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; gap: 12px; }
+        .back-btn { background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); color: var(--text); border: 1px solid var(--border-strong); padding: 10px 16px; border-radius: 14px; cursor: pointer; font-size: 13px; font-weight: 600; font-family: inherit; transition: all 0.2s; display: flex; align-items: center; gap: 6px; }
+        .back-btn:active { transform: scale(0.95); background: rgba(255,255,255,0.08); }
+        .stats { font-size: 13px; color: var(--text-dim); font-weight: 600; background: rgba(255, 255, 255, 0.04); padding: 8px 14px; border-radius: 12px; border: 1px solid var(--border); font-variant-numeric: tabular-nums; }
+
+        .photo-container { width: 100%; height: 42vh; min-height: 240px; background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); border-radius: 20px; margin-bottom: 18px; display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative; box-shadow: var(--shadow-md); border: 1px solid var(--border); }
+        .photo-container::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at center, transparent 40%, rgba(0,0,0,0.4) 100%); pointer-events: none; }
+        .photo-container img { max-width: 100%; max-height: 100%; object-fit: contain; position: relative; z-index: 1; }
+
+        .options { display: grid; gap: 10px; }
+        .option { padding: 16px 18px; background: linear-gradient(135deg, var(--card-bg-2) 0%, var(--card-bg) 100%); border: 1.5px solid var(--border-strong); border-radius: 16px; cursor: pointer; font-size: 15px; font-weight: 600; text-align: left; color: var(--text); transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1); font-family: inherit; position: relative; box-shadow: var(--shadow-sm); display: flex; align-items: center; gap: 12px; }
+        .option::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--text-mute); flex-shrink: 0; transition: all 0.25s; }
+        .option:hover { transform: translateY(-2px); border-color: var(--emerald); box-shadow: 0 8px 20px rgba(16, 185, 129, 0.15); }
+        .option:hover::before { background: var(--emerald); box-shadow: 0 0 10px var(--emerald-glow); }
+        .option:active { transform: scale(0.98); }
+        .option.correct { background: var(--correct-bg); border-color: var(--correct); color: #fff; box-shadow: 0 8px 24px rgba(16, 185, 129, 0.4); animation: correctPulse 0.5s ease; }
+        .option.correct::before { background: #fff; box-shadow: 0 0 12px rgba(255,255,255,0.8); }
+        .option.wrong { background: var(--wrong-bg); border-color: var(--wrong); color: #fff; box-shadow: 0 8px 24px rgba(239, 68, 68, 0.4); animation: shake 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97); }
+        .option.wrong::before { background: #fff; }
+
+        @keyframes correctPulse { 0% { transform: scale(1); } 50% { transform: scale(1.02); } 100% { transform: scale(1); } }
+        @keyframes shake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-8px); } 40% { transform: translateX(8px); } 60% { transform: translateX(-6px); } 80% { transform: translateX(6px); } }
+
+        .glossary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding-bottom: 20px; align-content: start; }
+        .mini-card { display: flex; flex-direction: column; border-radius: 18px; overflow: hidden; cursor: pointer; background: var(--card-bg); width: 100%; box-shadow: var(--shadow-sm); border: 1px solid var(--border); transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); position: relative; aspect-ratio: 3 / 4; }
+        .mini-card:hover { transform: translateY(-4px) scale(1.02); box-shadow: var(--shadow-lg); border-color: var(--emerald); }
+        .mini-card:active { transform: scale(0.97); }
+        .mini-card-img-box { position: absolute; inset: 0; background: #0f172a; overflow: hidden; }
+        .mini-card-img-box img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s ease; }
+        .mini-card:hover .mini-card-img-box img { transform: scale(1.08); }
+        .mini-card-info { position: absolute; left: 0; right: 0; bottom: 0; padding: 30px 12px 14px; background: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.4) 30%, rgba(0,0,0,0.85) 100%); display: flex; align-items: flex-end; justify-content: center; text-align: center; }
+        .mini-card-title { font-weight: 700; font-size: 14px; line-height: 1.2; color: #fff; text-shadow: 0 2px 8px rgba(0,0,0,0.6); letter-spacing: -0.01em; }
+
+        .full-card-container { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; width: 100%; height: calc(100vh - 100px); border-radius: 20px; gap: 14px; scroll-behavior: smooth; padding-bottom: 4px; }
+        .full-card-container::-webkit-scrollbar { display: none; }
+        .full-card { position: relative; flex: 0 0 100%; scroll-snap-align: center; background: var(--card-bg); border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; border: 1px solid var(--border); box-shadow: var(--shadow-md); }
+
+        .full-card-img-wrapper { position: relative; width: 100%; height: 55%; background: #0f172a; flex-shrink: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+        .full-card-img-wrapper::before { content: ""; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-size: cover; background-position: center; filter: blur(25px) brightness(0.5) saturate(1.3); transform: scale(1.15); z-index: 1; }
+        .full-card-img-wrapper::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at center, transparent 30%, rgba(0,0,0,0.5) 100%); z-index: 2; pointer-events: none; }
+        .full-card-img-wrapper img { position: relative; z-index: 3; width: 100%; height: 100%; object-fit: contain; padding: 10px; }
+
+        .kk-container { position: absolute; bottom: 14px; right: 18px; z-index: 10; display: flex; align-items: flex-end; gap: 8px; }
+        .kk-shield { position: relative; width: 52px; height: 62px; clip-path: polygon(50% 0%, 100% 15%, 100% 65%, 50% 100%, 0% 65%, 0% 15%); display: flex; justify-content: center; align-items: center; color: #fff; font-size: 24px; font-weight: 900; text-shadow: 0 2px 4px rgba(0,0,0,0.8), 0 0 10px rgba(0,0,0,0.5); font-family: 'Manrope', sans-serif; box-shadow: inset 0 2px 4px rgba(255,255,255,0.3), inset 0 -4px 8px rgba(0,0,0,0.4), 0 6px 16px rgba(0,0,0,0.6); border: none; }
+        .kk-shield::before { content: ""; position: absolute; inset: 2px; clip-path: polygon(50% 0%, 100% 15%, 100% 65%, 50% 100%, 0% 65%, 0% 15%); background: linear-gradient(180deg, rgba(255,255,255,0.25) 0%, transparent 40%); pointer-events: none; }
+        .kk-0 { background: linear-gradient(160deg, #1a1a1a 0%, #4a4a4a 50%, #0a0a0a 100%); }
+        .kk-1 { background: linear-gradient(160deg, #ff4757 0%, #c0392b 50%, #7f1d1d 100%); }
+        .kk-2 { background: linear-gradient(160deg, #ff7043 0%, #e65100 50%, #bf360c 100%); }
+        .kk-3 { background: linear-gradient(160deg, #ffd54f 0%, #f57f17 50%, #e65100 100%); }
+        .kk-4 { background: linear-gradient(160deg, #66bb6a 0%, #2e7d32 50%, #1b5e20 100%); }
+        .kk-5 { background: linear-gradient(160deg, #4fc3f7 0%, #0277bd 50%, #01579b 100%); }
+
+        .trend-icon { width: 0; height: 0; border-left: 11px solid transparent; border-right: 11px solid transparent; filter: drop-shadow(0 3px 6px rgba(0,0,0,0.6)); margin-bottom: 6px; }
+        .trend-up { border-bottom: 18px solid var(--correct); }
+        .trend-down { border-top: 18px solid var(--wrong); }
+
+        .full-card-content { padding: 22px 20px 20px; height: 45%; display: flex; flex-direction: column; overflow-y: auto; background: linear-gradient(180deg, var(--card-bg) 0%, var(--bg-elev) 100%); position: relative; }
+        .full-card-content::-webkit-scrollbar { width: 4px; }
+        .full-card-content::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 4px; }
+
+        .card-name { font-family: 'Playfair Display', serif; font-style: italic; font-size: 28px; font-weight: 600; margin: 0 0 4px; letter-spacing: -0.02em; background: linear-gradient(135deg, #fff 0%, #cbd5e1 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+        .card-latin { font-size: 16px; font-style: italic; color: var(--emerald); margin-bottom: 14px; font-weight: 500; opacity: 0.85; }
+        .admin-notes { font-size: 13.5px; color: var(--text-dim); margin-bottom: 16px; flex-grow: 1; line-height: 1.5; }
+        .admin-notes i { color: var(--gold); font-style: normal; font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; }
+
+        .action-btns { display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 14px; border-top: 1px solid var(--border); gap: 12px; }
+        .round-btn { background: rgba(255, 255, 255, 0.06); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid var(--border-strong); color: white; width: 56px; height: 56px; border-radius: 50%; font-size: 22px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1); text-decoration: none; box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255,255,255,0.1); }
+        .round-btn:active { transform: scale(0.9); }
+        .round-btn.mail { background: linear-gradient(135deg, rgba(239, 68, 68, 0.2) 0%, rgba(239, 68, 68, 0.1) 100%); border-color: rgba(239, 68, 68, 0.3); }
+        .round-btn.mail:hover { background: linear-gradient(135deg, rgba(239, 68, 68, 0.35) 0%, rgba(239, 68, 68, 0.2) 100%); box-shadow: 0 8px 20px rgba(239, 68, 68, 0.3); }
+
+        .chicken-btn { background: linear-gradient(135deg, rgba(245, 158, 11, 0.25) 0%, rgba(245, 158, 11, 0.1) 100%); border: 1px solid rgba(245, 158, 11, 0.4); width: 64px; height: 64px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 32px; cursor: pointer; position: relative; box-shadow: 0 8px 24px rgba(245, 158, 11, 0.25), inset 0 1px 0 rgba(255,255,255,0.15); transition: transform 0.15s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.25s; animation: chickenIdle 3s ease-in-out infinite; }
+        .chicken-btn::before { content: ""; position: absolute; inset: -4px; border-radius: 50%; background: radial-gradient(circle, rgba(245, 158, 11, 0.4) 0%, transparent 70%); opacity: 0.6; z-index: -1; animation: pulse 2s ease-in-out infinite; }
+        .chicken-btn:active { transform: scale(0.75) rotate(-8deg); box-shadow: 0 2px 8px rgba(245, 158, 11, 0.4); }
+        .chicken-btn.playing { animation: chickenBounce 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55); }
+        @keyframes chickenIdle { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-3px) rotate(2deg); } }
+        @keyframes chickenBounce { 0% { transform: scale(1); } 30% { transform: scale(0.7) rotate(-15deg); } 60% { transform: scale(1.15) rotate(5deg); } 100% { transform: scale(1) rotate(0deg); } }
+        @keyframes pulse { 0%, 100% { opacity: 0.4; transform: scale(1); } 50% { opacity: 0.7; transform: scale(1.15); } }
+
+        .overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(10, 13, 18, 0.85); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); z-index: 100; justify-content: center; align-items: center; padding: 20px; }
+        .overlay-content { background: linear-gradient(180deg, var(--card-bg-2) 0%, var(--card-bg) 100%); padding: 28px 24px; border-radius: 24px; text-align: center; max-width: 380px; width: 100%; box-shadow: var(--shadow-lg); border: 1px solid var(--border-strong); animation: popIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        @keyframes popIn { from { opacity: 0; transform: scale(0.85) translateY(20px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+        .error-icon { font-size: 48px; margin-bottom: 12px; display: inline-block; animation: shake 0.6s; }
+        .overlay-content h3 { font-family: 'Playfair Display', serif; font-style: italic; font-size: 26px; margin: 0 0 12px; color: var(--wrong); }
+        #error-correct-answer { font-size: 17px; margin-bottom: 16px; line-height: 1.5; color: var(--text); }
+        #error-correct-answer strong { color: var(--emerald); font-size: 19px; }
+        #error-correct-answer i { color: var(--text-dim); font-size: 15px; }
+        .overlay-content p[style*="f39c12"] { color: var(--gold) !important; font-size: 13px !important; font-weight: 700 !important; letter-spacing: 0.04em; text-transform: uppercase; background: rgba(245, 158, 11, 0.1); padding: 10px 14px; border-radius: 12px; border: 1px solid rgba(245, 158, 11, 0.2); margin-bottom: 20px !important; }
+
+        #success-sticker { display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 200; font-size: 100px; animation: popHeart 0.9s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; pointer-events: none; filter: drop-shadow(0 10px 30px rgba(16, 185, 129, 0.6)); }
+        @keyframes popHeart { 0% { opacity: 0; transform: translate(-50%, -50%) scale(0.3) rotate(-20deg); } 40% { opacity: 1; transform: translate(-50%, -50%) scale(1.3) rotate(10deg); } 70% { transform: translate(-50%, -50%) scale(1) rotate(-5deg); } 100% { opacity: 0; transform: translate(-50%, -50%) scale(1.6) rotate(0deg); } }
+
+        .particle-burst { position: fixed; background-size: contain; background-repeat: no-repeat; background-position: center; pointer-events: none; z-index: 9999; will-change: transform, opacity; animation: fly 2.5s cubic-bezier(0.15, 0.85, 0.3, 1) forwards; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.4)); }
+        @keyframes fly { 0% { opacity: 1; transform: scale(0.3) translate(0, 0) rotate(0deg); } 30% { opacity: 1; } 100% { opacity: 0; transform: scale(1.2) translate(var(--tx), var(--ty)) rotate(var(--rot)); } }
+
+        select.btn { appearance: none; -webkit-appearance: none; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%239aa3b2'><path d='M5 7l5 5 5-5z'/></svg>"); background-repeat: no-repeat; background-position: right 14px center; background-size: 18px; padding-right: 40px; }
+
+        @media (max-width: 380px) {
+            h1 { font-size: 36px; }
+            .card-name { font-size: 24px; }
+            .glossary-grid { gap: 10px; }
+            .mini-card-title { font-size: 13px; }
+            .option { font-size: 14px; padding: 14px 16px; }
+            .chicken-btn { width: 58px; height: 58px; font-size: 28px; }
+        }
+
+        @media (min-width: 430px) {
+            #app { padding: 28px 20px 40px; }
+            .glossary-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+        }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <div id="screen-main" class="screen active">
+            <h1>Мир Природы</h1>
+            <p class="subtitle">Орнитология · Полевые анкеты</p>
+            <div class="menu-card">
+                <button class="btn gold" onclick="startTest('ALL')">🌿 Тест по ВСЕМ разделам</button>
+                <button class="btn primary" onclick="showScreen('screen-birds')">🐦 Птицы (AVES)</button>
+                <button class="btn disabled">🦊 Млекопитающие (Скоро)</button>
+                <button class="btn disabled">🌱 Растения (Скоро)</button>
+            </div>
+        </div>
+
+        <div id="screen-birds" class="screen">
+            <div class="top-bar">
+                <button class="back-btn" onclick="showScreen('screen-main')">← Назад</button>
+                <h2>Птицы</h2>
+                <div style="width: 70px;"></div>
+            </div>
+            <div class="menu-card">
+                <button class="btn outline" onclick="openGlossary()" style="border-color: var(--emerald); color: var(--emerald);">👀 Глоссарий (Анкеты)</button>
+                <select id="family-filter" class="btn outline">
+                    <option value="all">Все семейства</option>
+                </select>
+                <button class="btn primary" onclick="startTest('ru')">🇷🇺 Тренировка (Русский)</button>
+                <button class="btn primary" onclick="startTest('latin')">🏛 Тренировка (Латынь)</button>
+                <button class="btn secondary" onclick="startTest('mixed')">🎯 Смешанный экзамен</button>
+                <button class="btn secondary" onclick="startReview()" style="color: var(--gold); border-color: rgba(245, 158, 11, 0.3);">⚠️ Работа над ошибками (<span id="mistakes-count">0</span>)</button>
+            </div>
+        </div>
+
+        <div id="screen-test" class="screen">
+            <div class="top-bar">
+                <button class="back-btn" onclick="showScreen(currentCategory === 'ALL' ? 'screen-main' : 'screen-birds')">← Выход</button>
+                <div class="stats" id="progress-bar"></div>
+            </div>
+            <div class="photo-container">
+                <img id="test-photo" src="" alt="Фото" onerror="this.style.display='none'">
+            </div>
+            <div class="options" id="options-container"></div>
+        </div>
+
+        <div id="screen-glossary" class="screen">
+            <div class="top-bar">
+                <button class="back-btn" onclick="showScreen('screen-birds')">← Назад</button>
+                <h2>Глоссарий</h2>
+                <div style="width: 70px;"></div>
+            </div>
+            <div class="glossary-grid" id="glossary-grid"></div>
+        </div>
+
+        <div id="screen-card" class="screen">
+            <div class="top-bar">
+                <button class="back-btn" onclick="openGlossary()">← Назад</button>
+                <div style="font-size: 12px; color: var(--text-mute); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;">Двойной тап по краю</div>
+            </div>
+            <div class="full-card-container" id="full-card-container"></div>
+        </div>
+
+        <div class="overlay" id="error-popup">
+            <div class="overlay-content">
+                <div class="error-icon">❌</div>
+                <h3>Неправильно!</h3>
+                <p id="error-correct-answer"></p>
+                <p style="color: #f39c12; font-size: 14px; font-weight: bold; margin-bottom: 20px;">+2 дополнительных вопроса добавлено!</p>
+                <button class="btn primary" onclick="nextQuestionManual()">Продолжить →</button>
+            </div>
+        </div>
+
+        <div id="success-sticker">💚</div>
+    </div>
+
+    <script src="birds.js?v=12"></script>
+    <script>
+        const MY_EMAIL = "pauk.birdie@yandex.ru";
+
+        const DECORATIONS = {
+            'BIRDS': [
+                `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="%23d4a373"/><stop offset="100%" stop-color="%23a0522d"/></linearGradient></defs><path d="M80 15 C 50 5, 20 40, 15 70 L 40 55 C 60 40, 75 25, 80 15 Z" fill="url(%23g1)"/><path d="M80 15 L 15 70" stroke="%236b4423" stroke-width="2"/></svg>`,
+                `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="g2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="%23ffffff"/><stop offset="100%" stop-color="%23808080"/></linearGradient></defs><path d="M80 15 C 50 5, 20 40, 15 70 L 40 55 C 60 40, 75 25, 80 15 Z" fill="url(%23g2)"/><path d="M80 15 L 15 70" stroke="%23aaaaaa" stroke-width="2"/></svg>`
+            ],
+            'MAMMALS': [`data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="60" r="25" fill="%238B4513"/><circle cx="25" cy="35" r="10" fill="%238B4513"/><circle cx="50" cy="25" r="10" fill="%238B4513"/><circle cx="75" cy="35" r="10" fill="%238B4513"/></svg>`],
+            'TREES': [`data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M50 10 C 80 20, 90 50, 50 90 C 10 50, 20 20, 50 10 Z" fill="%234caf50"/><path d="M50 10 L 50 90" stroke="%232e7d32" stroke-width="3"/></svg>`],
+            'PLANTS': [`data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="15" fill="%23ffeb3b"/><circle cx="50" cy="25" r="15" fill="%23e91e63"/><circle cx="50" cy="75" r="15" fill="%23e91e63"/><circle cx="25" cy="50" r="15" fill="%23e91e63"/><circle cx="75" cy="50" r="15" fill="%23e91e63"/></svg>`],
+            'AMPHIBIANS': [`data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><ellipse cx="50" cy="60" rx="30" ry="20" fill="%234caf50"/><circle cx="30" cy="40" r="10" fill="%234caf50"/><circle cx="70" cy="40" r="10" fill="%234caf50"/><circle cx="30" cy="40" r="5" fill="%23000"/><circle cx="70" cy="40" r="5" fill="%23000"/></svg>`],
+            'FISH': [`data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M20 50 C 40 20, 80 20, 90 50 C 80 80, 40 80, 20 50 Z" fill="%2303a9f4"/><path d="M20 50 L 5 30 L 5 70 Z" fill="%2303a9f4"/><circle cx="70" cy="45" r="4" fill="%23000"/></svg>`]
+        };
+
+        const CATEGORIES = { 'BIRDS': { name: "Птицы", items: window.BIRDS || [] } };
+        let ALL_ITEMS = [];
+        for (let key in CATEGORIES) { ALL_ITEMS = ALL_ITEMS.concat(CATEGORIES[key].items); }
+
+        let progress = JSON.parse(localStorage.getItem('natureAppProgress')) || {};
+        let adminNotes = JSON.parse(localStorage.getItem('natureAppNotes')) || {};
+
+        let currentCategory = 'BIRDS';
+        let currentTestItems = [];
+        let currentIndex = 0;
+        let score = 0;
+        let testMode = 'ru';
+        let isReviewMode = false;
+        let answered = false;
+        let currentCardIndex = 0;
+
+        function showScreen(id, saveToStorage = true) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            if (saveToStorage) sessionStorage.setItem('natureAppCurrentScreen', id);
+            if (id !== 'screen-card') window.scrollTo(0, 0);
+        }
+
+        function restoreLastScreen() {
+            const lastScreen = sessionStorage.getItem('natureAppCurrentScreen');
+            if (lastScreen) {
+                if (lastScreen === 'screen-glossary') {
+                    openGlossary(false);
+                } else if (lastScreen === 'screen-card') {
+                    const grid = document.getElementById('glossary-grid');
+                    grid.innerHTML = '';
+                    CATEGORIES[currentCategory].items.forEach((bird, index) => {
+                        let div = document.createElement('div');
+                        div.className = 'mini-card';
+                        div.onclick = () => openFullCard(index);
+                        div.innerHTML = `<div class="mini-card-img-box"><img src="${bird.photo}" onerror="this.style.display='none'"></div><div class="mini-card-info"><div class="mini-card-title">${bird.ru}</div></div>`;
+                        grid.appendChild(div);
+                    });
+                    const savedIndex = parseInt(sessionStorage.getItem('natureAppCardIndex')) || 0;
+                    openFullCard(savedIndex, false);
+                } else if (lastScreen === 'screen-test') {
+                    showScreen('screen-birds', true);
+                } else {
+                    showScreen(lastScreen, false);
+                }
+            }
+        }
+
+        function saveData() { localStorage.setItem('natureAppProgress', JSON.stringify(progress)); localStorage.setItem('natureAppNotes', JSON.stringify(adminNotes)); updateMenuStats(); }
+        function updateMenuStats() { let m = 0; for (let id in progress) if (progress[id].inMistakes) m++; const el = document.getElementById('mistakes-count'); if (el) el.innerText = m; }
+
+        function initFilters() {
+            const families = [...new Set(CATEGORIES['BIRDS'].items.map(b => b.family))].sort();
+            const filter = document.getElementById('family-filter');
+            families.forEach(f => { if(!f) return; let opt = document.createElement('option'); opt.value = f; opt.innerText = f; filter.appendChild(opt); });
+            updateMenuStats();
+        }
+
+        function startTest(mode) {
+            if (mode !== 'ALL') currentCategory = 'BIRDS';
+            testMode = mode === 'ALL' ? 'mixed' : mode; isReviewMode = false;
+            let pool = currentCategory === 'ALL' ? [...ALL_ITEMS] : (document.getElementById('family-filter').value === 'all' ? [...CATEGORIES[currentCategory].items] : CATEGORIES[currentCategory].items.filter(b => b.family === document.getElementById('family-filter').value));
+            let targetLength = Math.max(100, Math.ceil(pool.length / 10) * 10);
+            let testItems = pool.length >= targetLength ? pool.sort(() => Math.random() - 0.5).slice(0, targetLength) : [...pool];
+            while (testItems.length < targetLength) testItems.push(pool[Math.floor(Math.random() * pool.length)]);
+            currentTestItems = testItems.sort(() => Math.random() - 0.5);
+            currentIndex = 0; score = 0; showScreen('screen-test', true); showQuestion();
+        }
+
+        function startReview() {
+            isReviewMode = true;
+            let pool = CATEGORIES[currentCategory].items.filter(b => progress[b.id] && progress[b.id].inMistakes);
+            if (pool.length === 0) { alert("Нет птиц с ошибками!"); return; }
+            let targetLength = Math.max(100, Math.ceil(pool.length / 10) * 10);
+            let testItems = [...pool];
+            while (testItems.length < targetLength) testItems.push(pool[Math.floor(Math.random() * pool.length)]);
+            currentTestItems = testItems.sort(() => Math.random() - 0.5); currentIndex = 0; score = 0; testMode = 'mixed'; showScreen('screen-test', true); showQuestion();
+        }
+
+        function showQuestion() {
+            document.getElementById('error-popup').style.display = 'none';
+            if (currentIndex >= currentTestItems.length) { showScreen(currentCategory === 'ALL' ? 'screen-main' : 'screen-birds', true); alert(`Тест завершен! Правильно: ${score} из ${currentTestItems.length}`); return; }
+            answered = false;
+            const bird = currentTestItems[currentIndex];
+            document.getElementById('progress-bar').innerText = `Вопрос ${currentIndex + 1} из ${currentTestItems.length} · ✓ ${score}`;
+            const img = document.getElementById('test-photo'); img.style.display = 'block'; img.src = bird.photo;
+            let askLatin = testMode === 'latin' || (testMode === 'mixed' && Math.random() > 0.5);
+            let correctAnswer = askLatin ? bird.latin : bird.ru;
+            let options = [correctAnswer];
+            let optionPool = [...(currentCategory === 'ALL' ? ALL_ITEMS : CATEGORIES[currentCategory].items)].filter(b => b.id !== bird.id);
+            while (options.length < 4 && optionPool.length > 0) {
+                let randBird = optionPool.splice(Math.floor(Math.random() * optionPool.length), 1)[0];
+                let randAnswer = askLatin ? randBird.latin : randBird.ru;
+                if (!options.includes(randAnswer)) options.push(randAnswer);
+            }
+            options.sort(() => Math.random() - 0.5);
+            const container = document.getElementById('options-container'); container.innerHTML = '';
+            options.forEach(opt => {
+                let btn = document.createElement('button'); btn.className = 'option'; btn.innerText = opt;
+                btn.onclick = () => checkAnswer(btn, opt, correctAnswer, bird); container.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(btn, selected, correct, bird) {
+            if (answered) return; answered = true;
+            document.querySelectorAll('.option').forEach(b => { if (b.innerText === correct) b.classList.add('correct'); b.style.pointerEvents = 'none'; });
+            if (!progress[bird.id]) progress[bird.id] = { correct: 0, wrong: 0, inMistakes: false, reviewStreak: 0 };
+            if (selected === correct) {
+                score++; btn.classList.add('correct'); progress[bird.id].correct++;
+                if (isReviewMode) { progress[bird.id].reviewStreak = (progress[bird.id].reviewStreak || 0) + 1; if (progress[bird.id].reviewStreak >= 2) { progress[bird.id].inMistakes = false; progress[bird.id].reviewStreak = 0; } }
+                saveData();
+                const sticker = document.getElementById('success-sticker');
+                sticker.style.display = 'block'; sticker.style.animation = 'none'; sticker.offsetHeight;
+                sticker.style.animation = 'popHeart 0.9s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards';
+                setTimeout(() => { sticker.style.display = 'none'; currentIndex++; showQuestion(); }, 1000);
+            } else {
+                btn.classList.add('wrong'); progress[bird.id].wrong++; progress[bird.id].inMistakes = true; progress[bird.id].reviewStreak = 0;
+                let mistakePool = CATEGORIES[currentCategory === 'ALL' ? 'BIRDS' : currentCategory].items.filter(b => progress[b.id] && progress[b.id].inMistakes);
+                if (mistakePool.length === 0) mistakePool = [bird];
+                for (let i = 0; i < 2; i++) {
+                    let extraBird = mistakePool[Math.floor(Math.random() * mistakePool.length)];
+                    let remaining = currentTestItems.slice(currentIndex + 1, currentIndex + 6);
+                    let attempts = 0;
+                    while (remaining.includes(extraBird) && attempts < 15) { extraBird = mistakePool[Math.floor(Math.random() * mistakePool.length)]; attempts++; }
+                    let remainingLength = currentTestItems.length - currentIndex;
+                    let insertPos = currentIndex + 1 + Math.floor(Math.random() * remainingLength);
+                    currentTestItems.splice(insertPos, 0, extraBird);
+                }
+                document.getElementById('error-correct-answer').innerHTML = `Правильный ответ:<br><strong>${bird.ru}</strong><br><i>${bird.latin}</i>`;
+                document.getElementById('error-popup').style.display = 'flex'; saveData();
+            }
+        }
+
+        function nextQuestionManual() { currentIndex++; showQuestion(); }
+
+        function openGlossary(save = true) {
+            const grid = document.getElementById('glossary-grid'); grid.innerHTML = '';
+            CATEGORIES[currentCategory].items.forEach((bird, index) => {
+                let div = document.createElement('div'); div.className = 'mini-card'; div.onclick = () => openFullCard(index);
+                div.innerHTML = `<div class="mini-card-img-box"><img src="${bird.photo}" onerror="this.style.display='none'"></div><div class="mini-card-info"><div class="mini-card-title">${bird.ru}</div></div>`;
+                grid.appendChild(div);
+            });
+            showScreen('screen-glossary', save);
+        }
+
+        function openFullCard(index, save = true) {
+            const container = document.getElementById('full-card-container'); container.innerHTML = '';
+            const items = CATEGORIES[currentCategory].items;
+
+            items.forEach((bird, i) => {
+                let note = adminNotes[bird.id] || "";
+
+                let kkHtml = '';
+                if (bird.kk) {
+                    let trendClass = bird.trend === 'up' ? 'trend-up' : (bird.trend === 'down' ? 'trend-down' : '');
+                    let trendHtml = trendClass ? `<div class="trend-icon ${trendClass}"></div>` : '';
+                    kkHtml = `
+                        <div class="kk-container">
+                            ${trendHtml}
+                            <div class="kk-shield kk-${bird.kk}" title="Красная книга: Категория ${bird.kk}">${bird.kk}</div>
+                        </div>
+                    `;
+                }
+
+                let subject = encodeURIComponent(`Правка для ${bird.ru} (${bird.latin})`);
+                let body = encodeURIComponent(`Птица: ${bird.ru} (${bird.latin})\n\nОшибка/Предложение:\n`);
+                let mailtoLink = `mailto:${MY_EMAIL}?subject=${subject}&body=${body}`;
+
+                let card = document.createElement('div'); card.className = 'full-card';
+                card.innerHTML = `
+                    <div class="full-card-img-wrapper" style="--bg-img: url('${bird.photo}')">
+                        <style>.full-card:nth-child(${i+1}) .full-card-img-wrapper::before { background-image: url('${bird.photo}'); }</style>
+                        <img src="${bird.photo}" onerror="this.style.display='none'">
+                        ${kkHtml}
+                    </div>
+                    <div class="full-card-content">
+                        <div class="card-name">${bird.ru}</div>
+                        <div class="card-latin">${bird.latin}</div>
+                        <div class="admin-notes"><i>Семейство · ${bird.family}</i><br>${note ? note : ''}</div>
+                        <div class="action-btns">
+                            <a href="${mailtoLink}" class="round-btn mail" title="Сообщить об ошибке">✉️</a>
+                            <button class="chicken-btn" onclick="playAudio('${bird.id}', this)" title="Голос птицы">🐔</button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+
+            setTimeout(() => { const cards = container.querySelectorAll('.full-card'); if(cards[index]) cards[index].scrollIntoView({ behavior: 'instant', inline: 'start' }); }, 50);
+            currentCardIndex = index; sessionStorage.setItem('natureAppCardIndex', currentCardIndex); showScreen('screen-card', save);
+        }
+
+        function playAudio(id, btn) {
+            if (btn) {
+                btn.classList.remove('playing');
+                void btn.offsetWidth;
+                btn.classList.add('playing');
+                setTimeout(() => btn.classList.remove('playing'), 600);
+            }
+            alert("Включаю голос птицы! Файл: audio/birds/" + id + ".mp3");
+        }
+
+        function triggerParticles(x, y, direction) {
+            let icons = DECORATIONS[currentCategory] || DECORATIONS['BIRDS'];
+
+            for (let i = 0; i < 18; i++) {
+                let particle = document.createElement('div');
+                particle.className = 'particle-burst';
+                particle.style.backgroundImage = `url('${icons[Math.floor(Math.random() * icons.length)]}')`;
+                particle.style.left = x + 'px';
+                particle.style.top = y + 'px';
+
+                let size = Math.random() * 36 + 22;
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                particle.style.opacity = (Math.random() * 0.5 + 0.3).toFixed(2);
+                particle.style.animationDelay = (Math.random() * 0.15) + 's';
+
+                let tx, ty;
+                if (direction === 'right') { tx = -(Math.random() * 320 + 120); ty = (Math.random() - 0.5) * 320; }
+                else if (direction === 'left') { tx = (Math.random() * 320 + 120); ty = (Math.random() - 0.5) * 320; }
+                else { tx = (Math.random() - 0.5) * 420; ty = (Math.random() - 0.5) * 420; }
+
+                let rot = (Math.random() - 0.5) * 900;
+                particle.style.setProperty('--tx', tx + 'px');
+                particle.style.setProperty('--ty', ty + 'px');
+                particle.style.setProperty('--rot', rot + 'deg');
+
+                document.body.appendChild(particle);
+                setTimeout(() => particle.remove(), 2600);
+            }
+        }
+
+        const container = document.getElementById('full-card-container');
+        let startX = 0, startY = 0, lastTap = 0;
+
+        function handleStart(e) {
+            let clientX, clientY;
+            if (e.type === 'touchstart') { clientX = e.touches[0].clientX; clientY = e.touches[0].clientY; }
+            else { clientX = e.clientX; clientY = e.clientY; }
+            startX = clientX; startY = clientY;
+        }
+
+        function handleEnd(e) {
+            let clientX, clientY;
+            if (e.type === 'touchend' || e.type === 'touchcancel') { clientX = e.changedTouches[0].clientX; clientY = e.changedTouches[0].clientY; }
+            else { clientX = e.clientX; clientY = e.clientY; }
+
+            const diffX = startX - clientX;
+            const diffY = startY - clientY;
+            const rect = container.getBoundingClientRect();
+            const tapX = clientX - rect.left;
+
+            if (Math.abs(diffX) > 40 && Math.abs(diffY) < 80) {
+                let direction = diffX > 0 ? 'right' : 'left';
+                triggerParticles(startX, startY, direction);
+            }
+            else if (Math.abs(diffX) < 10 && Math.abs(diffY) < 10) {
+                const now = Date.now();
+                const timesince = now - lastTap;
+                if (timesince < 300 && timesince > 0) {
+                    let direction = null;
+                    if (tapX < rect.width * 0.3) direction = 'left';
+                    else if (tapX > rect.width * 0.7) direction = 'right';
+
+                    if (direction) {
+                        swipeCard(direction === 'left' ? -1 : 1, clientX, clientY, direction);
+                    }
+                    lastTap = 0;
+                } else {
+                    lastTap = now;
+                }
+            }
+        }
+
+        container.addEventListener('touchstart', handleStart, { passive: true });
+        container.addEventListener('touchend', handleEnd);
+        container.addEventListener('mousedown', handleStart);
+        container.addEventListener('mouseup', handleEnd);
+
+        function swipeCard(direction, x, y, featherDir) {
+            currentCardIndex += direction;
+            const cards = container.querySelectorAll('.full-card');
+            if (currentCardIndex < 0) currentCardIndex = 0;
+            if (currentCardIndex >= cards.length) currentCardIndex = cards.length - 1;
+
+            cards[currentCardIndex].scrollIntoView({ behavior: 'smooth', inline: 'start' });
+            sessionStorage.setItem('natureAppCardIndex', currentCardIndex);
+            triggerParticles(x, y, featherDir);
+        }
+
+        function updateCardIndex() {
+            const cardWidth = container.offsetWidth;
+            currentCardIndex = Math.round(container.scrollLeft / cardWidth);
+            sessionStorage.setItem('natureAppCardIndex', currentCardIndex);
+        }
+
+        initFilters();
+        container.addEventListener('scroll', updateCardIndex);
+        restoreLastScreen();
+    </script>
+</body>
+</html>
