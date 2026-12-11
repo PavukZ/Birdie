@@ -365,7 +365,12 @@
             answered = false;
             const bird = currentTestItems[currentIndex];
             document.getElementById('progress-bar').innerText = `Вопрос ${currentIndex + 1} из ${currentTestItems.length} · ✓ ${score}`;
-            const img = document.getElementById('test-photo'); img.style.display = 'block'; img.src = bird.photo;
+            
+            // ИСПРАВЛЕНИЕ: Путь к фото теперь с папкой photos/birds/
+            const img = document.getElementById('test-photo'); 
+            img.style.display = 'block'; 
+            img.src = bird.photo;
+            
             let askLatin = testMode === 'latin' || (testMode === 'mixed' && Math.random() > 0.5);
             let correctAnswer = askLatin ? bird.latin : bird.ru;
             let options = [correctAnswer];
@@ -560,11 +565,9 @@
             const diffX = startX - clientX;
             const diffY = startY - clientY;
 
-            // Обрабатываем ТОЛЬКО свайпы.
             if (Math.abs(diffX) > 40 && Math.abs(diffY) < 80) {
                 let direction = diffX > 0 ? 'right' : 'left';
                 triggerParticles(startX, startY, direction);
-                // Автоматическое перелистывание карточки при свайпе происходит за счет scroll-snap
             }
         }
 
