@@ -40,7 +40,7 @@ window.BIRDS = [
   { id: "larus_ridibundus",        photo: "photos/birds/larus_ridibundus.jpg",        ru: "Чайка обыкновенная",      latin: "Larus ridibundus",        family: "Laridae" },
 
   // ─── О. Голуби — Columbiformes / Сем. Голубиные — Columbidae ───
-  { id: "columba_palumbus",        photo: "photos/birds/columba_palumbus.jpg",        ru: "Вяхирь",                  latin: "Columba palumbus",        family: "Columbidae" },
+  { id: "Columba_palumbus_EM1B1397_27445478998",        photo: "photos/birds/columba_palumbus.jpg",        ru: "Вяхирь",                  latin: "Columba palumbus",        family: "Columbidae" },
 
   // ─── О. Кукушки — Cuculiformes / Сем. Кукушки — Cuculidae ───
   { id: "cuculus_canorus",         photo: "photos/birds/cuculus_canorus.jpg",         ru: "Кукушка обыкновенная",    latin: "Cuculus canorus",         family: "Cuculidae" },
