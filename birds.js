@@ -33,7 +33,7 @@ window.BIRDS = [
 
   // ─── О. Кулики — Charadriiformes / Сем. Ржанки — Charadriidae ───
   { id: "gallinago_gallinago",     photo: "photos/birds/gallinago_gallinago.jpg",     ru: "Бекас",                   latin: "Gallinago gallinago",     family: "Charadriidae" },
-  { id: "scolopax_rusticola",      photo: "photos/birds/scolopax_rusticola.jpg",      ru: "Вальдшнеп",               latin: "Scolopax rusticola",      family: "Charadriidae" },
+  { id: "scolopax_rusticola",      photo: "photos/birds/scolopax_rusticola.webp",      ru: "Вальдшнеп",               latin: "Scolopax rusticola",      family: "Charadriidae" },
   { id: "numenius_arquata",        photo: "photos/birds/numenius_arquata.jpg",        ru: "Кроншнеп большой",        latin: "Numenius arquata",        family: "Charadriidae", kk: "2", trend: "down" },
 
   // ─── О. Чайки — Lariformes / Сем. Чайковые — Laridae ───
