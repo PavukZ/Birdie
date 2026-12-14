@@ -1,6 +1,7 @@
 const BIRDS = window.BIRDS || [];
 const MY_EMAIL = "pauk.birdie@yandex.ru";
 let currentAudio = null;
+let toastTimeout = null;
 
 const DECORATIONS = {
     'BIRDS': [
@@ -132,7 +133,7 @@ function showQuestion() {
     
     const img = document.getElementById('test-photo'); 
     img.style.display = 'block'; 
-    img.src = bird.photos[0]; // Берем первое фото для теста
+    img.src = bird.photos[0];
     
     let askLatin = testMode === 'latin' || (testMode === 'mixed' && Math.random() > 0.5);
     let correctAnswer = askLatin ? bird.latin : bird.ru;
@@ -187,7 +188,6 @@ function openGlossary(save = true) {
     const grid = document.getElementById('glossary-grid'); grid.innerHTML = '';
     CATEGORIES[currentCategory].items.forEach((bird, index) => {
         let div = document.createElement('div'); div.className = 'mini-card'; div.onclick = () => openFullCard(index);
-        // Для мини-карточки берем первое фото из массива
         div.innerHTML = `<div class="mini-card-img-box"><img src="${bird.photos[0]}" onerror="this.style.display='none'"></div><div class="mini-card-info"><div class="mini-card-title">${bird.ru}</div></div>`;
         grid.appendChild(div);
     });
@@ -207,14 +207,10 @@ function openFullCard(index, save = true) {
             kkHtml = `<div class="kk-container btn-interactive" onclick="event.stopPropagation(); showKkInfo('${bird.kk}')">${trendHtml}<div class="kk-shield kk-${bird.kk}">${bird.kk}</div></div>`;
         }
 
-        // Создаем HTML для карусели фото
         let carouselHtml = `<div class="photo-carousel" onscroll="updateDots(this)">`;
-        bird.photos.forEach(p => {
-            carouselHtml += `<img src="${p}" onerror="this.style.display='none'">`;
-        });
+        bird.photos.forEach(p => { carouselHtml += `<img src="${p}" onerror="this.style.display='none'">`; });
         carouselHtml += `</div>`;
         
-        // Точки для карусели, если фото больше одного
         let dotsHtml = '';
         if (bird.photos.length > 1) {
             dotsHtml = `<div class="carousel-dots">`;
@@ -276,9 +272,6 @@ function showKkInfo(category) {
     document.getElementById('kk-info-popup').style.display = 'flex';
 }
 
-let currentAudio = null;
-let toastTimeout = null;
-
 function showToast(message) {
     let toast = document.getElementById('toast');
     if (!toast) {
@@ -289,7 +282,7 @@ function showToast(message) {
     toast.innerText = message;
     toast.classList.add('show');
     clearTimeout(toastTimeout);
-    toastTimeout = setTimeout(() => toast.classList.remove('show'), 2500);
+    toastTimeout = setTimeout(() => { toast.classList.remove('show'); }, 2500);
 }
 
 function stopAudio() {
@@ -307,9 +300,7 @@ function playAudio(id, btn) {
         btn.classList.add('squeezing');
         setTimeout(() => btn.classList.remove('squeezing'), 700);
     }
-
     stopAudio();
-
     currentAudio = new Audio(`audio/birds/${id}.mp3`);
     currentAudio.play().catch(e => {
         console.log("Аудио не найдено:", id);
