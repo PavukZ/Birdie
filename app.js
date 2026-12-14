@@ -276,6 +276,30 @@ function showKkInfo(category) {
     document.getElementById('kk-info-popup').style.display = 'flex';
 }
 
+let currentAudio = null;
+let toastTimeout = null;
+
+function showToast(message) {
+    let toast = document.getElementById('toast');
+    if (!toast) {
+        toast = document.createElement('div');
+        toast.id = 'toast';
+        document.body.appendChild(toast);
+    }
+    toast.innerText = message;
+    toast.classList.add('show');
+    clearTimeout(toastTimeout);
+    toastTimeout = setTimeout(() => toast.classList.remove('show'), 2500);
+}
+
+function stopAudio() {
+    if (currentAudio) {
+        currentAudio.pause();
+        currentAudio.currentTime = 0;
+        currentAudio = null;
+    }
+}
+
 function playAudio(id, btn) {
     if (btn) {
         btn.classList.remove('squeezing');
@@ -283,17 +307,13 @@ function playAudio(id, btn) {
         btn.classList.add('squeezing');
         setTimeout(() => btn.classList.remove('squeezing'), 700);
     }
-    
-    if (currentAudio) {
-        currentAudio.pause();
-        currentAudio.currentTime = 0;
-    }
 
-    // Путь к аудиофайлу. Убедитесь, что файлы лежат в папке audio/birds/
+    stopAudio();
+
     currentAudio = new Audio(`audio/birds/${id}.mp3`);
     currentAudio.play().catch(e => {
-        console.log("Аудио не найдено");
-        alert("Аудиофайл для этой птицы пока не загружен!");
+        console.log("Аудио не найдено:", id);
+        showToast("🔇 Голос этой птицы пока не загружен");
     });
 }
 
@@ -329,6 +349,7 @@ function handleStart(e) {
 
 function handleEnd(e) {
     if (e.target.closest('.btn-interactive')) return;
+    stopAudio();
     let clientX, clientY;
     if (e.type === 'touchend' || e.type === 'touchcancel') { clientX = e.changedTouches[0].clientX; clientY = e.changedTouches[0].clientY; }
     else { clientX = e.clientX; clientY = e.clientY; }
