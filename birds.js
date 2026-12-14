@@ -125,7 +125,7 @@ window.BIRDS = [
   { id: "oriolus_oriolus",         photo: "photos/birds/oriolus_oriolus.jpg",         ru: "Иволга обыкновенная",     latin: "Oriolus oriolus",         family: "Oriolidae" },
   // Сем. Вороновые — Corvidae
   { id: "corvus_corax",            photo: "photos/birds/corvus_corax.jpg",            ru: "Ворон",                   latin: "Corvus corax",            family: "Corvidae" },
-  { id: "corvus_corone",           photo: "photos/birds/corvus_corone.jpg",           ru: "Ворона",                  latin: "Corvus corone",           family: "Corvidae" },
+  { id: "corvus_corone",           photo: "photos/birds/corvus_corone.png",           ru: "Ворона",                  latin: "Corvus corone",           family: "Corvidae" },
   { id: "pica_pica",               photo: "photos/birds/pica_pica.jpg",               ru: "Сорока",                  latin: "Pica pica",               family: "Corvidae" },
   { id: "garrulus_glandarius",     photo: "photos/birds/garrulus_glandarius.jpg",     ru: "Сойка",                   latin: "Garrulus glandarius",     family: "Corvidae" },
   { id: "nucifraga_caryocatactes", photo: "photos/birds/nucifraga_caryocatactes.jpg", ru: "Кедровка",                latin: "Nucifraga caryocatactes", family: "Corvidae" }
