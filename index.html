@@ -14,148 +14,12 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800;850&display=swap" rel="stylesheet">
 
-    <style>
-        :root {
-            --bg: #0a0d12; --bg-elev: #12161d; --card-bg: #161b24; --card-bg-2: #1b2230;
-            --border: rgba(255, 255, 255, 0.06); --border-strong: rgba(255, 255, 255, 0.12);
-            --text: #f4f6fa; --text-dim: #9aa3b2; --text-mute: #6b7280;
-            --emerald: #10b981; --emerald-deep: #059669; --emerald-glow: rgba(16, 185, 129, 0.35);
-            --gold: #f59e0b; --gold-deep: #d97706; --sapphire: #3b82f6; --sapphire-deep: #1d4ed8;
-            --correct: #10b981; --correct-bg: linear-gradient(135deg, #065f46 0%, #10b981 100%);
-            --wrong: #ef4444; --wrong-bg: linear-gradient(135deg, #7f1d1d 0%, #ef4444 100%);
-            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3); --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.4);
-            --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.55); --shadow-glow: 0 0 40px rgba(16, 185, 129, 0.25);
-        }
-
-        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-        html, body { background: var(--bg); color: var(--text); margin: 0; padding: 0; font-family: 'Manrope', system-ui, -apple-system, sans-serif; font-weight: 500; letter-spacing: -0.01em; -webkit-font-smoothing: antialiased; }
-        body { background: radial-gradient(1200px 600px at 10% -10%, rgba(16, 185, 129, 0.08), transparent 60%), radial-gradient(900px 500px at 110% 10%, rgba(59, 130, 246, 0.06), transparent 60%), var(--bg); min-height: 100vh; }
-
-        #app { width: 100%; max-width: 600px; margin: 0 auto; padding: 20px 16px 40px; display: flex; flex-direction: column; min-height: 100vh; position: relative; }
-        .screen { display: none; flex-direction: column; width: 100%; }
-        .screen.active { display: flex; }
-
-        h1 { font-family: 'Manrope', sans-serif; font-weight: 850; font-size: 40px; line-height: 1.05; margin: 12px 0 6px; text-align: center; background: linear-gradient(135deg, #f4f6fa 0%, #10b981 60%, #f59e0b 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: -0.03em; }
-        h1::after { content: ""; display: block; width: 60px; height: 2px; margin: 14px auto 0; background: linear-gradient(90deg, transparent, var(--emerald), transparent); border-radius: 2px; }
-        .subtitle { text-align: center; color: var(--text-dim); font-size: 13px; margin: 0 0 28px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
-        h2 { font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 22px; margin: 0; letter-spacing: -0.02em; }
-
-        .menu-card { background: linear-gradient(180deg, var(--card-bg-2) 0%, var(--card-bg) 100%); border: 1px solid var(--border); border-radius: 24px; padding: 22px; box-shadow: var(--shadow-md); display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; }
-
-        .btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 16px 20px; background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); color: var(--text); border: 1px solid var(--border-strong); border-radius: 16px; font-size: 15px; font-weight: 600; font-family: inherit; cursor: pointer; text-align: center; text-decoration: none; transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1); letter-spacing: -0.01em; }
-        .btn:active { transform: scale(0.97); }
-        .btn.primary { background: linear-gradient(135deg, var(--emerald) 0%, var(--emerald-deep) 100%); border-color: rgba(16, 185, 129, 0.3); color: #fff; box-shadow: 0 8px 20px rgba(16, 185, 129, 0.25); }
-        .btn.gold { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); border-color: rgba(245, 158, 11, 0.3); color: #1a1206; box-shadow: 0 8px 20px rgba(245, 158, 11, 0.25); font-weight: 700; }
-        .btn.secondary { background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); }
-        .btn.outline { background: transparent; border: 1.5px solid var(--border-strong); }
-        .btn.disabled { background: #1a1f29; color: #4b5563; cursor: not-allowed; border-color: var(--border); }
-
-        .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; gap: 12px; }
-        .back-btn { background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(10px); color: var(--text); border: 1px solid var(--border-strong); padding: 10px 16px; border-radius: 14px; cursor: pointer; font-size: 13px; font-weight: 600; font-family: inherit; transition: all 0.2s; }
-        .back-btn:active { transform: scale(0.95); background: rgba(255,255,255,0.08); }
-        .stats { font-size: 13px; color: var(--text-dim); font-weight: 600; background: rgba(255, 255, 255, 0.04); padding: 8px 14px; border-radius: 12px; border: 1px solid var(--border); }
-
-        .photo-container { width: 100%; height: 42vh; min-height: 240px; background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); border-radius: 20px; margin-bottom: 18px; display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative; box-shadow: var(--shadow-md); border: 1px solid var(--border); }
-        .photo-container img { max-width: 100%; max-height: 100%; object-fit: contain; position: relative; z-index: 1; }
-
-        .options { display: grid; gap: 10px; }
-        .option { padding: 16px 18px; background: linear-gradient(135deg, var(--card-bg-2) 0%, var(--card-bg) 100%); border: 1.5px solid var(--border-strong); border-radius: 16px; cursor: pointer; font-size: 15px; font-weight: 600; text-align: left; color: var(--text); transition: all 0.25s; font-family: inherit; display: flex; align-items: center; gap: 12px; }
-        .option:hover { border-color: var(--emerald); }
-        .option.correct { background: var(--correct-bg); border-color: var(--correct); color: #fff; }
-        .option.wrong { background: var(--wrong-bg); border-color: var(--wrong); color: #fff; animation: shake 0.5s; }
-        @keyframes shake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-8px); } 40% { transform: translateX(8px); } 60% { transform: translateX(-6px); } 80% { transform: translateX(6px); } }
-
-        .glossary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding-bottom: 20px; align-content: start; }
-        .mini-card { display: flex; flex-direction: column; border-radius: 18px; overflow: hidden; cursor: pointer; background: var(--card-bg); width: 100%; box-shadow: var(--shadow-sm); border: 1px solid var(--border); transition: all 0.3s; position: relative; aspect-ratio: 3 / 4; }
-        .mini-card:hover { transform: translateY(-4px) scale(1.02); box-shadow: var(--shadow-lg); border-color: var(--emerald); }
-        .mini-card:active { transform: scale(0.97); }
-        .mini-card-img-box { position: absolute; inset: 0; background: #0f172a; overflow: hidden; }
-        .mini-card-img-box img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s; }
-        .mini-card:hover .mini-card-img-box img { transform: scale(1.08); }
-        .mini-card-info { position: absolute; left: 0; right: 0; bottom: 0; padding: 30px 12px 14px; background: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.4) 30%, rgba(0,0,0,0.85) 100%); display: flex; align-items: flex-end; justify-content: center; text-align: center; }
-        .mini-card-title { font-weight: 700; font-size: 14px; line-height: 1.2; color: #fff; text-shadow: 0 2px 8px rgba(0,0,0,0.6); }
-
-        /* Убран touch-action */
-        .full-card-container { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; width: 100%; height: calc(100vh - 100px); border-radius: 20px; gap: 14px; scroll-behavior: smooth; }
-        .full-card-container::-webkit-scrollbar { display: none; }
-        .full-card { position: relative; flex: 0 0 100%; scroll-snap-align: center; background: var(--card-bg); border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; border: 1px solid var(--border); box-shadow: var(--shadow-md); }
-
-        .full-card-img-wrapper { position: relative; width: 100%; height: 55%; background: #0f172a; flex-shrink: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; }
-        .full-card-img-wrapper::before { content: ""; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-size: cover; background-position: center; filter: blur(25px) brightness(0.5) saturate(1.3); transform: scale(1.15); z-index: 1; }
-        .full-card-img-wrapper img { position: relative; z-index: 3; width: 100%; height: 100%; object-fit: contain; padding: 10px; }
-
-        .kk-container { position: absolute; bottom: 8px; right: 12px; z-index: 10; display: flex; align-items: flex-end; gap: 1px; cursor: pointer; }
-        .kk-shield { position: relative; width: 38px; height: 46px; clip-path: polygon(50% 0%, 100% 14%, 100% 68%, 50% 100%, 0% 68%, 0% 14%); display: flex; justify-content: center; align-items: center; color: #fff; font-size: 17px; font-weight: 900; text-shadow: 0 1px 2px rgba(0,0,0,0.9), 0 0 6px rgba(0,0,0,0.6); font-family: 'Manrope', sans-serif; box-shadow: inset 0 1px 2px rgba(255,255,255,0.35), inset 0 -3px 6px rgba(0,0,0,0.5), 0 4px 12px rgba(0,0,0,0.7); border: none; }
-        .kk-shield::before { content: ""; position: absolute; inset: 3px; clip-path: polygon(50% 0%, 100% 14%, 100% 68%, 50% 100%, 0% 68%, 0% 14%); background: linear-gradient(180deg, rgba(255,255,255,0.22) 0%, transparent 35%, rgba(0,0,0,0.25) 100%); pointer-events: none; }
-        .kk-shield::after { content: ""; position: absolute; top: 8px; left: 50%; transform: translateX(-50%); width: 3px; height: 3px; border-radius: 50%; background: rgba(255,255,255,0.7); box-shadow: 0 0 4px rgba(255,255,255,0.8); }
-        .kk-0 { background: linear-gradient(160deg, #2a2a2a 0%, #4a4a4a 45%, #0a0a0a 100%); }
-        .kk-1 { background: linear-gradient(160deg, #ff4757 0%, #c0392b 50%, #7f1d1d 100%); }
-        .kk-2 { background: linear-gradient(160deg, #ff7043 0%, #e65100 50%, #bf360c 100%); }
-        .kk-3 { background: linear-gradient(160deg, #ffd54f 0%, #f57f17 50%, #e65100 100%); }
-        .kk-4 { background: linear-gradient(160deg, #66bb6a 0%, #2e7d32 50%, #1b5e20 100%); }
-        .kk-5 { background: linear-gradient(160deg, #4fc3f7 0%, #0277bd 50%, #01579b 100%); }
-
-        .trend-icon { width: 0; height: 0; border-left: 7px solid transparent; border-right: 7px solid transparent; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.7)); margin-bottom: 4px; }
-        .trend-up { border-bottom: 12px solid var(--correct); }
-        .trend-down { border-top: 12px solid var(--wrong); }
-
-        .full-card-content { padding: 22px 20px 20px; height: 45%; display: flex; flex-direction: column; overflow-y: auto; background: linear-gradient(180deg, var(--card-bg) 0%, var(--bg-elev) 100%); position: relative; }
-        .full-card-content::-webkit-scrollbar { width: 4px; }
-        .full-card-content::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 4px; }
-
-        .card-name { font-family: 'Manrope', sans-serif; font-weight: 850; font-size: 28px; margin: 0 0 4px; letter-spacing: -0.025em; line-height: 1.1; color: #fff; }
-        .card-latin { font-size: 15px; font-style: italic; color: var(--emerald); margin-bottom: 14px; font-weight: 500; opacity: 0.85; font-family: 'Manrope', sans-serif; }
-
-        .admin-notes { font-size: 13.5px; color: var(--text-dim); margin-bottom: 16px; flex-grow: 1; line-height: 1.5; }
-        .admin-notes i { color: var(--gold); font-style: normal; font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; }
-
-        .action-btns { display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 14px; border-top: 1px solid var(--border); gap: 12px; }
-        .round-btn { background: rgba(255, 255, 255, 0.06); backdrop-filter: blur(20px); border: 1px solid var(--border-strong); color: white; width: 56px; height: 56px; border-radius: 50%; font-size: 22px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.25s; text-decoration: none; box-shadow: var(--shadow-sm); }
-        .round-btn:active { transform: scale(0.9); }
-        .round-btn.mail { background: linear-gradient(135deg, rgba(239, 68, 68, 0.2) 0%, rgba(239, 68, 68, 0.1) 100%); border-color: rgba(239, 68, 68, 0.3); }
-
-        .chicken-btn { position: relative; width: 72px; height: 72px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; background: linear-gradient(135deg, rgba(245, 158, 11, 0.25) 0%, rgba(245, 158, 11, 0.08) 100%); border: 1px solid rgba(245, 158, 11, 0.35); box-shadow: 0 8px 24px rgba(245, 158, 11, 0.2), inset 0 1px 0 rgba(255,255,255,0.1); transition: transform 0.15s; overflow: visible; }
-        .chicken-btn:active { transform: scale(0.92); }
-        .chicken-svg { width: 52px; height: 62px; transition: transform 0.2s; filter: drop-shadow(0 3px 6px rgba(0,0,0,0.4)); animation: chickenIdle 2.8s ease-in-out infinite; }
-        @keyframes chickenIdle { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-2px) rotate(1.5deg); } }
-        
-        .chicken-btn.squeezing .chicken-svg { animation: chickenSqueeze 0.7s cubic-bezier(0.34, 1.56, 0.64, 1); }
-        @keyframes chickenSqueeze { 0% { transform: scaleX(1) scaleY(1) rotate(0deg); } 20% { transform: scaleX(1.28) scaleY(0.72) rotate(-4deg); } 45% { transform: scaleX(0.92) scaleY(1.08) rotate(2deg); } 70% { transform: scaleX(1.12) scaleY(0.88) rotate(-1deg); } 100% { transform: scaleX(1) scaleY(1) rotate(0deg); } }
-        
-        .squeezing-hand { position: absolute; right: -6px; bottom: -2px; width: 38px; height: 38px; opacity: 0; transform: translateX(12px) rotate(25deg); pointer-events: none; transition: all 0.25s; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5)); }
-        .chicken-btn.squeezing .squeezing-hand { opacity: 1; transform: translateX(-4px) rotate(0deg); }
-        .chicken-btn::before { content: ""; position: absolute; inset: -5px; border-radius: 50%; background: radial-gradient(circle, rgba(245, 158, 11, 0.35) 0%, transparent 70%); opacity: 0.6; z-index: -1; animation: pulse 2.2s ease-in-out infinite; }
-        @keyframes pulse { 0%, 100% { opacity: 0.3; transform: scale(1); } 50% { opacity: 0.6; transform: scale(1.12); } }
-
-        .overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(10, 13, 18, 0.85); backdrop-filter: blur(10px); z-index: 100; justify-content: center; align-items: center; padding: 20px; }
-        .overlay-content { background: linear-gradient(180deg, var(--card-bg-2) 0%, var(--card-bg) 100%); padding: 28px 24px; border-radius: 24px; text-align: center; max-width: 380px; width: 100%; box-shadow: var(--shadow-lg); border: 1px solid var(--border-strong); }
-        .error-icon { font-size: 48px; margin-bottom: 12px; }
-        .overlay-content h3 { font-family: 'Manrope', sans-serif; font-weight: 800; font-size: 26px; margin: 0 0 12px; color: var(--wrong); letter-spacing: -0.02em; }
-        #error-correct-answer { font-size: 17px; margin-bottom: 16px; line-height: 1.5; color: var(--text); }
-        #error-correct-answer strong { color: var(--emerald); font-size: 19px; font-weight: 800; }
-        #error-correct-answer i { color: var(--text-dim); font-size: 15px; }
-
-        #success-sticker { display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 200; font-size: 100px; animation: popHeart 0.9s forwards; pointer-events: none; filter: drop-shadow(0 10px 30px rgba(16, 185, 129, 0.6)); }
-        @keyframes popHeart { 0% { opacity: 0; transform: translate(-50%, -50%) scale(0.3) rotate(-20deg); } 40% { opacity: 1; transform: translate(-50%, -50%) scale(1.3) rotate(10deg); } 70% { transform: translate(-50%, -50%) scale(1) rotate(-5deg); } 100% { opacity: 0; transform: translate(-50%, -50%) scale(1.6) rotate(0deg); } }
-
-        .particle-burst { position: fixed; background-size: contain; background-repeat: no-repeat; background-position: center; pointer-events: none; z-index: 9999; animation: fly 2.5s cubic-bezier(0.15, 0.85, 0.3, 1) forwards; }
-        @keyframes fly { 0% { opacity: 1; transform: scale(0.3) translate(0, 0) rotate(0deg); } 30% { opacity: 1; } 100% { opacity: 0; transform: scale(1.2) translate(var(--tx), var(--ty)) rotate(var(--rot)); } }
-
-        .kk-info-title { font-family: 'Manrope', sans-serif; font-weight: 800; font-size: 22px; margin: 0 0 10px; color: var(--text); }
-        .kk-info-text { font-size: 15px; line-height: 1.5; color: var(--text-dim); margin-bottom: 20px; text-align: left; }
-        .kk-info-text b { color: var(--text); }
-
-        @media (max-width: 380px) {
-            h1 { font-size: 34px; }
-            .card-name { font-size: 24px; }
-            .chicken-btn { width: 66px; height: 66px; }
-            .chicken-svg { width: 46px; height: 56px; }
-            .squeezing-hand { width: 32px; height: 32px; }
-        }
-    </style>
+    <!-- Подключаем внешний CSS -->
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <div id="app">
+        <!-- ЭКРАН 1: Главное меню -->
         <div id="screen-main" class="screen active">
             <h1>Мир Природы</h1>
             <p class="subtitle">Орнитология · Полевые анкеты</p>
@@ -167,6 +31,7 @@
             </div>
         </div>
 
+        <!-- ЭКРАН 2: Меню Птиц -->
         <div id="screen-birds" class="screen">
             <div class="top-bar">
                 <button class="back-btn" onclick="showScreen('screen-main')">← Назад</button>
@@ -185,6 +50,7 @@
             </div>
         </div>
 
+        <!-- ЭКРАН 3: Тест -->
         <div id="screen-test" class="screen">
             <div class="top-bar">
                 <button class="back-btn" onclick="showScreen(currentCategory === 'ALL' ? 'screen-main' : 'screen-birds')">← Выход</button>
@@ -196,6 +62,7 @@
             <div class="options" id="options-container"></div>
         </div>
 
+        <!-- ЭКРАН 4: Глоссарий -->
         <div id="screen-glossary" class="screen">
             <div class="top-bar">
                 <button class="back-btn" onclick="showScreen('screen-birds')">← Назад</button>
@@ -205,6 +72,7 @@
             <div class="glossary-grid" id="glossary-grid"></div>
         </div>
 
+        <!-- ЭКРАН 5: Анкеты (Свайпы) -->
         <div id="screen-card" class="screen">
             <div class="top-bar">
                 <button class="back-btn" onclick="openGlossary()">← Назад</button>
@@ -213,6 +81,7 @@
             <div class="full-card-container" id="full-card-container"></div>
         </div>
 
+        <!-- Модалка: Ошибка в тесте -->
         <div class="overlay" id="error-popup">
             <div class="overlay-content">
                 <div class="error-icon">❌</div>
@@ -223,6 +92,7 @@
             </div>
         </div>
 
+        <!-- Модалка: Красная Книга -->
         <div class="overlay" id="kk-info-popup">
             <div class="overlay-content">
                 <div class="kk-info-title" id="kk-popup-title">Красная книга</div>
@@ -231,358 +101,12 @@
             </div>
         </div>
 
+        <!-- Стикер успеха -->
         <div id="success-sticker">💚</div>
     </div>
 
-    <script src="birds.js?v=17"></script>
-    <script>
-        const MY_EMAIL = "pauk.birdie@yandex.ru";
-
-        const DECORATIONS = {
-            'BIRDS': [
-                `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="%23d4a373"/><stop offset="100%" stop-color="%23a0522d"/></linearGradient></defs><path d="M80 15 C 50 5, 20 40, 15 70 L 40 55 C 60 40, 75 25, 80 15 Z" fill="url(%23g1)"/><path d="M80 15 L 15 70" stroke="%236b4423" stroke-width="2"/></svg>`
-            ]
-        };
-
-        const CHICKEN_SVG = `
-        <svg class="chicken-svg" viewBox="0 0 100 130" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-                <radialGradient id="bodyGrad" cx="40%" cy="35%" r="70%"><stop offset="0%" stop-color="#fff176"/><stop offset="50%" stop-color="#fdd835"/><stop offset="100%" stop-color="#f9a825"/></radialGradient>
-                <radialGradient id="headGrad" cx="45%" cy="40%" r="65%"><stop offset="0%" stop-color="#fff59d"/><stop offset="100%" stop-color="#fbc02d"/></radialGradient>
-            </defs>
-            <path d="M38 110 L36 126 L30 128 M36 126 L38 129 M36 126 L42 128" stroke="#c62828" stroke-width="3" fill="none" stroke-linecap="round"/>
-            <path d="M62 110 L64 126 L58 128 M64 126 L62 129 M64 126 L70 128" stroke="#c62828" stroke-width="3" fill="none" stroke-linecap="round"/>
-            <ellipse cx="50" cy="85" rx="26" ry="30" fill="url(#bodyGrad)"/>
-            <circle cx="38" cy="78" r="1.2" fill="#f57f17" opacity="0.5"/><circle cx="45" cy="72" r="1.2" fill="#f57f17" opacity="0.5"/><circle cx="55" cy="70" r="1.2" fill="#f57f17" opacity="0.5"/><circle cx="62" cy="78" r="1.2" fill="#f57f17" opacity="0.5"/><circle cx="42" cy="88" r="1.2" fill="#f57f17" opacity="0.5"/><circle cx="58" cy="88" r="1.2" fill="#f57f17" opacity="0.5"/><circle cx="50" cy="95" r="1.2" fill="#f57f17" opacity="0.5"/><circle cx="35" cy="85" r="1.2" fill="#f57f17" opacity="0.5"/><circle cx="65" cy="85" r="1.2" fill="#f57f17" opacity="0.5"/>
-            <path d="M26 80 Q20 85 24 95 Q30 92 30 85 Z" fill="url(#bodyGrad)" stroke="#f57f17" stroke-width="0.8"/>
-            <path d="M74 80 Q80 85 76 95 Q70 92 70 85 Z" fill="url(#bodyGrad)" stroke="#f57f17" stroke-width="0.8"/>
-            <path d="M42 62 Q42 48 45 38 L55 38 Q58 48 58 62 Z" fill="url(#headGrad)"/>
-            <ellipse cx="50" cy="28" rx="18" ry="16" fill="url(#headGrad)"/>
-            <path d="M42 16 Q44 6 48 10 Q50 4 52 10 Q56 6 58 16 Z" fill="#d32f2f"/>
-            <circle cx="50" cy="11" r="2.5" fill="#ef5350"/>
-            <circle cx="44" cy="25" r="4" fill="#fff"/><circle cx="56" cy="25" r="4" fill="#fff"/>
-            <circle cx="44" cy="26" r="2" fill="#1a1a1a"/><circle cx="56" cy="26" r="2" fill="#1a1a1a"/>
-            <circle cx="45" cy="25" r="0.8" fill="#fff"/><circle cx="57" cy="25" r="0.8" fill="#fff"/>
-            <circle cx="50" cy="34" r="5" fill="#c62828"/><circle cx="50" cy="34" r="3" fill="#7f1d1d"/>
-            <ellipse cx="40" cy="34" rx="2.5" ry="3.5" fill="#d32f2f"/><ellipse cx="60" cy="34" rx="2.5" ry="3.5" fill="#d32f2f"/>
-            <path d="M42 58 L50 62 L58 58 L56 64 L50 62 L44 64 Z" fill="#d32f2f"/>
-            <circle cx="50" cy="61" r="1.8" fill="#ef5350"/>
-        </svg>`;
-
-        const HAND_SVG = `
-        <svg class="squeezing-hand" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
-            <defs><linearGradient id="skinGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fde0c8"/><stop offset="100%" stop-color="#e8b896"/></linearGradient></defs>
-            <path d="M10 30 Q8 20 18 18 Q22 10 30 12 Q34 6 42 10 Q48 14 46 24 L50 32 Q52 42 42 46 L20 50 Q8 50 8 40 Z" fill="url(#skinGrad)" stroke="#c9967a" stroke-width="1"/>
-            <path d="M18 18 Q16 10 22 8 Q26 10 24 18" fill="url(#skinGrad)" stroke="#c9967a" stroke-width="0.8"/>
-            <path d="M26 14 Q26 6 32 6 Q36 8 34 16" fill="url(#skinGrad)" stroke="#c9967a" stroke-width="0.8"/>
-            <path d="M34 12 Q36 5 42 7 Q45 10 42 18" fill="url(#skinGrad)" stroke="#c9967a" stroke-width="0.8"/>
-            <path d="M10 30 Q4 28 6 34 Q8 40 14 40" fill="url(#skinGrad)" stroke="#c9967a" stroke-width="0.8"/>
-            <ellipse cx="22" cy="9" rx="2" ry="1.5" fill="#f5d5c0"/><ellipse cx="32" cy="7" rx="2" ry="1.5" fill="#f5d5c0"/><ellipse cx="42" cy="8" rx="2" ry="1.5" fill="#f5d5c0"/>
-        </svg>`;
-
-        const CATEGORIES = { 'BIRDS': { name: "Птицы", items: window.BIRDS || [] } };
-        let ALL_ITEMS = [];
-        for (let key in CATEGORIES) { ALL_ITEMS = ALL_ITEMS.concat(CATEGORIES[key].items); }
-
-        let progress = JSON.parse(localStorage.getItem('natureAppProgress')) || {};
-        let adminNotes = JSON.parse(localStorage.getItem('natureAppNotes')) || {};
-
-        let currentCategory = 'BIRDS';
-        let currentTestItems = [];
-        let currentIndex = 0;
-        let score = 0;
-        let testMode = 'ru';
-        let isReviewMode = false;
-        let answered = false;
-        let currentCardIndex = 0;
-
-        // --- ИСПОЛЬЗУЕМ LOCALSTORAGE ВМЕСТО SESSIONSTORAGE ---
-        function showScreen(id, saveToStorage = true) {
-            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-            document.getElementById(id).classList.add('active');
-            if (saveToStorage) localStorage.setItem('natureAppCurrentScreen', id);
-            if (id !== 'screen-card') window.scrollTo(0, 0);
-        }
-
-        function restoreLastScreen() {
-            const lastScreen = localStorage.getItem('natureAppCurrentScreen');
-            if (lastScreen) {
-                if (lastScreen === 'screen-glossary') {
-                    openGlossary(false);
-                } else if (lastScreen === 'screen-card') {
-                    const grid = document.getElementById('glossary-grid');
-                    grid.innerHTML = '';
-                    CATEGORIES[currentCategory].items.forEach((bird, index) => {
-                        let div = document.createElement('div');
-                        div.className = 'mini-card';
-                        div.onclick = () => openFullCard(index);
-                        div.innerHTML = `<div class="mini-card-img-box"><img src="${bird.photo}" onerror="this.style.display='none'"></div><div class="mini-card-info"><div class="mini-card-title">${bird.ru}</div></div>`;
-                        grid.appendChild(div);
-                    });
-                    // Восстанавливаем конкретную карточку по индексу
-                    const savedIndex = parseInt(localStorage.getItem('natureAppCardIndex')) || 0;
-                    openFullCard(savedIndex, false);
-                } else if (lastScreen === 'screen-test') {
-                    showScreen('screen-birds', true);
-                } else {
-                    showScreen(lastScreen, false);
-                }
-            }
-        }
-
-        function saveData() { localStorage.setItem('natureAppProgress', JSON.stringify(progress)); localStorage.setItem('natureAppNotes', JSON.stringify(adminNotes)); updateMenuStats(); }
-        function updateMenuStats() { let m = 0; for (let id in progress) if (progress[id].inMistakes) m++; const el = document.getElementById('mistakes-count'); if (el) el.innerText = m; }
-
-        function initFilters() {
-            const families = [...new Set(CATEGORIES['BIRDS'].items.map(b => b.family))].sort();
-            const filter = document.getElementById('family-filter');
-            families.forEach(f => { if(!f) return; let opt = document.createElement('option'); opt.value = f; opt.innerText = f; filter.appendChild(opt); });
-            updateMenuStats();
-        }
-
-        function startTest(mode) {
-            if (mode !== 'ALL') currentCategory = 'BIRDS';
-            testMode = mode === 'ALL' ? 'mixed' : mode; isReviewMode = false;
-            let pool = currentCategory === 'ALL' ? [...ALL_ITEMS] : (document.getElementById('family-filter').value === 'all' ? [...CATEGORIES[currentCategory].items] : CATEGORIES[currentCategory].items.filter(b => b.family === document.getElementById('family-filter').value));
-            let targetLength = Math.max(100, Math.ceil(pool.length / 10) * 10);
-            let testItems = pool.length >= targetLength ? pool.sort(() => Math.random() - 0.5).slice(0, targetLength) : [...pool];
-            while (testItems.length < targetLength) testItems.push(pool[Math.floor(Math.random() * pool.length)]);
-            currentTestItems = testItems.sort(() => Math.random() - 0.5);
-            currentIndex = 0; score = 0; showScreen('screen-test', true); showQuestion();
-        }
-
-        function startReview() {
-            isReviewMode = true;
-            let pool = CATEGORIES[currentCategory].items.filter(b => progress[b.id] && progress[b.id].inMistakes);
-            if (pool.length === 0) { alert("Нет птиц с ошибками!"); return; }
-            let targetLength = Math.max(100, Math.ceil(pool.length / 10) * 10);
-            let testItems = [...pool];
-            while (testItems.length < targetLength) testItems.push(pool[Math.floor(Math.random() * pool.length)]);
-            currentTestItems = testItems.sort(() => Math.random() - 0.5); currentIndex = 0; score = 0; testMode = 'mixed'; showScreen('screen-test', true); showQuestion();
-        }
-
-        function showQuestion() {
-            document.getElementById('error-popup').style.display = 'none';
-            if (currentIndex >= currentTestItems.length) { showScreen(currentCategory === 'ALL' ? 'screen-main' : 'screen-birds', true); alert(`Тест завершен! Правильно: ${score} из ${currentTestItems.length}`); return; }
-            answered = false;
-            const bird = currentTestItems[currentIndex];
-            document.getElementById('progress-bar').innerText = `Вопрос ${currentIndex + 1} из ${currentTestItems.length} · ✓ ${score}`;
-            
-            // ИСПРАВЛЕНИЕ: Путь к фото теперь с папкой photos/birds/
-            const img = document.getElementById('test-photo'); 
-            img.style.display = 'block'; 
-            img.src = bird.photo;
-            
-            let askLatin = testMode === 'latin' || (testMode === 'mixed' && Math.random() > 0.5);
-            let correctAnswer = askLatin ? bird.latin : bird.ru;
-            let options = [correctAnswer];
-            let optionPool = [...(currentCategory === 'ALL' ? ALL_ITEMS : CATEGORIES[currentCategory].items)].filter(b => b.id !== bird.id);
-            while (options.length < 4 && optionPool.length > 0) {
-                let randBird = optionPool.splice(Math.floor(Math.random() * optionPool.length), 1)[0];
-                let randAnswer = askLatin ? randBird.latin : randBird.ru;
-                if (!options.includes(randAnswer)) options.push(randAnswer);
-            }
-            options.sort(() => Math.random() - 0.5);
-            const container = document.getElementById('options-container'); container.innerHTML = '';
-            options.forEach(opt => {
-                let btn = document.createElement('button'); btn.className = 'option'; btn.innerText = opt;
-                btn.onclick = () => checkAnswer(btn, opt, correctAnswer, bird); container.appendChild(btn);
-            });
-        }
-
-        function checkAnswer(btn, selected, correct, bird) {
-            if (answered) return; answered = true;
-            document.querySelectorAll('.option').forEach(b => { if (b.innerText === correct) b.classList.add('correct'); b.style.pointerEvents = 'none'; });
-            if (!progress[bird.id]) progress[bird.id] = { correct: 0, wrong: 0, inMistakes: false, reviewStreak: 0 };
-            if (selected === correct) {
-                score++; btn.classList.add('correct'); progress[bird.id].correct++;
-                if (isReviewMode) { progress[bird.id].reviewStreak = (progress[bird.id].reviewStreak || 0) + 1; if (progress[bird.id].reviewStreak >= 2) { progress[bird.id].inMistakes = false; progress[bird.id].reviewStreak = 0; } }
-                saveData();
-                const sticker = document.getElementById('success-sticker');
-                sticker.style.display = 'block'; sticker.style.animation = 'none'; sticker.offsetHeight;
-                sticker.style.animation = 'popHeart 0.9s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards';
-                setTimeout(() => { sticker.style.display = 'none'; currentIndex++; showQuestion(); }, 1000);
-            } else {
-                btn.classList.add('wrong'); progress[bird.id].wrong++; progress[bird.id].inMistakes = true; progress[bird.id].reviewStreak = 0;
-                let mistakePool = CATEGORIES[currentCategory === 'ALL' ? 'BIRDS' : currentCategory].items.filter(b => progress[b.id] && progress[b.id].inMistakes);
-                if (mistakePool.length === 0) mistakePool = [bird];
-                for (let i = 0; i < 2; i++) {
-                    let extraBird = mistakePool[Math.floor(Math.random() * mistakePool.length)];
-                    let remaining = currentTestItems.slice(currentIndex + 1, currentIndex + 6);
-                    let attempts = 0;
-                    while (remaining.includes(extraBird) && attempts < 15) { extraBird = mistakePool[Math.floor(Math.random() * mistakePool.length)]; attempts++; }
-                    let remainingLength = currentTestItems.length - currentIndex;
-                    let insertPos = currentIndex + 1 + Math.floor(Math.random() * remainingLength);
-                    currentTestItems.splice(insertPos, 0, extraBird);
-                }
-                document.getElementById('error-correct-answer').innerHTML = `Правильный ответ:<br><strong>${bird.ru}</strong><br><i>${bird.latin}</i>`;
-                document.getElementById('error-popup').style.display = 'flex'; saveData();
-            }
-        }
-
-        function nextQuestionManual() { currentIndex++; showQuestion(); }
-
-        function openGlossary(save = true) {
-            const grid = document.getElementById('glossary-grid'); grid.innerHTML = '';
-            CATEGORIES[currentCategory].items.forEach((bird, index) => {
-                let div = document.createElement('div'); div.className = 'mini-card'; div.onclick = () => openFullCard(index);
-                div.innerHTML = `<div class="mini-card-img-box"><img src="${bird.photo}" onerror="this.style.display='none'"></div><div class="mini-card-info"><div class="mini-card-title">${bird.ru}</div></div>`;
-                grid.appendChild(div);
-            });
-            showScreen('screen-glossary', save);
-        }
-
-        function openFullCard(index, save = true) {
-            const container = document.getElementById('full-card-container'); container.innerHTML = '';
-            const items = CATEGORIES[currentCategory].items;
-
-            items.forEach((bird, i) => {
-                let note = adminNotes[bird.id] || "";
-
-                let kkHtml = '';
-                if (bird.kk) {
-                    let trendClass = bird.trend === 'up' ? 'trend-up' : (bird.trend === 'down' ? 'trend-down' : '');
-                    let trendHtml = trendClass ? `<div class="trend-icon ${trendClass}"></div>` : '';
-                    kkHtml = `
-                        <div class="kk-container btn-interactive" onclick="event.stopPropagation(); showKkInfo('${bird.kk}')">
-                            ${trendHtml}
-                            <div class="kk-shield kk-${bird.kk}">${bird.kk}</div>
-                        </div>
-                    `;
-                }
-
-                let subject = encodeURIComponent(`Правка для ${bird.ru} (${bird.latin})`);
-                let body = encodeURIComponent(`Птица: ${bird.ru} (${bird.latin})\n\nОшибка/Предложение:\n`);
-                let mailtoLink = `mailto:${MY_EMAIL}?subject=${subject}&body=${body}`;
-
-                let card = document.createElement('div'); card.className = 'full-card';
-                card.innerHTML = `
-                    <div class="full-card-img-wrapper" style="--bg-img: url('${bird.photo}')">
-                        <style>.full-card:nth-child(${i+1}) .full-card-img-wrapper::before { background-image: url('${bird.photo}'); }</style>
-                        <img src="${bird.photo}" onerror="this.style.display='none'">
-                        ${kkHtml}
-                    </div>
-                    <div class="full-card-content">
-                        <div class="card-name">${bird.ru}</div>
-                        <div class="card-latin">${bird.latin}</div>
-                        <div class="admin-notes"><i>Семейство · ${bird.family}</i><br>${note ? note : ''}</div>
-                        <div class="action-btns">
-                            <a href="${mailtoLink}" class="round-btn mail btn-interactive" title="Сообщить об ошибке">✉️</a>
-                            <button class="chicken-btn btn-interactive" onclick="playAudio('${bird.id}', this)" title="Голос птицы">
-                                ${CHICKEN_SVG}
-                                ${HAND_SVG}
-                            </button>
-                        </div>
-                    </div>
-                `;
-                container.appendChild(card);
-            });
-
-            setTimeout(() => { const cards = container.querySelectorAll('.full-card'); if(cards[index]) cards[index].scrollIntoView({ behavior: 'instant', inline: 'start' }); }, 50);
-            currentCardIndex = index; localStorage.setItem('natureAppCardIndex', currentCardIndex); showScreen('screen-card', save);
-        }
-
-        function showKkInfo(category) {
-            const titleEl = document.getElementById('kk-popup-title');
-            const textEl = document.getElementById('kk-popup-text');
-
-            const categories = {
-                "0": "Категория 0 — Вероятно исчезнувшие. Таксоны и популяции, известные ранее на территории (или акватории) и нахождение которых не подтверждено за последние 50 лет.",
-                "1": "Категория 1 — Находящиеся под угрозой исчезновения. Таксоны и популяции, численность особей которых уменьшилась до критического уровня.",
-                "2": "Категория 2 — Сокращающиеся в численности. Таксоны и популяции с неуклонно сокращающейся численностью.",
-                "3": "Категория 3 — Редкие. Таксоны и популяции, которые имеют малую численность и распространены на ограниченной территории.",
-                "4": "Категория 4 — Неопределенные по статусу. Таксоны и популяции, которые, вероятно, относятся к одной из предыдущих категорий, но достаточных сведений об их состоянии в природе в настоящее время нет.",
-                "5": "Категория 5 — Восстанавливаемые и восстанавливающиеся. Таксоны и популяции, численность и распространение которых под воздействием естественных причин или в результате принятых мер охраны начали восстанавливаться."
-            };
-
-            titleEl.innerText = `Красная книга РФ · Категория ${category}`;
-            textEl.innerHTML = categories[category] || "Информация уточняется.";
-            document.getElementById('kk-info-popup').style.display = 'flex';
-        }
-
-        function playAudio(id, btn) {
-            if (btn) {
-                btn.classList.remove('squeezing');
-                void btn.offsetWidth;
-                btn.classList.add('squeezing');
-                setTimeout(() => btn.classList.remove('squeezing'), 700);
-            }
-            alert("Включаю голос птицы! Файл: audio/birds/" + id + ".mp3");
-        }
-
-        function triggerParticles(x, y, direction) {
-            let icons = DECORATIONS[currentCategory] || DECORATIONS['BIRDS'];
-
-            for (let i = 0; i < 18; i++) {
-                let particle = document.createElement('div');
-                particle.className = 'particle-burst';
-                particle.style.backgroundImage = `url('${icons[Math.floor(Math.random() * icons.length)]}')`;
-                particle.style.left = x + 'px';
-                particle.style.top = y + 'px';
-
-                let size = Math.random() * 36 + 22;
-                particle.style.width = size + 'px';
-                particle.style.height = size + 'px';
-                particle.style.opacity = (Math.random() * 0.5 + 0.3).toFixed(2);
-                particle.style.animationDelay = (Math.random() * 0.15) + 's';
-
-                let tx, ty;
-                if (direction === 'right') { tx = -(Math.random() * 320 + 120); ty = (Math.random() - 0.5) * 320; }
-                else if (direction === 'left') { tx = (Math.random() * 320 + 120); ty = (Math.random() - 0.5) * 320; }
-                else { tx = (Math.random() - 0.5) * 420; ty = (Math.random() - 0.5) * 420; }
-
-                let rot = (Math.random() - 0.5) * 900;
-                particle.style.setProperty('--tx', tx + 'px');
-                particle.style.setProperty('--ty', ty + 'px');
-                particle.style.setProperty('--rot', rot + 'deg');
-
-                document.body.appendChild(particle);
-                setTimeout(() => particle.remove(), 2600);
-            }
-        }
-
-        const container = document.getElementById('full-card-container');
-        let startX = 0, startY = 0;
-
-        function handleStart(e) {
-            if (e.target.closest('.btn-interactive')) {
-                return;
-            }
-
-            let clientX, clientY;
-            if (e.type === 'touchstart') { clientX = e.touches[0].clientX; clientY = e.touches[0].clientY; }
-            else { clientX = e.clientX; clientY = e.clientY; }
-            startX = clientX; startY = clientY;
-        }
-
-        function handleEnd(e) {
-            if (e.target.closest('.btn-interactive')) {
-                return;
-            }
-
-            let clientX, clientY;
-            if (e.type === 'touchend' || e.type === 'touchcancel') { clientX = e.changedTouches[0].clientX; clientY = e.changedTouches[0].clientY; }
-            else { clientX = e.clientX; clientY = e.clientY; }
-
-            const diffX = startX - clientX;
-            const diffY = startY - clientY;
-
-            // Обрабатываем ТОЛЬКО свайпы.
-            if (Math.abs(diffX) > 40 && Math.abs(diffY) < 80) {
-                let direction = diffX > 0 ? 'right' : 'left';
-                triggerParticles(startX, startY, direction);
-                // Автоматическое перелистывание карточки при свайпе происходит за счет scroll-snap
-            }
-        }
-
-        container.addEventListener('touchstart', handleStart, { passive: true });
-        container.addEventListener('touchend', handleEnd);
-        container.addEventListener('mousedown', handleStart);
-        container.addEventListener('mouseup', handleEnd);
-
-        initFilters();
-        container.addEventListener('scroll', updateCardIndex);
-        restoreLastScreen();
-    </script>
+    <!-- Подключаем скрипты в правильном порядке -->
+    <script src="birds.js?v=18"></script>
+    <script src="app.js"></script>
 </body>
 </html>
