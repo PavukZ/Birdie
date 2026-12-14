@@ -6,7 +6,12 @@ let toastTimeout = null;
 
 const DECORATIONS = {
     'BIRDS': [
-        `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="%23d4a373"/><stop offset="100%" stop-color="%23a0522d"/></linearGradient></defs><path d="M80 15 C 50 5, 20 40, 15 70 L 40 55 C 60 40, 75 25, 80 15 Z" fill="url(%23g1)"/><path d="M80 15 L 15 70" stroke="%236b4423" stroke-width="2"/></svg>`
+        `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="%23d4a373"/><stop offset="100%" stop-color="%23a0522d"/></linearGradient></defs><path d="M80 15 C 50 5, 20 40, 15 70 L 40 55 C 60 40, 75 25, 80 15 Z" fill="url(%23g1)"/><path d="M80 15 L 15 70" stroke="%236b4423" stroke-width="2"/></svg>`,
+        `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="g2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="%23ffffff"/><stop offset="100%" stop-color="%23808080"/></linearGradient></defs><path d="M80 15 C 50 5, 20 40, 15 70 L 40 55 C 60 40, 75 25, 80 15 Z" fill="url(%23g2)"/><path d="M80 15 L 15 70" stroke="%23aaaaaa" stroke-width="2"/></svg>`
+    ],
+    'MAMMALS': [
+        `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><ellipse cx="50" cy="58" rx="22" ry="18" fill="%23c89b6a"/><circle cx="28" cy="36" r="9" fill="%23c89b6a"/><circle cx="42" cy="28" r="9" fill="%23c89b6a"/><circle cx="58" cy="28" r="9" fill="%23c89b6a"/><circle cx="72" cy="36" r="9" fill="%23c89b6a"/><ellipse cx="50" cy="66" rx="10" ry="7" fill="%23e0b685"/></svg>`,
+        `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><ellipse cx="50" cy="58" rx="22" ry="18" fill="%238b5e3c"/><circle cx="28" cy="36" r="9" fill="%238b5e3c"/><circle cx="42" cy="28" r="9" fill="%238b5e3c"/><circle cx="58" cy="28" r="9" fill="%238b5e3c"/><circle cx="72" cy="36" r="9" fill="%238b5e3c"/><ellipse cx="50" cy="66" rx="10" ry="7" fill="%23a8734a"/></svg>`
     ]
 };
 
@@ -66,11 +71,17 @@ let answered = false;
 let currentCardIndex = 0;
 
 function showScreen(id, saveToStorage = true) {
-    stopAudio(); // Останавливаем звук при любом переходе между экранами
+    stopAudio();
     document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
     document.getElementById(id).classList.add('active');
     if (saveToStorage) localStorage.setItem('natureAppCurrentScreen', id);
     if (id !== 'screen-card') window.scrollTo(0, 0);
+
+    if (id === 'screen-birds') {
+        const titleEl = document.getElementById('category-title');
+        if (titleEl) titleEl.innerText = currentCategory === 'MAMMALS' ? 'Млекопитающие' : 'Птицы';
+        initFilters();
+    }
 }
 
 function restoreLastScreen() {
@@ -102,16 +113,28 @@ function saveData() { localStorage.setItem('natureAppProgress', JSON.stringify(p
 function updateMenuStats() { let m = 0; for (let id in progress) if (progress[id].inMistakes) m++; const el = document.getElementById('mistakes-count'); if (el) el.innerText = m; }
 
 function initFilters() {
-    const families = [...new Set(CATEGORIES['BIRDS'].items.map(b => b.family))].sort();
     const filter = document.getElementById('family-filter');
-    families.forEach(f => { if(!f) return; let opt = document.createElement('option'); opt.value = f; opt.innerText = f; filter.appendChild(opt); });
+    if (!filter) return;
+    filter.innerHTML = '<option value="all">Все семейства</option>';
+    const families = [...new Set(CATEGORIES[currentCategory].items.map(b => b.family))].sort();
+    families.forEach(f => {
+        if (!f) return;
+        let opt = document.createElement('option');
+        opt.value = f;
+        opt.innerText = f;
+        filter.appendChild(opt);
+    });
     updateMenuStats();
 }
 
 function startTest(mode) {
-    if (mode !== 'ALL') currentCategory = 'BIRDS';
-    testMode = mode === 'ALL' ? 'mixed' : mode; isReviewMode = false;
-    let pool = currentCategory === 'ALL' ? [...ALL_ITEMS] : (document.getElementById('family-filter').value === 'all' ? [...CATEGORIES[currentCategory].items] : CATEGORIES[currentCategory].items.filter(b => b.family === document.getElementById('family-filter').value));
+    testMode = mode === 'ALL' ? 'mixed' : mode;
+    isReviewMode = false;
+    let pool = currentCategory === 'ALL'
+        ? [...ALL_ITEMS]
+        : (document.getElementById('family-filter').value === 'all'
+            ? [...CATEGORIES[currentCategory].items]
+            : CATEGORIES[currentCategory].items.filter(b => b.family === document.getElementById('family-filter').value));
     let targetLength = Math.max(100, Math.ceil(pool.length / 10) * 10);
     let testItems = pool.length >= targetLength ? pool.sort(() => Math.random() - 0.5).slice(0, targetLength) : [...pool];
     while (testItems.length < targetLength) testItems.push(pool[Math.floor(Math.random() * pool.length)]);
@@ -122,7 +145,7 @@ function startTest(mode) {
 function startReview() {
     isReviewMode = true;
     let pool = CATEGORIES[currentCategory].items.filter(b => progress[b.id] && progress[b.id].inMistakes);
-    if (pool.length === 0) { alert("Нет птиц с ошибками!"); return; }
+    if (pool.length === 0) { alert("Нет видов с ошибками!"); return; }
     let targetLength = Math.max(100, Math.ceil(pool.length / 10) * 10);
     let testItems = [...pool];
     while (testItems.length < targetLength) testItems.push(pool[Math.floor(Math.random() * pool.length)]);
@@ -131,15 +154,18 @@ function startReview() {
 
 function showQuestion() {
     document.getElementById('error-popup').style.display = 'none';
-    if (currentIndex >= currentTestItems.length) { showScreen(currentCategory === 'ALL' ? 'screen-main' : 'screen-birds', true); alert(`Тест завершен! Правильно: ${score} из ${currentTestItems.length}`); return; }
+    if (currentIndex >= currentTestItems.length) {
+        showScreen(currentCategory === 'ALL' ? 'screen-main' : 'screen-birds', true);
+        alert(`Тест завершен! Правильно: ${score} из ${currentTestItems.length}`);
+        return;
+    }
     answered = false;
     const bird = currentTestItems[currentIndex];
     document.getElementById('progress-bar').innerText = `Вопрос ${currentIndex + 1} из ${currentTestItems.length} · ✓ ${score}`;
-    
-    const img = document.getElementById('test-photo'); 
-    img.style.display = 'block'; 
+    const img = document.getElementById('test-photo');
+    img.style.display = 'block';
     img.src = bird.photos[0];
-    
+
     let askLatin = testMode === 'latin' || (testMode === 'mixed' && Math.random() > 0.5);
     let correctAnswer = askLatin ? bird.latin : bird.ru;
     let options = [correctAnswer];
@@ -163,7 +189,10 @@ function checkAnswer(btn, selected, correct, bird) {
     if (!progress[bird.id]) progress[bird.id] = { correct: 0, wrong: 0, inMistakes: false, reviewStreak: 0 };
     if (selected === correct) {
         score++; btn.classList.add('correct'); progress[bird.id].correct++;
-        if (isReviewMode) { progress[bird.id].reviewStreak = (progress[bird.id].reviewStreak || 0) + 1; if (progress[bird.id].reviewStreak >= 2) { progress[bird.id].inMistakes = false; progress[bird.id].reviewStreak = 0; } }
+        if (isReviewMode) {
+            progress[bird.id].reviewStreak = (progress[bird.id].reviewStreak || 0) + 1;
+            if (progress[bird.id].reviewStreak >= 2) { progress[bird.id].inMistakes = false; progress[bird.id].reviewStreak = 0; }
+        }
         saveData();
         const sticker = document.getElementById('success-sticker');
         sticker.style.display = 'block'; sticker.style.animation = 'none'; sticker.offsetHeight;
@@ -215,7 +244,6 @@ function openFullCard(index, save = true) {
         let carouselHtml = `<div class="photo-carousel" onscroll="updateDots(this)">`;
         bird.photos.forEach(p => { carouselHtml += `<img src="${p}" onerror="this.style.display='none'">`; });
         carouselHtml += `</div>`;
-        
         let dotsHtml = '';
         if (bird.photos.length > 1) {
             dotsHtml = `<div class="carousel-dots">`;
@@ -223,7 +251,7 @@ function openFullCard(index, save = true) {
             dotsHtml += `</div>`;
         }
 
-        let mailtoLink = `mailto:${MY_EMAIL}?subject=Правка для ${bird.ru}&body=Птица: ${bird.ru}`;
+        let mailtoLink = `mailto:${MY_EMAIL}?subject=Правка для ${bird.ru}&body=Вид: ${bird.ru}`;
 
         let card = document.createElement('div'); card.className = 'full-card';
         card.innerHTML = `
@@ -239,7 +267,7 @@ function openFullCard(index, save = true) {
                 <div class="admin-notes"><i>Семейство · ${bird.family}</i><br>${note ? note : ''}</div>
                 <div class="action-btns">
                     <a href="${mailtoLink}" class="round-btn mail btn-interactive" title="Сообщить об ошибке">✉️</a>
-                    <button class="chicken-btn btn-interactive" onclick="playAudio('${bird.id}', this)" title="Голос птицы">
+                    <button class="chicken-btn btn-interactive" onclick="playAudio('${bird.id}', this)" title="Голос животного">
                         ${CHICKEN_SVG}
                         ${HAND_SVG}
                     </button>
@@ -304,22 +332,22 @@ function playAudio(id, btn) {
         btn.classList.add('squeezing');
         setTimeout(() => btn.classList.remove('squeezing'), 700);
     }
-
     stopAudio();
 
-    const url = `audio/birds/${id}.mp3`;
+    const folder = currentCategory === 'MAMMALS' ? 'mammals' : 'birds';
+    const url = `audio/${folder}/${id}.mp3`;
 
     if (currentAudio.src && currentAudio.src.endsWith(url)) {
         currentAudio.currentTime = 0;
-        currentAudio.play().catch(() => showToast("🔇 Голос не загружен"));
+        currentAudio.play().catch(() => showToast("🔇 Голос животного пока не загружен"));
         return;
     }
 
     currentAudio.src = url;
     currentAudio.load();
     currentAudio.play().catch(e => {
-        console.log("Аудио не найдено:", id);
-        showToast("🔇 Голос этой птицы пока не загружен");
+        console.log("Аудио не найдено:", url);
+        showToast("🔇 Голос животного пока не загружен");
     });
 }
 
