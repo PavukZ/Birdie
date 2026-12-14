@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Мир Природы · Орнитология</title>
+    <title>Мир Природы · Полевые анкеты</title>
 
     <meta name="theme-color" content="#0a0d12">
     <meta name="mobile-web-app-capable" content="yes">
@@ -14,28 +14,25 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800;850&display=swap" rel="stylesheet">
 
-    <!-- Подключаем внешний CSS -->
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <div id="app">
-        <!-- ЭКРАН 1: Главное меню -->
         <div id="screen-main" class="screen active">
             <h1>Мир Природы</h1>
-            <p class="subtitle">Орнитология · Полевые анкеты</p>
+            <p class="subtitle">Полевые анкеты</p>
             <div class="menu-card">
                 <button class="btn gold" onclick="startTest('ALL')">🌿 Тест по ВСЕМ разделам</button>
-                <button class="btn primary" onclick="showScreen('screen-birds')">🐦 Птицы (AVES)</button>
+                <button class="btn primary" onclick="currentCategory = 'BIRDS'; showScreen('screen-birds')">🐦 Птицы (AVES)</button>
                 <button class="btn primary" onclick="currentCategory = 'MAMMALS'; showScreen('screen-birds')">🦊 Млекопитающие</button>
                 <button class="btn disabled">🌱 Растения (Скоро)</button>
             </div>
         </div>
 
-        <!-- ЭКРАН 2: Меню Птиц -->
         <div id="screen-birds" class="screen">
             <div class="top-bar">
                 <button class="back-btn" onclick="showScreen('screen-main')">← Назад</button>
-                <h2>Птицы</h2>
+                <h2 id="category-title">Птицы</h2>
                 <div style="width: 70px;"></div>
             </div>
             <div class="menu-card">
@@ -50,7 +47,6 @@
             </div>
         </div>
 
-        <!-- ЭКРАН 3: Тест -->
         <div id="screen-test" class="screen">
             <div class="top-bar">
                 <button class="back-btn" onclick="showScreen(currentCategory === 'ALL' ? 'screen-main' : 'screen-birds')">← Выход</button>
@@ -62,7 +58,6 @@
             <div class="options" id="options-container"></div>
         </div>
 
-        <!-- ЭКРАН 4: Глоссарий -->
         <div id="screen-glossary" class="screen">
             <div class="top-bar">
                 <button class="back-btn" onclick="showScreen('screen-birds')">← Назад</button>
@@ -72,7 +67,6 @@
             <div class="glossary-grid" id="glossary-grid"></div>
         </div>
 
-        <!-- ЭКРАН 5: Анкеты (Свайпы) -->
         <div id="screen-card" class="screen">
             <div class="top-bar">
                 <button class="back-btn" onclick="openGlossary()">← Назад</button>
@@ -81,7 +75,6 @@
             <div class="full-card-container" id="full-card-container"></div>
         </div>
 
-        <!-- Модалка: Ошибка в тесте -->
         <div class="overlay" id="error-popup">
             <div class="overlay-content">
                 <div class="error-icon">❌</div>
@@ -92,7 +85,6 @@
             </div>
         </div>
 
-        <!-- Модалка: Красная Книга -->
         <div class="overlay" id="kk-info-popup">
             <div class="overlay-content">
                 <div class="kk-info-title" id="kk-popup-title">Красная книга</div>
@@ -101,13 +93,11 @@
             </div>
         </div>
 
-        <!-- Стикер успеха -->
         <div id="success-sticker">💚</div>
     </div>
 
-    <!-- Подключаем скрипты в правильном порядке -->
     <script src="birds.js?v=18"></script>
-<script src="mammals.js?v=1"></script>
-<script src="app.js"></script>
+    <script src="mammals.js?v=1"></script>
+    <script src="app.js?v=2"></script>
 </body>
 </html>
