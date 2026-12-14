@@ -91,7 +91,7 @@ window.BIRDS = [
   // Сем. Толстоклювые синицы — Paradoxornithidae
   { id: "aegithalos_caudatus",     photo: "photos/birds/aegithalos_caudatus.jpg",     ru: "Длиннохвостая синица",    latin: "Aegithalos caudatus",     family: "Paradoxornithidae" },
   // Сем. Славковые — Sylviidae
-  { id: "sylvia_atricapilla",      photo: "photos/birds/sylvia_atricapilla.jpg",      ru: "Славка-черноголовка",     latin: "Sylvia atricapilla",      family: "Sylviidae" },
+  { id: "sylvia_atricapilla",      photo: "photos/birds/sylvia_atricapilla.webp",      ru: "Славка-черноголовка",     latin: "Sylvia atricapilla",      family: "Sylviidae" },
   { id: "hippolais_icterina",      photo: "photos/birds/hippolais_icterina.jpg",      ru: "Малиновка-пересмешка",    latin: "Hippolais icterina",      family: "Sylviidae" },
   { id: "phylloscopus_trochilus",  photo: "photos/birds/phylloscopus_trochilus.jpg",  ru: "Пеночка-весничка",        latin: "Phylloscopus trochilus",  family: "Sylviidae" },
   // Сем. Корольковые — Regulidae
