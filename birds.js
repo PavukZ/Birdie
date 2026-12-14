@@ -1,5 +1,4 @@
 window.BIRDS = [
-  // ─── ПТИЦЫ ───
   { id: "accipiter_gentilis", photos: ["photos/birds/accipiter_gentilis.jpg", "photos/birds/accipiter_gentilis_1.jpg"], ru: "Тетеревятник", latin: "Accipiter gentilis", family: "Accipitridae" },
   { id: "accipiter_nisus", photos: ["photos/birds/accipiter_nisus.jpg", "photos/birds/accipiter_nisus_1.jpg"], ru: "Перепелятник", latin: "Accipiter nisus", family: "Accipitridae" },
   { id: "aegithalos_caudatus", photos: ["photos/birds/aegithalos_caudatus.jpg", "photos/birds/aegithalos_caudatus_1.jpg"], ru: "Длиннохвостая синица", latin: "Aegithalos caudatus", family: "Paradoxornithidae" },
