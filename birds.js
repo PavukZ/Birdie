@@ -1,132 +1,80 @@
 window.BIRDS = [
-  // ─── О. Гусеобразные — Anseriformes / Сем. Утиные — Anatidae ───
-  { id: "anser_anser",             photo: "photos/birds/anser_anser.jpg",             ru: "Гусь серый",              latin: "Anser anser",             family: "Anatidae", kk: "1", trend: "up" },
-  { id: "anas_platyrhynchos",      photo: "photos/birds/anas_platyrhynchos.jpg",      ru: "Кряква",                  latin: "Anas platyrhynchos",      family: "Anatidae" },
-  { id: "anas_crecca",             photo: "photos/birds/anas_crecca.jpg",             ru: "Чирок-свистунок",         latin: "Anas crecca",             family: "Anatidae" },
-
-  // ─── О. Хищные птицы — Falconiformes / Сем. Ястребиные — Accipitridae ───
-  { id: "accipiter_gentilis",      photo: "photos/birds/accipiter_gentilis.jpg",      ru: "Тетеревятник",            latin: "Accipiter gentilis",      family: "Accipitridae" },
-  { id: "accipiter_nisus",         photo: "photos/birds/accipiter_nisus.jpg",         ru: "Перепелятник",            latin: "Accipiter nisus",         family: "Accipitridae" },
-  { id: "circus_aeruginosus",      photo: "photos/birds/circus_aeruginosus.jpg",      ru: "Лунь болотный",           latin: "Circus aeruginosus",      family: "Accipitridae" },
-  { id: "milvus_korschun",         photo: "photos/birds/milvus_korschun.jpg",         ru: "Коршун черный",           latin: "Milvus korschun",         family: "Accipitridae" },
-  { id: "aquila_chrysaetos",       photo: "photos/birds/aquila_chrysaetos.jpg",       ru: "Беркут",                  latin: "Aquila chrysaetos",       family: "Accipitridae", kk: "3", trend: "down" },
-  { id: "buteo_buteo",             photo: "photos/birds/buteo_buteo.jpg",             ru: "Канюк (сарыч)",           latin: "Buteo buteo",             family: "Accipitridae" },
-  // Сем. Соколиные — Falconidae
-  { id: "falco_peregrinus",        photo: "photos/birds/falco_peregrinus.jpg",        ru: "Сапсан",                  latin: "Falco peregrinus",        family: "Falconidae", kk: "2", trend: "up" },
-  { id: "falco_tinnunculus",       photo: "photos/birds/falco_tinnunculus.jpg",       ru: "Пустельга",               latin: "Falco tinnunculus",       family: "Falconidae" },
-
-  // ─── О. Куриные — Galliformes / Сем. Тетеревиные — Tetraonidae ───
-  { id: "lagopus_lagopus",         photo: "photos/birds/lagopus_lagopus.jpg",         ru: "Белая куропатка",         latin: "Lagopus lagopus",         family: "Tetraonidae" },
-  { id: "lyrurus_tetrix",          photo: "photos/birds/lyrurus_tetrix.jpg",          ru: "Тетерев",                 latin: "Lyrurus tetrix",          family: "Tetraonidae" },
-  { id: "tetrao_urogallus",        photo: "photos/birds/tetrao_urogallus.jpg",        ru: "Глухарь",                 latin: "Tetrao urogallus",        family: "Tetraonidae" },
-  { id: "tetrastes_bonasia",       photo: "photos/birds/tetrastes_bonasia.jpg",       ru: "Рябчик",                  latin: "Tetrastes bonasia",       family: "Tetraonidae" },
-  // Сем. Фазановые — Phasianidae
-  { id: "coturnix_coturnix",       photo: "photos/birds/coturnix_coturnix.jpg",       ru: "Перепел",                 latin: "Coturnix coturnix",       family: "Phasianidae" },
-  { id: "phasianus_colchicus",     photo: "photos/birds/phasianus_colchicus.jpg",     ru: "Фазан",                   latin: "Phasianus colchicus",     family: "Phasianidae" },
-  { id: "perdix_perdix",           photo: "photos/birds/perdix_perdix.jpg",           ru: "Серая куропатка",         latin: "Perdix perdix",           family: "Phasianidae" },
-
-  // ─── О. Журавли — Gruiformes / Сем. Журавли — Gruidae ───
-  { id: "grus_grus",               photo: "photos/birds/grus_grus.jpg",               ru: "Журавль серый",           latin: "Grus grus",               family: "Gruidae" },
-
-  // ─── О. Дрофы — Otidiformes / Сем. Дрофиные — Otididae ───
-  { id: "otis_tarda",              photo: "photos/birds/otis_tarda.jpg",              ru: "Дрофа",                   latin: "Otis tarda",              family: "Otididae", kk: "2", trend: "down" },
-
-  // ─── О. Кулики — Charadriiformes / Сем. Ржанки — Charadriidae ───
-  { id: "gallinago_gallinago",     photo: "photos/birds/gallinago_gallinago.jpg",     ru: "Бекас",                   latin: "Gallinago gallinago",     family: "Charadriidae" },
-  { id: "scolopax_rusticola",      photo: "photos/birds/scolopax_rusticola.webp",      ru: "Вальдшнеп",               latin: "Scolopax rusticola",      family: "Charadriidae" },
-  { id: "numenius_arquata",        photo: "photos/birds/numenius_arquata.jpg",        ru: "Кроншнеп большой",        latin: "Numenius arquata",        family: "Charadriidae", kk: "2", trend: "down" },
-
-  // ─── О. Чайки — Lariformes / Сем. Чайковые — Laridae ───
-  { id: "larus_ridibundus",        photo: "photos/birds/larus_ridibundus.jpg",        ru: "Чайка обыкновенная",      latin: "Larus ridibundus",        family: "Laridae" },
-
-  // ─── О. Голуби — Columbiformes / Сем. Голубиные — Columbidae ───
-  { id: "columba_palumbus",        photo: "photos/birds/Columba_palumbus.jpg",        ru: "Вяхирь",                  latin: "Columba palumbus",        family: "Columbidae" },
-
-  // ─── О. Кукушки — Cuculiformes / Сем. Кукушки — Cuculidae ───
-  { id: "cuculus_canorus",         photo: "photos/birds/cuculus_canorus.jpg",         ru: "Кукушка обыкновенная",    latin: "Cuculus canorus",         family: "Cuculidae" },
-
-  // ─── О. Совы — Strigiformes / Сем. Нормальные совы — Strigidae ───
-  { id: "bubo_bubo",               photo: "photos/birds/bubo_bubo.jpg",               ru: "Филин",                   latin: "Bubo bubo",               family: "Strigidae", kk: "2", trend: "up" },
-  { id: "surnia_ulula",            photo: "photos/birds/surnia_ulula.jpg",            ru: "Ястребиная сова",         latin: "Surnia ulula",            family: "Strigidae" },
-  { id: "glaucidium_passerinum",   photo: "photos/birds/glaucidium_passerinum.jpg",   ru: "Воробьиный сыч",          latin: "Glaucidium passerinum",   family: "Strigidae" },
-  { id: "strix_aluco",             photo: "photos/birds/strix_aluco.jpg",             ru: "Неясыть обыкновенная",    latin: "Strix aluco",             family: "Strigidae" },
-  { id: "asio_otus",               photo: "photos/birds/asio_otus.jpg",               ru: "Ушастая сова",            latin: "Asio otus",               family: "Strigidae" },
-
-  // ─── О. Козодои — Caprimulgiformes / Сем. Настоящие козодои — Caprimulgidae ───
-  { id: "caprimulgus_europaeus",   photo: "photos/birds/caprimulgus_europaeus.jpg",   ru: "Козодой обыкновенный",    latin: "Caprimulgus europaeus",   family: "Caprimulgidae" },
-
-  // ─── О. Длиннокрылые — Apodiformes / Сем. Стрижи — Apodidae ───
-  { id: "apus_apus",               photo: "photos/birds/apus_apus.jpg",               ru: "Стриж черный",            latin: "Apus apus",               family: "Apodidae" },
-
-  // ─── О. Ракши — Coraciiformes / Сем. Сизоворонковые — Coraciidae ───
-  { id: "coracias_garrulus",       photo: "photos/birds/coracias_garrulus.jpg",       ru: "Сизоворонка",             latin: "Coracias garrulus",       family: "Coraciidae" },
-
-  // ─── О. Удоды — Upupiformes / Сем. Удодовые — Upupidae ───
-  { id: "upupa_epops",             photo: "photos/birds/upupa_epops.jpg",             ru: "Удод",                    latin: "Upupa epops",             family: "Upupidae" },
-
-  // ─── О. Дятлы — Piciformes / Сем. Дятловые — Picidae ───
-  { id: "dendrocopos_major",       photo: "photos/birds/dendrocopos_major.jpg",       ru: "Большой пестрый дятел",   latin: "Dendrocopos major",       family: "Picidae" },
-  { id: "picus_viridis",           photo: "photos/birds/picus_viridis.jpg",           ru: "Зеленый дятел",           latin: "Picus viridis",           family: "Picidae" },
-  { id: "dryocopus_martius",       photo: "photos/birds/dryocopus_martius.jpg",       ru: "Желна",                   latin: "Dryocopus martius",       family: "Picidae" },
-  { id: "picoides_tridactylus",    photo: "photos/birds/picoides_tridactylus.jpg",    ru: "Трехпалый дятел",         latin: "Picoides tridactylus",    family: "Picidae" },
-
-  // ─── О. Воробьиные — Passeriformes ───
-  // Сем. Ласточковые — Hirundinidae
-  { id: "hirundo_rustica",         photo: "photos/birds/hirundo_rustica.jpg",         ru: "Ласточка деревенская",    latin: "Hirundo rustica",         family: "Hirundinidae" },
-  // Сем. Жаворонковые — Alaudidae
-  { id: "alauda_arvensis",         photo: "photos/birds/alauda_arvensis.jpg",         ru: "Жаворонок полевой",       latin: "Alauda arvensis",         family: "Alaudidae" },
-  // Сем. Трясогузковые — Motacillidae
-  { id: "motacilla_alba",          photo: "photos/birds/motacilla_alba.jpg",          ru: "Трясогузка белая",        latin: "Motacilla alba",          family: "Motacillidae" },
-  { id: "anthus_trivialis",        photo: "photos/birds/anthus_trivialis.jpg",        ru: "Конек лесной",            latin: "Anthus trivialis",        family: "Motacillidae" },
-  // Сем. Сорокопутовые — Laniidae
-  { id: "lanius_cristatus",        photo: "photos/birds/lanius_cristatus.jpg",        ru: "Сорокопут-жулан",         latin: "Lanius cristatus",        family: "Laniidae" },
-  // Сем. Свиристелевые — Bombycillidae
-  { id: "bombycilla_garrulus",     photo: "photos/birds/bombycilla_garrulus.jpg",     ru: "Свиристель обыкновенный", latin: "Bombycilla garrulus",     family: "Bombycillidae" },
-  // Сем. Крапивниковые — Troglodytidae
-  { id: "troglodytes_troglodytes", photo: "photos/birds/troglodytes_troglodytes.jpg", ru: "Крапивник",               latin: "Troglodytes troglodytes", family: "Troglodytidae" },
-  // Сем. Дроздовые — Turdidae
-  { id: "turdus_pilaris",          photo: "photos/birds/turdus_pilaris.jpg",          ru: "Дрозд-рябинник",          latin: "Turdus pilaris",          family: "Turdidae" },
-  { id: "phoenicurus_phoenicurus", photo: "photos/birds/phoenicurus_phoenicurus.jpg", ru: "Горихвостка обыкновенная", latin: "Phoenicurus phoenicurus", family: "Turdidae" },
-  { id: "luscinia_luscinia",       photo: "photos/birds/luscinia_luscinia.jpg",       ru: "Соловей обыкновенный",    latin: "Luscinia luscinia",       family: "Turdidae" },
-  // Сем. Толстоклювые синицы — Paradoxornithidae
-  { id: "aegithalos_caudatus",     photo: "photos/birds/aegithalos_caudatus.jpg",     ru: "Длиннохвостая синица",    latin: "Aegithalos caudatus",     family: "Paradoxornithidae" },
-  // Сем. Славковые — Sylviidae
-  { id: "sylvia_atricapilla",      photo: "photos/birds/sylvia_atricapilla.webp",      ru: "Славка-черноголовка",     latin: "Sylvia atricapilla",      family: "Sylviidae" },
-  { id: "hippolais_icterina",      photo: "photos/birds/hippolais_icterina.jpg",      ru: "Малиновка-пересмешка",    latin: "Hippolais icterina",      family: "Sylviidae" },
-  { id: "phylloscopus_trochilus",  photo: "photos/birds/phylloscopus_trochilus.jpg",  ru: "Пеночка-весничка",        latin: "Phylloscopus trochilus",  family: "Sylviidae" },
-  // Сем. Корольковые — Regulidae
-  { id: "regulus_regulus",         photo: "photos/birds/regulus_regulus.jpg",         ru: "Королек желтоголовый",    latin: "Regulus regulus",         family: "Regulidae" },
-  // Сем. Мухоловковые — Muscicapidae
-  { id: "muscicapa_hypoleuca",     photo: "photos/birds/muscicapa_hypoleuca.jpg",     ru: "Мухоловка-пеструшка",     latin: "Muscicapa hypoleuca",     family: "Muscicapidae" },
-  { id: "muscicapa_striata",       photo: "photos/birds/muscicapa_striata.jpg",       ru: "Мухоловка серая",         latin: "Muscicapa striata",       family: "Muscicapidae" },
-  // Сем. Синицевые — Paridae
-  { id: "parus_major",             photo: "photos/birds/parus_major.jpg",             ru: "Синица большая",          latin: "Parus major",             family: "Paridae" },
-  { id: "parus_coeruleus",         photo: "photos/birds/parus_coeruleus.jpg",         ru: "Лазоревка",               latin: "Parus coeruleus",         family: "Paridae" },
-  { id: "parus_cristatus",         photo: "photos/birds/parus_cristatus.jpg",         ru: "Синица хохлатая",         latin: "Parus cristatus",         family: "Paridae" },
-  { id: "parus_atricapillus",      photo: "photos/birds/parus_atricapillus.jpg",      ru: "Гаичка-пухляк",           latin: "Parus atricapillus",      family: "Paridae" },
-  // Сем. Поползневые — Sittidae
-  { id: "sitta_europaea",          photo: "photos/birds/sitta_europaea.jpg",          ru: "Поползень обыкновенный",  latin: "Sitta europaea",          family: "Sittidae" },
-  // Сем. Пищуховые — Certhiidae
-  { id: "certhia_familiaris",      photo: "photos/birds/certhia_familiaris.jpg",      ru: "Пищуха обыкновенная",     latin: "Certhia familiaris",      family: "Certhiidae" },
-  // Сем. Овсянковые — Emberizidae
-  { id: "emberiza_citrinella",     photo: "photos/birds/emberiza_citrinella.jpg",     ru: "Овсянка обыкновенная",    latin: "Emberiza citrinella",     family: "Emberizidae" },
-  // Сем. Вьюрковые — Fringillidae
-  { id: "chloris_chloris",         photo: "photos/birds/chloris_chloris.jpg",         ru: "Зеленушка обыкновенная",  latin: "Chloris chloris",         family: "Fringillidae" },
-  { id: "carduelis_carduelis",     photo: "photos/birds/carduelis_carduelis.jpg",     ru: "Щегол",                   latin: "Carduelis carduelis",     family: "Fringillidae" },
-  { id: "spinus_spinus",           photo: "photos/birds/spinus_spinus.jpg",           ru: "Чиж",                     latin: "Spinus spinus",           family: "Fringillidae" },
-  { id: "pyrrhula_pyrrhula",       photo: "photos/birds/pyrrhula_pyrrhula.jpg",       ru: "Снегирь",                 latin: "Pyrrhula pyrrhula",       family: "Fringillidae" },
-  { id: "loxia_curvirostra",       photo: "photos/birds/loxia_curvirostra.jpg",       ru: "Клест-еловик",            latin: "Loxia curvirostra",       family: "Fringillidae" },
-  { id: "fringilla_coelebs",       photo: "photos/birds/fringilla_coelebs.jpg",       ru: "Зяблик",                  latin: "Fringilla coelebs",       family: "Fringillidae" },
-  // Сем. Ткачиковые — Ploceidae
-  { id: "passer_domesticus",       photo: "photos/birds/passer_domesticus.jpg",       ru: "Воробей домовый",         latin: "Passer domesticus",       family: "Ploceidae" },
-  // Сем. Скворцовые — Sturnidae
-  { id: "sturnus_vulgaris",        photo: "photos/birds/sturnus_vulgaris.jpg",        ru: "Скворец обыкновенный",    latin: "Sturnus vulgaris",        family: "Sturnidae" },
-  // Сем. Иволговые — Oriolidae
-  { id: "oriolus_oriolus",         photo: "photos/birds/oriolus_oriolus.jpg",         ru: "Иволга обыкновенная",     latin: "Oriolus oriolus",         family: "Oriolidae" },
-  // Сем. Вороновые — Corvidae
-  { id: "corvus_corax",            photo: "photos/birds/corvus_corax.jpg",            ru: "Ворон",                   latin: "Corvus corax",            family: "Corvidae" },
-  { id: "corvus_corone",           photo: "photos/birds/corvus_corone.png",           ru: "Ворона",                  latin: "Corvus corone",           family: "Corvidae" },
-  { id: "pica_pica",               photo: "photos/birds/pica_pica.jpg",               ru: "Сорока",                  latin: "Pica pica",               family: "Corvidae" },
-  { id: "garrulus_glandarius",     photo: "photos/birds/garrulus_glandarius.jpg",     ru: "Сойка",                   latin: "Garrulus glandarius",     family: "Corvidae" },
-  { id: "nucifraga_caryocatactes", photo: "photos/birds/nucifraga_caryocatactes.jpg", ru: "Кедровка",                latin: "Nucifraga caryocatactes", family: "Corvidae" }
+  // ─── ПТИЦЫ ───
+  { id: "accipiter_gentilis", photos: ["photos/birds/accipiter_gentilis.jpg", "photos/birds/accipiter_gentilis_1.jpg"], ru: "Тетеревятник", latin: "Accipiter gentilis", family: "Accipitridae" },
+  { id: "accipiter_nisus", photos: ["photos/birds/accipiter_nisus.jpg", "photos/birds/accipiter_nisus_1.jpg"], ru: "Перепелятник", latin: "Accipiter nisus", family: "Accipitridae" },
+  { id: "aegithalos_caudatus", photos: ["photos/birds/aegithalos_caudatus.jpg", "photos/birds/aegithalos_caudatus_1.jpg"], ru: "Длиннохвостая синица", latin: "Aegithalos caudatus", family: "Paradoxornithidae" },
+  { id: "alauda_arvensis", photos: ["photos/birds/alauda_arvensis.jpg", "photos/birds/alauda_arvensis_1.jpg"], ru: "Жаворонок полевой", latin: "Alauda arvensis", family: "Alaudidae" },
+  { id: "anas_crecca", photos: ["photos/birds/anas_crecca.jpg", "photos/birds/anas_crecca_1.jpg"], ru: "Чирок-свистунок", latin: "Anas crecca", family: "Anatidae" },
+  { id: "anas_platyrhynchos", photos: ["photos/birds/anas_platyrhynchos.jpg", "photos/birds/anas_platyrhynchos_1.jpg"], ru: "Кряква", latin: "Anas platyrhynchos", family: "Anatidae" },
+  { id: "anser_anser", photos: ["photos/birds/anser_anser.jpg", "photos/birds/anser_anser_1.jpg"], ru: "Гусь серый", latin: "Anser anser", family: "Anatidae", kk: "1", trend: "up" },
+  { id: "anthus_trivialis", photos: ["photos/birds/anthus_trivialis.jpg", "photos/birds/anthus_trivialis_1.jpg"], ru: "Конек лесной", latin: "Anthus trivialis", family: "Motacillidae" },
+  { id: "apus_apus", photos: ["photos/birds/apus_apus.jpg", "photos/birds/apus_apus_1.jpg"], ru: "Стриж черный", latin: "Apus apus", family: "Apodidae" },
+  { id: "aquila_chrysaetos", photos: ["photos/birds/aquila_chrysaetos.jpg", "photos/birds/aquila_chrysaetos_1.jpg"], ru: "Беркут", latin: "Aquila chrysaetos", family: "Accipitridae", kk: "3", trend: "down" },
+  { id: "asio_otus", photos: ["photos/birds/asio_otus.jpg", "photos/birds/asio_otus_1.jpg"], ru: "Ушастая сова", latin: "Asio otus", family: "Strigidae" },
+  { id: "bombycilla_garrulus", photos: ["photos/birds/bombycilla_garrulus.jpg", "photos/birds/bombycilla_garrulus_1.jpg"], ru: "Свиристель обыкновенный", latin: "Bombycilla garrulus", family: "Bombycillidae" },
+  { id: "bubo_bubo", photos: ["photos/birds/bubo_bubo.jpg", "photos/birds/bubo_bubo_1.jpg"], ru: "Филин", latin: "Bubo bubo", family: "Strigidae", kk: "2", trend: "up" },
+  { id: "buteo_buteo", photos: ["photos/birds/buteo_buteo.jpg", "photos/birds/buteo_buteo_1.jpg"], ru: "Канюк (сарыч)", latin: "Buteo buteo", family: "Accipitridae" },
+  { id: "caprimulgus_europaeus", photos: ["photos/birds/caprimulgus_europaeus.jpg", "photos/birds/caprimulgus_europaeus_1.jpg"], ru: "Козодой обыкновенный", latin: "Caprimulgus europaeus", family: "Caprimulgidae" },
+  { id: "carduelis_carduelis", photos: ["photos/birds/carduelis_carduelis.jpg", "photos/birds/carduelis_carduelis_1.jpg"], ru: "Щегол", latin: "Carduelis carduelis", family: "Fringillidae" },
+  { id: "certhia_familiaris", photos: ["photos/birds/certhia_familiaris.jpg", "photos/birds/certhia_familiaris_1.jpg"], ru: "Пищуха обыкновенная", latin: "Certhia familiaris", family: "Certhiidae" },
+  { id: "chloris_chloris", photos: ["photos/birds/chloris_chloris.jpg", "photos/birds/chloris_chloris_1.jpg"], ru: "Зеленушка обыкновенная", latin: "Chloris chloris", family: "Fringillidae" },
+  { id: "circus_aeruginosus", photos: ["photos/birds/circus_aeruginosus.jpg", "photos/birds/circus_aeruginosus_1.jpg"], ru: "Лунь болотный", latin: "Circus aeruginosus", family: "Accipitridae" },
+  { id: "columba_palumbus", photos: ["photos/birds/Columba_palumbus.jpg", "photos/birds/Columba_palumbus_1.jpg"], ru: "Вяхирь", latin: "Columba palumbus", family: "Columbidae" },
+  { id: "coracias_garrulus", photos: ["photos/birds/coracias_garrulus.jpg", "photos/birds/coracias_garrulus_1.jpg"], ru: "Сизоворонка", latin: "Coracias garrulus", family: "Coraciidae" },
+  { id: "corvus_corax", photos: ["photos/birds/corvus_corax.jpg", "photos/birds/corvus_corax_1.jpg"], ru: "Ворон", latin: "Corvus corax", family: "Corvidae" },
+  { id: "corvus_corone", photos: ["photos/birds/corvus_corone.jpg", "photos/birds/corvus_corone.png"], ru: "Ворона", latin: "Corvus corone", family: "Corvidae" },
+  { id: "coturnix_coturnix", photos: ["photos/birds/coturnix_coturnix.jpg", "photos/birds/coturnix_coturnix_1.jpg"], ru: "Перепел", latin: "Coturnix coturnix", family: "Phasianidae" },
+  { id: "cuculus_canorus", photos: ["photos/birds/cuculus_canorus.jpg", "photos/birds/cuculus_canorus_1.jpg"], ru: "Кукушка обыкновенная", latin: "Cuculus canorus", family: "Cuculidae" },
+  { id: "dendrocopos_major", photos: ["photos/birds/dendrocopos_major.jpg", "photos/birds/dendrocopos_major_1.jpg"], ru: "Большой пестрый дятел", latin: "Dendrocopos major", family: "Picidae" },
+  { id: "dryocopus_martius", photos: ["photos/birds/dryocopus_martius.jpg", "photos/birds/dryocopus_martius_1.jpg"], ru: "Желна", latin: "Dryocopus martius", family: "Picidae" },
+  { id: "emberiza_citrinella", photos: ["photos/birds/emberiza_citrinella.jpg", "photos/birds/emberiza_citrinella_1.jpg"], ru: "Овсянка обыкновенная", latin: "Emberiza citrinella", family: "Emberizidae" },
+  { id: "falco_peregrinus", photos: ["photos/birds/falco_peregrinus.jpg", "photos/birds/falco_peregrinus_1.jpg"], ru: "Сапсан", latin: "Falco peregrinus", family: "Falconidae", kk: "2", trend: "up" },
+  { id: "falco_tinnunculus", photos: ["photos/birds/falco_tinnunculus.jpg", "photos/birds/falco_tinnunculus_1.jpg"], ru: "Пустельга", latin: "Falco tinnunculus", family: "Falconidae" },
+  { id: "ficedula_hypoleuca", photos: ["photos/birds/ficedula_hypoleuca.jpg"], ru: "Мухоловка-пеструшка", latin: "Ficedula hypoleuca", family: "Muscicapidae" },
+  { id: "fringilla_coelebs", photos: ["photos/birds/fringilla_coelebs.jpg", "photos/birds/fringilla_coelebs_1.jpg"], ru: "Зяблик", latin: "Fringilla coelebs", family: "Fringillidae" },
+  { id: "gallinago_gallinago", photos: ["photos/birds/gallinago_gallinago.jpg", "photos/birds/gallinago_gallinago_1.jpg"], ru: "Бекас", latin: "Gallinago gallinago", family: "Charadriidae" },
+  { id: "garrulus_glandarius", photos: ["photos/birds/garrulus_glandarius.jpg", "photos/birds/garrulus_glandarius_1.jpg"], ru: "Сойка", latin: "Garrulus glandarius", family: "Corvidae" },
+  { id: "glaucidium_passerinum", photos: ["photos/birds/glaucidium_passerinum.jpg", "photos/birds/glaucidium_passerinum_1.jpg"], ru: "Воробьиный сыч", latin: "Glaucidium passerinum", family: "Strigidae" },
+  { id: "grus_grus", photos: ["photos/birds/grus_grus.jpg", "photos/birds/grus_grus_1.jpg"], ru: "Журавль серый", latin: "Grus grus", family: "Gruidae" },
+  { id: "hippolais_icterina", photos: ["photos/birds/hippolais_icterina.jpg"], ru: "Малиновка-пересмешка", latin: "Hippolais icterina", family: "Sylviidae" },
+  { id: "hirundo_rustica", photos: ["photos/birds/hirundo_rustica.jpg", "photos/birds/hirundo_rustica_1.jpg"], ru: "Ласточка деревенская", latin: "Hirundo rustica", family: "Hirundinidae" },
+  { id: "lagopus_lagopus", photos: ["photos/birds/lagopus_lagopus.jpg", "photos/birds/lagopus_lagopus_1.jpg"], ru: "Белая куропатка", latin: "Lagopus lagopus", family: "Tetraonidae" },
+  { id: "lanius_cristatus", photos: ["photos/birds/lanius_cristatus.jpg"], ru: "Сорокопут-жулан", latin: "Lanius cristatus", family: "Laniidae" },
+  { id: "larus_ridibundus", photos: ["photos/birds/larus_ridibundus.jpg", "photos/birds/larus_ridibundus_1.jpg"], ru: "Чайка обыкновенная", latin: "Larus ridibundus", family: "Laridae" },
+  { id: "loxia_curvirostra", photos: ["photos/birds/loxia_curvirostra.jpg", "photos/birds/loxia_curvirostra_1.jpg"], ru: "Клест-еловик", latin: "Loxia curvirostra", family: "Fringillidae" },
+  { id: "luscinia_luscinia", photos: ["photos/birds/luscinia_luscinia.jpg", "photos/birds/luscinia_luscinia_1.jpg"], ru: "Соловей обыкновенный", latin: "Luscinia luscinia", family: "Turdidae" },
+  { id: "lyrurus_tetrix", photos: ["photos/birds/lyrurus_tetrix.jpg", "photos/birds/lyrurus_tetrix_1.jpg"], ru: "Тетерев", latin: "Lyrurus tetrix", family: "Tetraonidae" },
+  { id: "milvus_korschun", photos: ["photos/birds/milvus_korschun.jpg"], ru: "Коршун черный", latin: "Milvus korschun", family: "Accipitridae" },
+  { id: "motacilla_alba", photos: ["photos/birds/motacilla_alba.jpg", "photos/birds/motacilla_alba_1.jpg"], ru: "Трясогузка белая", latin: "Motacilla alba", family: "Motacillidae" },
+  { id: "muscicapa_striata", photos: ["photos/birds/muscicapa_striata.jpg", "photos/birds/muscicapa_striata_1.jpg"], ru: "Мухоловка серая", latin: "Muscicapa striata", family: "Muscicapidae" },
+  { id: "nucifraga_caryocatactes", photos: ["photos/birds/nucifraga_caryocatactes.jpg", "photos/birds/nucifraga_caryocatactes_1.jpg"], ru: "Кедровка", latin: "Nucifraga caryocatactes", family: "Corvidae" },
+  { id: "numenius_arquata", photos: ["photos/birds/numenius_arquata.jpg", "photos/birds/numenius_arquata_1.jpg"], ru: "Кроншнеп большой", latin: "Numenius arquata", family: "Charadriidae", kk: "2", trend: "down" },
+  { id: "oriolus_oriolus", photos: ["photos/birds/oriolus_oriolus.jpg", "photos/birds/oriolus_oriolus_1.jpg"], ru: "Иволга обыкновенная", latin: "Oriolus oriolus", family: "Oriolidae" },
+  { id: "otis_tarda", photos: ["photos/birds/otis_tarda.jpg", "photos/birds/otis_tarda_1.jpg"], ru: "Дрофа", latin: "Otis tarda", family: "Otididae", kk: "2", trend: "down" },
+  { id: "parus_atricapillus", photos: ["photos/birds/parus_atricapillus.jpg"], ru: "Гаичка-пухляк", latin: "Parus atricapillus", family: "Paridae" },
+  { id: "parus_coeruleus", photos: ["photos/birds/parus_coeruleus.jpg"], ru: "Лазоревка", latin: "Parus coeruleus", family: "Paridae" },
+  { id: "parus_cristatus", photos: ["photos/birds/parus_cristatus.jpg", "photos/birds/parus_cristatus_1.jpg"], ru: "Синица хохлатая", latin: "Parus cristatus", family: "Paridae" },
+  { id: "parus_major", photos: ["photos/birds/parus_major.jpg", "photos/birds/parus_major_1.jpg"], ru: "Синица большая", latin: "Parus major", family: "Paridae" },
+  { id: "passer_domesticus", photos: ["photos/birds/passer_domesticus.jpg", "photos/birds/passer_domesticus_1.jpg"], ru: "Воробей домовый", latin: "Passer domesticus", family: "Ploceidae" },
+  { id: "perdix_perdix", photos: ["photos/birds/perdix_perdix.jpg", "photos/birds/perdix_perdix_1.jpg"], ru: "Серая куропатка", latin: "Perdix perdix", family: "Phasianidae" },
+  { id: "phasianus_colchicus", photos: ["photos/birds/phasianus_colchicus.jpg", "photos/birds/phasianus_colchicus_1.jpg"], ru: "Фазан", latin: "Phasianus colchicus", family: "Phasianidae" },
+  { id: "phoenicurus_phoenicurus", photos: ["photos/birds/phoenicurus_phoenicurus.jpg", "photos/birds/phoenicurus_phoenicurus_1.jpg", "photos/birds/phoenicurus_phoenicurus_2.jpg"], ru: "Горихвостка обыкновенная", latin: "Phoenicurus phoenicurus", family: "Turdidae" },
+  { id: "phylloscopus_trochilus", photos: ["photos/birds/phylloscopus_trochilus.jpg", "photos/birds/phylloscopus_trochilus_1.jpg"], ru: "Пеночка-весничка", latin: "Phylloscopus trochilus", family: "Sylviidae" },
+  { id: "pica_pica", photos: ["photos/birds/pica_pica.jpg", "photos/birds/pica_pica_1.jpg"], ru: "Сорока", latin: "Pica pica", family: "Corvidae" },
+  { id: "picoides_tridactylus", photos: ["photos/birds/picoides_tridactylus.jpg", "photos/birds/picoides_tridactylus_1.jpg"], ru: "Трехпалый дятел", latin: "Picoides tridactylus", family: "Picidae" },
+  { id: "picus_viridis", photos: ["photos/birds/picus_viridis.jpg", "photos/birds/picus_viridis_1.jpg"], ru: "Зеленый дятел", latin: "Picus viridis", family: "Picidae" },
+  { id: "pyrrhula_pyrrhula", photos: ["photos/birds/pyrrhula_pyrrhula.jpg", "photos/birds/pyrrhula_pyrrhula_1.jpg", "photos/birds/pyrrhula_pyrrhula_2.jpg"], ru: "Снегирь", latin: "Pyrrhula pyrrhula", family: "Fringillidae" },
+  { id: "regulus_regulus", photos: ["photos/birds/regulus_regulus.jpg", "photos/birds/regulus_regulus_1.jpg"], ru: "Королек желтоголовый", latin: "Regulus regulus", family: "Regulidae" },
+  { id: "scolopax_rusticola", photos: ["photos/birds/scolopax_rusticola.jpg", "photos/birds/scolopax_rusticola.webp", "photos/birds/scolopax_rusticola_1.jpg"], ru: "Вальдшнеп", latin: "Scolopax rusticola", family: "Charadriidae" },
+  { id: "sitta_europaea", photos: ["photos/birds/sitta_europaea.jpg", "photos/birds/sitta_europaea_1.jpg", "photos/birds/sitta_europaea_2.jpg"], ru: "Поползень обыкновенный", latin: "Sitta europaea", family: "Sittidae" },
+  { id: "spinus_spinus", photos: ["photos/birds/spinus_spinus.jpg", "photos/birds/spinus_spinus_1.jpg"], ru: "Чиж", latin: "Spinus spinus", family: "Fringillidae" },
+  { id: "strix_aluco", photos: ["photos/birds/strix_aluco.jpg", "photos/birds/strix_aluco_1.jpg"], ru: "Неясыть обыкновенная", latin: "Strix aluco", family: "Strigidae" },
+  { id: "sturnus_vulgaris", photos: ["photos/birds/sturnus_vulgaris.jpg", "photos/birds/sturnus_vulgaris_1.jpg"], ru: "Скворец обыкновенный", latin: "Sturnus vulgaris", family: "Sturnidae" },
+  { id: "surnia_ulula", photos: ["photos/birds/surnia_ulula.jpg", "photos/birds/surnia_ulula_1.jpg"], ru: "Ястребиная сова", latin: "Surnia ulula", family: "Strigidae" },
+  { id: "sylvia_atricapilla", photos: ["photos/birds/sylvia_atricapilla.jpg", "photos/birds/sylvia_atricapilla.webp"], ru: "Славка-черноголовка", latin: "Sylvia atricapilla", family: "Sylviidae" },
+  { id: "tetrao_urogallus", photos: ["photos/birds/tetrao_urogallus.jpg", "photos/birds/tetrao_urogallus_1.jpg"], ru: "Глухарь", latin: "Tetrao urogallus", family: "Tetraonidae" },
+  { id: "tetrastes_bonasia", photos: ["photos/birds/tetrastes_bonasia.jpg", "photos/birds/tetrastes_bonasia_1.jpg"], ru: "Рябчик", latin: "Tetrastes bonasia", family: "Tetraonidae" },
+  { id: "troglodytes_troglodytes", photos: ["photos/birds/troglodytes_troglodytes.jpg", "photos/birds/troglodytes_troglodytes_1.jpg"], ru: "Крапивник", latin: "Troglodytes troglodytes", family: "Troglodytidae" },
+  { id: "turdus_pilaris", photos: ["photos/birds/turdus_pilaris.jpg", "photos/birds/turdus_pilaris_1.jpg"], ru: "Дрозд-рябинник", latin: "Turdus pilaris", family: "Turdidae" },
+  { id: "upupa_epops", photos: ["photos/birds/upupa_epops.jpg", "photos/birds/upupa_epops_1.jpg"], ru: "Удод", latin: "Upupa epops", family: "Upupidae" }
 ];
