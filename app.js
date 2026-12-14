@@ -46,7 +46,10 @@ const HAND_SVG = `
     <ellipse cx="22" cy="9" rx="2" ry="1.5" fill="#f5d5c0"/><ellipse cx="32" cy="7" rx="2" ry="1.5" fill="#f5d5c0"/><ellipse cx="42" cy="8" rx="2" ry="1.5" fill="#f5d5c0"/>
 </svg>`;
 
-const CATEGORIES = { 'BIRDS': { name: "Птицы", items: window.BIRDS || [] } };
+const CATEGORIES = {
+    'BIRDS': { name: "Птицы", items: window.BIRDS || [] },
+    'MAMMALS': { name: "Млекопитающие", items: window.MAMMALS || [] }
+};
 let ALL_ITEMS = [];
 for (let key in CATEGORIES) { ALL_ITEMS = ALL_ITEMS.concat(CATEGORIES[key].items); }
 
