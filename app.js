@@ -1,6 +1,7 @@
 const BIRDS = window.BIRDS || [];
 const MY_EMAIL = "pauk.birdie@yandex.ru";
-let currentAudio = null;
+let currentAudio = new Audio();
+currentAudio.preload = 'none';
 let toastTimeout = null;
 
 const DECORATIONS = {
@@ -62,6 +63,7 @@ let answered = false;
 let currentCardIndex = 0;
 
 function showScreen(id, saveToStorage = true) {
+    stopAudio(); // Останавливаем звук при любом переходе между экранами
     document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
     document.getElementById(id).classList.add('active');
     if (saveToStorage) localStorage.setItem('natureAppCurrentScreen', id);
@@ -286,10 +288,9 @@ function showToast(message) {
 }
 
 function stopAudio() {
-    if (currentAudio) {
+    if (currentAudio && !currentAudio.paused) {
         currentAudio.pause();
         currentAudio.currentTime = 0;
-        currentAudio = null;
     }
 }
 
@@ -300,8 +301,19 @@ function playAudio(id, btn) {
         btn.classList.add('squeezing');
         setTimeout(() => btn.classList.remove('squeezing'), 700);
     }
+
     stopAudio();
-    currentAudio = new Audio(`audio/birds/${id}.mp3`);
+
+    const url = `audio/birds/${id}.mp3`;
+
+    if (currentAudio.src && currentAudio.src.endsWith(url)) {
+        currentAudio.currentTime = 0;
+        currentAudio.play().catch(() => showToast("🔇 Голос не загружен"));
+        return;
+    }
+
+    currentAudio.src = url;
+    currentAudio.load();
     currentAudio.play().catch(e => {
         console.log("Аудио не найдено:", id);
         showToast("🔇 Голос этой птицы пока не загружен");
