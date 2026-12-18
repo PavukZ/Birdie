@@ -151,6 +151,29 @@ let isReviewMode = false;
 let answered = false;
 let currentCardIndex = 0;
 
+// --- Нормализация фото: строка или объект {src, credit} ---
+function getPhotoSrc(p) {
+    if (typeof p === 'string') return p;
+    if (p && typeof p === 'object') return p.src || p.photo || '';
+    return '';
+}
+
+function getPhotoCredit(p) {
+    if (p && typeof p === 'object' && p.credit) return p.credit;
+    return null;
+}
+
+function renderCreditHtml(credit) {
+    if (!credit) return '';
+    const name = credit.name || '';
+    const url = credit.url || '';
+    const community = credit.community || credit.tag || 'сообщество автора';
+    const link = url
+        ? `<a href="${url}" target="_blank" rel="noopener">${community}</a>`
+        : `<span>${community}</span>`;
+    return `<div class="photo-credit">Фото: ${name}${name ? ' · ' : ''}${link}</div>`;
+}
+
 function showScreen(id, saveToStorage = true) {
     stopAudio();
     document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
@@ -194,7 +217,8 @@ function restoreLastScreen() {
             let div = document.createElement('div');
             div.className = 'mini-card';
             div.onclick = () => openFullCard(index);
-            div.innerHTML = `<div class="mini-card-img-box"><img src="${bird.photos[0]}" class="loading" onload="this.classList.remove('loading');this.classList.add('loaded')" onerror="this.style.display='none'"></div><div class="mini-card-info"><div class="mini-card-title">${bird.ru}</div></div>`;
+            const firstSrc = getPhotoSrc(bird.photos && bird.photos[0]);
+            div.innerHTML = `<div class="mini-card-img-box"><img src="${firstSrc}" class="loading" onload="this.classList.remove('loading');this.classList.add('loaded')" onerror="this.style.display='none'"></div><div class="mini-card-info"><div class="mini-card-title">${bird.ru}</div></div>`;
             grid.appendChild(div);
         });
         const savedIndex = parseInt(localStorage.getItem('natureAppCardIndex')) || 0;
@@ -268,7 +292,7 @@ function showQuestion() {
     img.classList.add('loading');
     img.onload = () => { img.classList.remove('loading'); img.classList.add('loaded'); };
     img.style.display = 'block';
-    img.src = bird.photos[0];
+    img.src = getPhotoSrc(bird.photos[0]);
 
     let askLatin = testMode === 'latin' || (testMode === 'mixed' && Math.random() > 0.5);
     let correctAnswer = askLatin ? bird.latin : bird.ru;
@@ -327,7 +351,8 @@ function openGlossary(save = true) {
     const grid = document.getElementById('glossary-grid'); grid.innerHTML = '';
     CATEGORIES[currentCategory].items.forEach((bird, index) => {
         let div = document.createElement('div'); div.className = 'mini-card'; div.onclick = () => openFullCard(index);
-        div.innerHTML = `<div class="mini-card-img-box"><img src="${bird.photos[0]}" class="loading" onload="this.classList.remove('loading');this.classList.add('loaded')" onerror="this.style.display='none'"></div><div class="mini-card-info"><div class="mini-card-title">${bird.ru}</div></div>`;
+        const firstSrc = getPhotoSrc(bird.photos && bird.photos[0]);
+        div.innerHTML = `<div class="mini-card-img-box"><img src="${firstSrc}" class="loading" onload="this.classList.remove('loading');this.classList.add('loaded')" onerror="this.style.display='none'"></div><div class="mini-card-info"><div class="mini-card-title">${bird.ru}</div></div>`;
         grid.appendChild(div);
     });
     showScreen('screen-glossary', save);
@@ -347,26 +372,26 @@ function openFullCard(index, save = true) {
             kkHtml = `<div class="kk-container btn-interactive" onclick="event.stopPropagation(); showKkInfo('${bird.kk}')">${trendHtml}<div class="kk-shield kk-${bird.kk}">${bird.kk}</div></div>`;
         }
 
-        // Поддержка и credit, и photoCredit
-        let credit = bird.credit || bird.photoCredit || null;
-        let creditHtml = '';
-        if (credit) {
-            const name = credit.name || '';
-            const url = credit.url || '';
-            const community = credit.community || credit.tag || 'сообщество автора';
-            const link = url
-                ? `<a href="${url}" target="_blank" rel="noopener">${community}</a>`
-                : `<span>${community}</span>`;
-            creditHtml = `<div class="photo-credit">Фото: ${name}${name ? ' · ' : ''}${link}</div>`;
-        }
+        const photos = bird.photos || [];
+        const firstSrc = getPhotoSrc(photos[0]);
 
         let carouselHtml = `<div class="photo-carousel" onscroll="updateDots(this)">`;
-        bird.photos.forEach(p => { carouselHtml += `<img src="${p}" class="loading" onload="this.classList.remove('loading');this.classList.add('loaded')" onerror="this.style.display='none'">`; });
+        photos.forEach((p, idx) => {
+            const src = getPhotoSrc(p);
+            const credit = getPhotoCredit(p) || bird.credit || bird.photoCredit || null;
+            const creditHtml = renderCreditHtml(credit);
+            carouselHtml += `
+                <div class="photo-slide">
+                    <img src="${src}" class="loading" onload="this.classList.remove('loading');this.classList.add('loaded')" onerror="this.style.display='none'">
+                    ${creditHtml}
+                </div>`;
+        });
         carouselHtml += `</div>`;
+
         let dotsHtml = '';
-        if (bird.photos.length > 1) {
+        if (photos.length > 1) {
             dotsHtml = `<div class="carousel-dots">`;
-            bird.photos.forEach((_, idx) => { dotsHtml += `<div class="dot ${idx === 0 ? 'active' : ''}"></div>`; });
+            photos.forEach((_, idx) => { dotsHtml += `<div class="dot ${idx === 0 ? 'active' : ''}"></div>`; });
             dotsHtml += `</div>`;
         }
 
@@ -374,12 +399,11 @@ function openFullCard(index, save = true) {
 
         let card = document.createElement('div'); card.className = 'full-card';
         card.innerHTML = `
-            <div class="full-card-img-wrapper" style="--bg-img: url('${bird.photos[0]}')">
-                <style>.full-card:nth-child(${i+1}) .full-card-img-wrapper::before { background-image: url('${bird.photos[0]}'); }</style>
+            <div class="full-card-img-wrapper" style="--bg-img: url('${firstSrc}')">
+                <style>.full-card:nth-child(${i+1}) .full-card-img-wrapper::before { background-image: url('${firstSrc}'); }</style>
                 ${carouselHtml}
                 ${dotsHtml}
                 ${kkHtml}
-                ${creditHtml}
             </div>
             <div class="full-card-content">
                 <div class="card-name">${bird.ru}</div>
