@@ -139,7 +139,7 @@ for (let key in CATEGORIES) { ALL_ITEMS = ALL_ITEMS.concat(CATEGORIES[key].items
 let progress = JSON.parse(localStorage.getItem('natureAppProgress')) || {};
 let adminNotes = JSON.parse(localStorage.getItem('natureAppNotes')) || {};
 
-let currentCategory = 'BIRDS';
+let currentCategory = localStorage.getItem('natureAppCurrentCategory') || 'BIRDS';
 let currentTestItems = [];
 let currentIndex = 0;
 let score = 0;
@@ -164,27 +164,47 @@ function showScreen(id, saveToStorage = true) {
 
 function restoreLastScreen() {
     const lastScreen = localStorage.getItem('natureAppCurrentScreen');
-    if (lastScreen) {
-        if (lastScreen === 'screen-glossary') {
-            openGlossary(false);
-        } else if (lastScreen === 'screen-card') {
-            const grid = document.getElementById('glossary-grid');
-            grid.innerHTML = '';
-            CATEGORIES[currentCategory].items.forEach((bird, index) => {
-                let div = document.createElement('div');
-                div.className = 'mini-card';
-                div.onclick = () => openFullCard(index);
-                div.innerHTML = `<div class="mini-card-img-box"><img src="${bird.photos[0]}" onerror="this.style.display='none'"></div><div class="mini-card-info"><div class="mini-card-title">${bird.ru}</div></div>`;
-                grid.appendChild(div);
-            });
-            const savedIndex = parseInt(localStorage.getItem('natureAppCardIndex')) || 0;
-            openFullCard(savedIndex, false);
-        } else if (lastScreen === 'screen-test') {
-            showScreen('screen-birds', true);
-        } else {
-            showScreen(lastScreen, false);
-        }
+    if (!lastScreen || lastScreen === 'screen-main') return;
+
+    if (lastScreen === 'screen-birds') {
+        showScreen('screen-birds', false);
+        return;
     }
+
+    if (lastScreen === 'screen-glossary') {
+        if (!CATEGORIES[currentCategory] || !CATEGORIES[currentCategory].items.length) {
+            showScreen('screen-main', true);
+            return;
+        }
+        openGlossary(false);
+        return;
+    }
+
+    if (lastScreen === 'screen-card') {
+        if (!CATEGORIES[currentCategory] || !CATEGORIES[currentCategory].items.length) {
+            showScreen('screen-main', true);
+            return;
+        }
+        const grid = document.getElementById('glossary-grid');
+        grid.innerHTML = '';
+        CATEGORIES[currentCategory].items.forEach((bird, index) => {
+            let div = document.createElement('div');
+            div.className = 'mini-card';
+            div.onclick = () => openFullCard(index);
+            div.innerHTML = `<div class="mini-card-img-box"><img src="${bird.photos[0]}" class="loading" onload="this.classList.remove('loading');this.classList.add('loaded')" onerror="this.style.display='none'"></div><div class="mini-card-info"><div class="mini-card-title">${bird.ru}</div></div>`;
+            grid.appendChild(div);
+        });
+        const savedIndex = parseInt(localStorage.getItem('natureAppCardIndex')) || 0;
+        openFullCard(savedIndex, false);
+        return;
+    }
+
+    if (lastScreen === 'screen-test') {
+        showScreen('screen-birds', false);
+        return;
+    }
+
+    showScreen('screen-main', true);
 }
 
 function saveData() { localStorage.setItem('natureAppProgress', JSON.stringify(progress)); localStorage.setItem('natureAppNotes', JSON.stringify(adminNotes)); updateMenuStats(); }
@@ -206,6 +226,7 @@ function initFilters() {
 }
 
 function startTest(mode) {
+    localStorage.setItem('natureAppCurrentCategory', currentCategory);
     testMode = mode === 'ALL' ? 'mixed' : mode;
     isReviewMode = false;
     let pool = currentCategory === 'ALL'
@@ -241,6 +262,8 @@ function showQuestion() {
     const bird = currentTestItems[currentIndex];
     document.getElementById('progress-bar').innerText = `Вопрос ${currentIndex + 1} из ${currentTestItems.length} · ✓ ${score}`;
     const img = document.getElementById('test-photo');
+    img.classList.add('loading');
+    img.onload = () => { img.classList.remove('loading'); img.classList.add('loaded'); };
     img.style.display = 'block';
     img.src = bird.photos[0];
 
@@ -297,10 +320,11 @@ function checkAnswer(btn, selected, correct, bird) {
 function nextQuestionManual() { currentIndex++; showQuestion(); }
 
 function openGlossary(save = true) {
+    localStorage.setItem('natureAppCurrentCategory', currentCategory);
     const grid = document.getElementById('glossary-grid'); grid.innerHTML = '';
     CATEGORIES[currentCategory].items.forEach((bird, index) => {
         let div = document.createElement('div'); div.className = 'mini-card'; div.onclick = () => openFullCard(index);
-        div.innerHTML = `<div class="mini-card-img-box"><img src="${bird.photos[0]}" onerror="this.style.display='none'"></div><div class="mini-card-info"><div class="mini-card-title">${bird.ru}</div></div>`;
+        div.innerHTML = `<div class="mini-card-img-box"><img src="${bird.photos[0]}" class="loading" onload="this.classList.remove('loading');this.classList.add('loaded')" onerror="this.style.display='none'"></div><div class="mini-card-info"><div class="mini-card-title">${bird.ru}</div></div>`;
         grid.appendChild(div);
     });
     showScreen('screen-glossary', save);
@@ -321,7 +345,7 @@ function openFullCard(index, save = true) {
         }
 
         let carouselHtml = `<div class="photo-carousel" onscroll="updateDots(this)">`;
-        bird.photos.forEach(p => { carouselHtml += `<img src="${p}" onerror="this.style.display='none'">`; });
+        bird.photos.forEach(p => { carouselHtml += `<img src="${p}" class="loading" onload="this.classList.remove('loading');this.classList.add('loaded')" onerror="this.style.display='none'">`; });
         carouselHtml += `</div>`;
         let dotsHtml = '';
         if (bird.photos.length > 1) {
@@ -489,6 +513,12 @@ function handleEnd(e) {
         let direction = diffX > 0 ? 'right' : 'left';
         triggerParticles(startX, startY, direction);
     }
+}
+
+function updateCardIndex() {
+    const cardWidth = container.offsetWidth;
+    currentCardIndex = Math.round(container.scrollLeft / cardWidth);
+    localStorage.setItem('natureAppCardIndex', currentCardIndex);
 }
 
 container.addEventListener('touchstart', handleStart, { passive: true });
