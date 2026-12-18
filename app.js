@@ -131,7 +131,10 @@ const HAND_SVG = `
 
 const CATEGORIES = {
     'BIRDS': { name: "Птицы", items: window.BIRDS || [] },
-    'MAMMALS': { name: "Млекопитающие", items: window.MAMMALS || [] }
+    'MAMMALS': { name: "Млекопитающие", items: window.MAMMALS || [] },
+    'FISH': { name: "Рыбы", items: window.FISH || [] },
+    'TREES': { name: "Деревья", items: window.TREES || [] },
+    'PLANTS': { name: "Растения", items: window.PLANTS || [] }
 };
 let ALL_ITEMS = [];
 for (let key in CATEGORIES) { ALL_ITEMS = ALL_ITEMS.concat(CATEGORIES[key].items); }
@@ -157,7 +160,7 @@ function showScreen(id, saveToStorage = true) {
 
     if (id === 'screen-birds') {
         const titleEl = document.getElementById('category-title');
-        if (titleEl) titleEl.innerText = currentCategory === 'MAMMALS' ? 'Млекопитающие' : 'Птицы';
+        if (titleEl) titleEl.innerText = CATEGORIES[currentCategory] ? CATEGORIES[currentCategory].name : 'Раздел';
         initFilters();
     }
 }
