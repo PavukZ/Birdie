@@ -86,9 +86,9 @@ h2 { font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 22px; marg
 .mini-card-info { position: absolute; left: 0; right: 0; bottom: 0; padding: 30px 12px 14px; background: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.4) 30%, rgba(0,0,0,0.85) 100%); display: flex; align-items: flex-end; justify-content: center; text-align: center; }
 .mini-card-title { font-weight: 700; font-size: 14px; line-height: 1.2; color: #fff; text-shadow: 0 2px 8px rgba(0,0,0,0.6); }
 
-.full-card-container { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; width: 100%; height: calc(100vh - 100px); border-radius: 20px; gap: 14px; scroll-behavior: smooth; }
+.full-card-container { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; width: 100%; height: calc(100vh - 100px); border-radius: 20px; gap: 14px; scroll-behavior: smooth; }
 .full-card-container::-webkit-scrollbar { display: none; }
-.full-card { position: relative; flex: 0 0 100%; width: 100%; overflow: hidden; scroll-snap-align: center; background: var(--card-bg); border-radius: 24px; display: flex; flex-direction: column; border: 1px solid var(--border); box-shadow: var(--shadow-md); }
+.full-card { position: relative; flex: 0 0 100%; scroll-snap-align: center; background: var(--card-bg); border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; border: 1px solid var(--border); box-shadow: var(--shadow-md); }
 
 .full-card-img-wrapper { position: relative; width: 100%; height: 55%; background: #0f172a; flex-shrink: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; }
 .full-card-img-wrapper::before { content: ""; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-size: cover; background-position: center; filter: blur(25px) brightness(0.5) saturate(1.3); transform: scale(1.15); z-index: 1; }
@@ -100,6 +100,17 @@ h2 { font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 22px; marg
 .carousel-dots { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; z-index: 10; padding: 6px 10px; background: rgba(0, 0, 0, 0.35); backdrop-filter: blur(6px); border-radius: 20px; }
 .dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.35); transition: background var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-spring), width var(--dur-base) var(--ease-out); }
 .dot.active { background: #fff; transform: scale(1.2); width: 16px; border-radius: 4px; }
+
+.photo-carousel img.loading,
+.mini-card-img-box img.loading,
+.photo-container img.loading,
+.full-card-img-wrapper img.loading { opacity: 0.35; filter: blur(8px); transition: opacity var(--dur-slow) var(--ease-out), filter var(--dur-slow) var(--ease-out); }
+.photo-carousel img.loaded,
+.mini-card-img-box img.loaded,
+.photo-container img.loaded,
+.full-card-img-wrapper img.loaded { opacity: 1; filter: blur(0); }
+.img-skeleton { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.10) 50%, rgba(255,255,255,0.04) 100%); background-size: 200% 100%; animation: skeletonShimmer 1.4s linear infinite; z-index: 0; border-radius: inherit; }
+@keyframes skeletonShimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
 
 .kk-container { position: absolute; bottom: 8px; right: 12px; z-index: 10; display: flex; align-items: flex-end; gap: 1px; cursor: pointer; }
 .kk-shield { position: relative; width: 38px; height: 46px; clip-path: polygon(50% 0%, 100% 14%, 100% 68%, 50% 100%, 0% 68%, 0% 14%); display: flex; justify-content: center; align-items: center; color: #fff; font-size: 17px; font-weight: 900; text-shadow: 0 1px 2px rgba(0,0,0,0.9), 0 0 6px rgba(0,0,0,0.6); font-family: 'Manrope', sans-serif; box-shadow: inset 0 1px 2px rgba(255,255,255,0.35), inset 0 -3px 6px rgba(0,0,0,0.5), 0 4px 12px rgba(0,0,0,0.7); border: none; }
@@ -131,6 +142,9 @@ h2 { font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 22px; marg
 .round-btn:active { transform: scale(0.9); }
 .round-btn.mail { background: linear-gradient(135deg, rgba(239, 68, 68, 0.2) 0%, rgba(239, 68, 68, 0.1) 100%); border-color: rgba(239, 68, 68, 0.3); }
 
+/* =========================================================
+   КНОПКА ЖИВОТНОГО — общий базовый класс
+   ========================================================= */
 .animal-btn {
     position: relative;
     width: 72px; height: 72px;
@@ -154,6 +168,7 @@ h2 { font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 22px; marg
 }
 .animal-btn.squeezing .squeezing-hand { opacity: 1; transform: translateX(-4px) rotate(0deg); }
 
+/* --- Курица (золотая палитра) --- */
 .animal-btn--chicken {
     background: linear-gradient(135deg, rgba(245, 158, 11, 0.25) 0%, rgba(245, 158, 11, 0.08) 100%);
     border: 1px solid rgba(245, 158, 11, 0.35);
@@ -178,6 +193,7 @@ h2 { font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 22px; marg
     100% { transform: scaleX(1) scaleY(1) rotate(0deg); }
 }
 
+/* --- Свинка-пищалка (розовая палитра) --- */
 .animal-btn--pig {
     background: linear-gradient(135deg, rgba(255, 182, 193, 0.28) 0%, rgba(255, 105, 180, 0.14) 100%);
     border: 1px solid rgba(255, 182, 193, 0.45);
@@ -203,6 +219,7 @@ h2 { font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 22px; marg
     100% { transform: scaleX(1) scaleY(1) rotate(0deg); }
 }
 
+/* Ручка, сжимающая зверька */
 .squeezing-hand {
     position: absolute; right: -6px; bottom: -2px;
     width: 38px; height: 38px;
@@ -211,14 +228,6 @@ h2 { font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 22px; marg
     transition: opacity var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-spring);
     filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
 }
-
-.animal-btn.disabled-audio {
-    opacity: 0.35;
-    cursor: not-allowed;
-    pointer-events: none;
-    animation: none;
-}
-.animal-btn.disabled-audio::before { display: none; }
 
 .overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(10, 13, 18, 0.85); backdrop-filter: blur(10px); z-index: 100; justify-content: center; align-items: center; padding: 20px; }
 .overlay-content { background: linear-gradient(180deg, var(--card-bg-2) 0%, var(--card-bg) 100%); padding: 28px 24px; border-radius: 24px; text-align: center; max-width: 380px; width: 100%; box-shadow: var(--shadow-lg); border: 1px solid var(--border-strong); }
