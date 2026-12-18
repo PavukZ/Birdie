@@ -347,6 +347,19 @@ function openFullCard(index, save = true) {
             kkHtml = `<div class="kk-container btn-interactive" onclick="event.stopPropagation(); showKkInfo('${bird.kk}')">${trendHtml}<div class="kk-shield kk-${bird.kk}">${bird.kk}</div></div>`;
         }
 
+        // Поддержка и credit, и photoCredit
+        let credit = bird.credit || bird.photoCredit || null;
+        let creditHtml = '';
+        if (credit) {
+            const name = credit.name || '';
+            const url = credit.url || '';
+            const community = credit.community || credit.tag || 'сообщество автора';
+            const link = url
+                ? `<a href="${url}" target="_blank" rel="noopener">${community}</a>`
+                : `<span>${community}</span>`;
+            creditHtml = `<div class="photo-credit">Фото: ${name}${name ? ' · ' : ''}${link}</div>`;
+        }
+
         let carouselHtml = `<div class="photo-carousel" onscroll="updateDots(this)">`;
         bird.photos.forEach(p => { carouselHtml += `<img src="${p}" class="loading" onload="this.classList.remove('loading');this.classList.add('loaded')" onerror="this.style.display='none'">`; });
         carouselHtml += `</div>`;
@@ -366,6 +379,7 @@ function openFullCard(index, save = true) {
                 ${carouselHtml}
                 ${dotsHtml}
                 ${kkHtml}
+                ${creditHtml}
             </div>
             <div class="full-card-content">
                 <div class="card-name">${bird.ru}</div>
