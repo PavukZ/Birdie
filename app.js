@@ -152,16 +152,16 @@ let isReviewMode = false;
 let answered = false;
 let currentCardIndex = 0;
 
-// --- Фото: устойчиво к строке и объекту ---
+// === ПАТЧ 1: getPhotoAuthor → null (не 'unknown') ===
 function getPhotoSrc(p) {
     if (typeof p === 'string') return p;
-    if (p && typeof p === 'object') return p.src || '';
+    if (p && typeof p === 'object') return p.src || p.url || p.path || '';
     return '';
 }
 
 function getPhotoAuthor(p) {
     if (p && typeof p === 'object' && p.author) return p.author;
-    return 'unknown';
+    return null;
 }
 
 function getAuthorData(authorId) {
@@ -171,13 +171,20 @@ function getAuthorData(authorId) {
     return null;
 }
 
+// === ПАТЧ 2: renderCreditHtml — tag как label, noreferrer, без дубля имени ===
 function renderCreditHtml(authorId) {
+    if (!authorId || authorId === 'unknown') return '';
     const a = getAuthorData(authorId);
     if (!a || !a.name) return '';
+    // Компактная подпись: @tag (КМ задал), иначе community, иначе name.
+    const label = a.tag || a.community || a.name;
     const link = a.url
-        ? `<a href="${a.url}" target="_blank" rel="noopener">${a.community || a.name}</a>`
-        : `<span>${a.community || a.name}</span>`;
-    return `<div class="photo-credit">Фото: ${a.name} · ${link}</div>`;
+        ? `<a href="${a.url}" target="_blank" rel="noopener noreferrer">${label}</a>`
+        : `<span>${label}</span>`;
+    const prefix = (a.tag || a.community)
+        ? `Фото: ${a.name} · `
+        : 'Фото: ';
+    return `<div class="photo-credit">${prefix}${link}</div>`;
 }
 
 function showScreen(id, saveToStorage = true) {
@@ -227,8 +234,10 @@ function restoreLastScreen() {
             div.innerHTML = `<div class="mini-card-img-box"><img src="${firstSrc}" class="loading" onload="this.classList.remove('loading');this.classList.add('loaded')" onerror="this.style.display='none'"></div><div class="mini-card-info"><div class="mini-card-title">${bird.ru}</div></div>`;
             grid.appendChild(div);
         });
+        // === ПАТЧ 3: клампинг индекса ===
         const savedIndex = parseInt(localStorage.getItem('natureAppCardIndex')) || 0;
-        openFullCard(savedIndex, false);
+        const maxIdx = CATEGORIES[currentCategory].items.length - 1;
+        openFullCard(Math.min(Math.max(savedIndex, 0), maxIdx), false);
         return;
     }
 
@@ -298,7 +307,8 @@ function showQuestion() {
     img.classList.add('loading');
     img.onload = () => { img.classList.remove('loading'); img.classList.add('loaded'); };
     img.style.display = 'block';
-    img.src = getPhotoSrc(bird.photos[0]);
+    // === ПАТЧ 4: защита bird.photos ===
+    img.src = getPhotoSrc(bird.photos && bird.photos[0]);
 
     let askLatin = testMode === 'latin' || (testMode === 'mixed' && Math.random() > 0.5);
     let correctAnswer = askLatin ? bird.latin : bird.ru;
@@ -426,19 +436,30 @@ function openFullCard(index, save = true) {
         `;
         container.appendChild(card);
 
-        const audioUrl = `audio/${audioFolder}/${bird.id}.mp3`;
-        fetch(audioUrl, { method: 'HEAD' })
-            .then(res => {
-                if (!res.ok) {
-                    const btn = container.querySelector(`.animal-btn[data-id="${bird.id}"]`);
-                    if (btn) {
-                        btn.classList.add('disabled-audio');
-                        btn.disabled = true;
-                        btn.title = "Голос не загружен";
+        // === ПАТЧ 5: гейт аудио по категории ===
+        const hasAudioCategory = currentCategory === 'BIRDS' || currentCategory === 'MAMMALS';
+        const audioUrl = hasAudioCategory ? `audio/${audioFolder}/${bird.id}.mp3` : null;
+        if (audioUrl) {
+            fetch(audioUrl, { method: 'HEAD' })
+                .then(res => {
+                    if (!res.ok) {
+                        const btn = container.querySelector(`.animal-btn[data-id="${bird.id}"]`);
+                        if (btn) {
+                            btn.classList.add('disabled-audio');
+                            btn.disabled = true;
+                            btn.title = "Голос не загружен";
+                        }
                     }
-                }
-            })
-            .catch(() => {});
+                })
+                .catch(() => {});
+        } else {
+            const btn = container.querySelector(`.animal-btn[data-id="${bird.id}"]`);
+            if (btn) {
+                btn.classList.add('disabled-audio');
+                btn.disabled = true;
+                btn.title = "Голос не загружен";
+            }
+        }
     });
 
     setTimeout(() => { const cards = container.querySelectorAll('.full-card'); if(cards[index]) cards[index].scrollIntoView({ behavior: 'instant', inline: 'start' }); }, 50);
@@ -462,4 +483,92 @@ function showKkInfo(category) {
         "2": "Категория 2 — Сокращающиеся в численности.",
         "3": "Категория 3 — Редкие.",
         "4": "Категория 4 — Неопределенные по статусу.",
-        "5": "Категория 
+        "5": "Категория 5 — Восстанавливаемые и восстанавливающиеся.",
+        "6": "Категория 6 — Редкие с нерегулярным пребыванием.",
+        "7": "Категория 7 — Вне опасности."
+    };
+    if (titleEl) titleEl.innerText = "Красная книга";
+    if (textEl) textEl.innerText = categories[category] || "Информация отсутствует.";
+    const popup = document.getElementById('kk-info-popup');
+    if (popup) popup.style.display = 'flex';
+}
+
+function closeKkInfo() {
+    const popup = document.getElementById('kk-info-popup');
+    if (popup) popup.style.display = 'none';
+}
+
+// === АУДИО ===
+function stopAudio() {
+    if (currentAudio) {
+        currentAudio.pause();
+        currentAudio.currentTime = 0;
+    }
+    document.querySelectorAll('.animal-btn.squeezing').forEach(b => b.classList.remove('squeezing'));
+}
+
+function playAudio(birdId, btn) {
+    if (!btn || btn.disabled || btn.classList.contains('disabled-audio')) return;
+    const folder = currentCategory === 'MAMMALS' ? 'mammals' : 'birds';
+    const url = `audio/${folder}/${birdId}.mp3`;
+    if (currentAudio.src && currentAudio.src.endsWith(url)) {
+        if (!currentAudio.paused) { stopAudio(); return; }
+    }
+    stopAudio();
+    currentAudio = new Audio(url);
+    currentAudio.preload = 'auto';
+    btn.classList.add('squeezing');
+    currentAudio.play().catch(() => {
+        btn.classList.remove('squeezing');
+        showToast("Голос не загружен");
+    });
+    currentAudio.onended = () => btn.classList.remove('squeezing');
+}
+
+// === TOAST ===
+function showToast(msg) {
+    let toast = document.getElementById('toast');
+    if (!toast) {
+        toast = document.createElement('div');
+        toast.id = 'toast';
+        document.body.appendChild(toast);
+    }
+    toast.innerText = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimeout);
+    toastTimeout = setTimeout(() => toast.classList.remove('show'), 2500);
+}
+
+// === ЧАСТИЦЫ ===
+function launchParticles() {
+    const groupKey = PARTICLE_GROUP_BY_CATEGORY[currentCategory] || 'BIRDS';
+    const pool = DECORATIONS[groupKey] || DECORATIONS['BIRDS'];
+    const count = 14;
+    for (let i = 0; i < count; i++) {
+        const p = document.createElement('div');
+        p.className = 'particle-burst';
+        const size = 24 + Math.random() * 32;
+        p.style.width = size + 'px';
+        p.style.height = size + 'px';
+        p.style.left = (50 + (Math.random() - 0.5) * 30) + 'vw';
+        p.style.top = (50 + (Math.random() - 0.5) * 30) + 'vh';
+        p.style.backgroundImage = `url("${pool[Math.floor(Math.random() * pool.length)]}")`;
+        p.style.setProperty('--tx', (Math.random() - 0.5) * 80 + 'vw');
+        p.style.setProperty('--ty', (Math.random() - 0.5) * 80 + 'vh');
+        p.style.setProperty('--rot', (Math.random() - 0.5) * 720 + 'deg');
+        p.style.animationDelay = (Math.random() * 0.4) + 's';
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 3200);
+    }
+}
+
+// === ИНИЦИАЛИЗАЦИЯ ===
+document.addEventListener('DOMContentLoaded', () => {
+    restoreLastScreen();
+    updateMenuStats();
+});
+
+document.addEventListener('click', (e) => {
+    const popup = document.getElementById('kk-info-popup');
+    if (popup && popup.style.display === 'flex' && e.target === popup) closeKkInfo();
+});
