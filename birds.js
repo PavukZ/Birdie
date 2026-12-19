@@ -39,7 +39,16 @@ window.BIRDS = [
   { id: "hippolais_icterina", photos: ["photos/birds/hippolais_icterina.jpg"], ru: "Малиновка-пересмешка", latin: "Hippolais icterina", family: "Sylviidae" },
   { id: "hirundo_rustica", photos: ["photos/birds/hirundo_rustica.jpg", "photos/birds/hirundo_rustica_1.jpg"], ru: "Ласточка деревенская", latin: "Hirundo rustica", family: "Hirundinidae" },
   { id: "lagopus_lagopus", photos: ["photos/birds/lagopus_lagopus.jpg", "photos/birds/lagopus_lagopus_1.jpg"], ru: "Белая куропатка", latin: "Lagopus lagopus", family: "Tetraonidae" },
-  { id: "lanius_cristatus", photos: ["photos/birds/lanius_cristatus.jpg"], ru: "Сорокопут-жулан", latin: "Lanius cristatus", family: "Laniidae" },
+ {
+  id: "lanius_cristatus",
+  photos: [
+    { src: "photos/birds/lanius_cristatus.jpg", author: "unknown" },
+    { src: "photos/birds/lanius_cristatus_3.jpg", author: "zhgilev" }
+  ],
+  ru: "Сорокопут-жулан",
+  latin: "Lanius cristatus",
+  family: "Laniidae"
+}
   { id: "larus_ridibundus", photos: ["photos/birds/larus_ridibundus.jpg", "photos/birds/larus_ridibundus_1.jpg"], ru: "Чайка обыкновенная", latin: "Larus ridibundus", family: "Laridae" },
   { id: "loxia_curvirostra", photos: ["photos/birds/loxia_curvirostra.jpg", "photos/birds/loxia_curvirostra_1.jpg"], ru: "Клест-еловик", latin: "Loxia curvirostra", family: "Fringillidae" },
   { id: "luscinia_luscinia", photos: ["photos/birds/luscinia_luscinia.jpg", "photos/birds/luscinia_luscinia_1.jpg"], ru: "Соловей обыкновенный", latin: "Luscinia luscinia", family: "Turdidae" },
