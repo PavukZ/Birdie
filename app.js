@@ -173,17 +173,16 @@ function getAuthorData(authorId) {
 
 // === ПАТЧ 2: renderCreditHtml — tag как label, noreferrer, без дубля имени ===
 function renderCreditHtml(authorId) {
-    if (!authorId || authorId === 'unknown') return '';
+    // Контейнер рендерим всегда — он резервирует высоту полосы под фото,
+    // чтобы картинка не «прыгала» при перелистывании между слайдами.
+    if (!authorId || authorId === 'unknown') return '<div class="photo-credit"></div>';
     const a = getAuthorData(authorId);
-    if (!a || !a.name) return '';
-    // Компактная подпись: @tag (КМ задал), иначе community, иначе name.
+    if (!a || !a.name) return '<div class="photo-credit"></div>';
     const label = a.tag || a.community || a.name;
     const link = a.url
         ? `<a href="${a.url}" target="_blank" rel="noopener noreferrer">${label}</a>`
         : `<span>${label}</span>`;
-    const prefix = (a.tag || a.community)
-        ? `Фото: ${a.name} · `
-        : 'Фото: ';
+    const prefix = (a.tag || a.community) ? `Фото: ${a.name} · ` : 'Фото: ';
     return `<div class="photo-credit">${prefix}${link}</div>`;
 }
 
