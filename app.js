@@ -152,10 +152,16 @@ let isReviewMode = false;
 let answered = false;
 let currentCardIndex = 0;
 
-// --- Фото: строгий формат { src, author } ---
+// --- Фото: устойчиво к строке и объекту ---
 function getPhotoSrc(p) {
+    if (typeof p === 'string') return p;
     if (p && typeof p === 'object') return p.src || '';
     return '';
+}
+
+function getPhotoAuthor(p) {
+    if (p && typeof p === 'object' && p.author) return p.author;
+    return 'unknown';
 }
 
 function getAuthorData(authorId) {
@@ -378,7 +384,8 @@ function openFullCard(index, save = true) {
         let carouselHtml = `<div class="photo-carousel" onscroll="updateDots(this)">`;
         photos.forEach((p) => {
             const src = getPhotoSrc(p);
-            const creditHtml = renderCreditHtml(p.author);
+            const authorId = getPhotoAuthor(p);
+            const creditHtml = renderCreditHtml(authorId);
             carouselHtml += `
                 <div class="photo-slide">
                     <img src="${src}" class="loading" onload="this.classList.remove('loading');this.classList.add('loaded')" onerror="this.style.display='none'">
@@ -455,121 +462,4 @@ function showKkInfo(category) {
         "2": "Категория 2 — Сокращающиеся в численности.",
         "3": "Категория 3 — Редкие.",
         "4": "Категория 4 — Неопределенные по статусу.",
-        "5": "Категория 5 — Восстанавливаемые и восстанавливающиеся."
-    };
-    titleEl.innerText = `Красная книга РФ · Категория ${category}`;
-    textEl.innerHTML = categories[category] || "Информация уточняется.";
-    document.getElementById('kk-info-popup').style.display = 'flex';
-}
-
-function showToast(message) {
-    let toast = document.getElementById('toast');
-    if (!toast) {
-        toast = document.createElement('div');
-        toast.id = 'toast';
-        document.body.appendChild(toast);
-    }
-    toast.innerText = message;
-    toast.classList.add('show');
-    clearTimeout(toastTimeout);
-    toastTimeout = setTimeout(() => { toast.classList.remove('show'); }, 2500);
-}
-
-function stopAudio() {
-    if (currentAudio && !currentAudio.paused) {
-        currentAudio.pause();
-        currentAudio.currentTime = 0;
-    }
-}
-
-function playAudio(id, btn) {
-    if (btn) {
-        btn.classList.remove('squeezing');
-        void btn.offsetWidth;
-        btn.classList.add('squeezing');
-        setTimeout(() => btn.classList.remove('squeezing'), 700);
-    }
-    stopAudio();
-
-    const folder = currentCategory === 'MAMMALS' ? 'mammals' : 'birds';
-    const url = `audio/${folder}/${id}.mp3`;
-
-    if (currentAudio.src && currentAudio.src.endsWith(url)) {
-        currentAudio.currentTime = 0;
-        currentAudio.play().catch(() => showToast("🔇 Голос животного пока не загружен"));
-        return;
-    }
-
-    currentAudio.src = url;
-    currentAudio.load();
-    currentAudio.play().catch(e => {
-        console.log("Аудио не найдено:", url);
-        showToast("🔇 Голос животного пока не загружен");
-    });
-}
-
-function triggerParticles(x, y, direction) {
-    const group = PARTICLE_GROUP_BY_CATEGORY[currentCategory] || 'BIRDS';
-    let icons = DECORATIONS[group] || DECORATIONS['BIRDS'];
-    for (let i = 0; i < 18; i++) {
-        let particle = document.createElement('div');
-        particle.className = 'particle-burst';
-        particle.style.backgroundImage = `url('${icons[Math.floor(Math.random() * icons.length)]}')`;
-        particle.style.left = x + 'px'; particle.style.top = y + 'px';
-        let size = Math.random() * 36 + 22; particle.style.width = size + 'px'; particle.style.height = size + 'px';
-        particle.style.opacity = (Math.random() * 0.5 + 0.3).toFixed(2); particle.style.animationDelay = (Math.random() * 0.15) + 's';
-        let tx, ty;
-        if (direction === 'right') { tx = -(Math.random() * 320 + 120); ty = (Math.random() - 0.5) * 320; }
-        else if (direction === 'left') { tx = (Math.random() * 320 + 120); ty = (Math.random() - 0.5) * 320; }
-        else { tx = (Math.random() - 0.5) * 420; ty = (Math.random() - 0.5) * 420; }
-        let rot = (Math.random() - 0.5) * 900;
-        particle.style.setProperty('--tx', tx + 'px'); particle.style.setProperty('--ty', ty + 'px'); particle.style.setProperty('--rot', rot + 'deg');
-        document.body.appendChild(particle); setTimeout(() => particle.remove(), 2600);
-    }
-}
-
-const container = document.getElementById('full-card-container');
-let startX = 0, startY = 0;
-
-function handleStart(e) {
-    if (e.target.closest('.btn-interactive')) return;
-    let clientX, clientY;
-    if (e.type === 'touchstart') { clientX = e.touches[0].clientX; clientY = e.touches[0].clientY; }
-    else { clientX = e.clientX; clientY = e.clientY; }
-    startX = clientX; startY = clientY;
-}
-
-function handleEnd(e) {
-    if (e.target.closest('.btn-interactive')) return;
-    stopAudio();
-    let clientX, clientY;
-    if (e.type === 'touchend' || e.type === 'touchcancel') { clientX = e.changedTouches[0].clientX; clientY = e.changedTouches[0].clientY; }
-    else { clientX = e.clientX; clientY = e.clientY; }
-
-    const diffX = startX - clientX;
-    const diffY = startY - clientY;
-
-    if (Math.abs(diffX) > 40 && Math.abs(diffY) < 80) {
-        let direction = diffX > 0 ? 'right' : 'left';
-        triggerParticles(startX, startY, direction);
-    }
-}
-
-function updateCardIndex() {
-    const cardWidth = container.offsetWidth;
-    currentCardIndex = Math.round(container.scrollLeft / cardWidth);
-    localStorage.setItem('natureAppCardIndex', currentCardIndex);
-}
-
-container.addEventListener('touchstart', handleStart, { passive: true });
-container.addEventListener('touchend', handleEnd);
-container.addEventListener('mousedown', handleStart);
-container.addEventListener('mouseup', handleEnd);
-
-document.getElementById('kk-info-popup').addEventListener('click', () => {
-    document.getElementById('kk-info-popup').style.display = 'none';
-});
-
-initFilters();
-container.addEventListener('scroll', updateCardIndex);
-restoreLastScreen();
+        "5": "Категория 
