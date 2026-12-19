@@ -1,4 +1,5 @@
 const BIRDS = window.BIRDS || [];
+const AUTHORS = window.AUTHORS || {};
 const MY_EMAIL = "pauk.birdie@yandex.ru";
 let currentAudio = new Audio();
 currentAudio.preload = 'none';
@@ -151,27 +152,26 @@ let isReviewMode = false;
 let answered = false;
 let currentCardIndex = 0;
 
-// --- Нормализация фото: строка или объект {src, credit} ---
+// --- Фото: строгий формат { src, author } ---
 function getPhotoSrc(p) {
-    if (typeof p === 'string') return p;
-    if (p && typeof p === 'object') return p.src || p.photo || '';
+    if (p && typeof p === 'object') return p.src || '';
     return '';
 }
 
-function getPhotoCredit(p) {
-    if (p && typeof p === 'object' && p.credit) return p.credit;
+function getAuthorData(authorId) {
+    if (!authorId) return null;
+    if (AUTHORS[authorId]) return AUTHORS[authorId];
+    console.warn("Автор не найден в AUTHORS:", authorId);
     return null;
 }
 
-function renderCreditHtml(credit) {
-    if (!credit) return '';
-    const name = credit.name || '';
-    const url = credit.url || '';
-    const community = credit.community || credit.tag || 'сообщество автора';
-    const link = url
-        ? `<a href="${url}" target="_blank" rel="noopener">${community}</a>`
-        : `<span>${community}</span>`;
-    return `<div class="photo-credit">Фото: ${name}${name ? ' · ' : ''}${link}</div>`;
+function renderCreditHtml(authorId) {
+    const a = getAuthorData(authorId);
+    if (!a || !a.name) return '';
+    const link = a.url
+        ? `<a href="${a.url}" target="_blank" rel="noopener">${a.community || a.name}</a>`
+        : `<span>${a.community || a.name}</span>`;
+    return `<div class="photo-credit">Фото: ${a.name} · ${link}</div>`;
 }
 
 function showScreen(id, saveToStorage = true) {
@@ -376,10 +376,9 @@ function openFullCard(index, save = true) {
         const firstSrc = getPhotoSrc(photos[0]);
 
         let carouselHtml = `<div class="photo-carousel" onscroll="updateDots(this)">`;
-        photos.forEach((p, idx) => {
+        photos.forEach((p) => {
             const src = getPhotoSrc(p);
-            const credit = getPhotoCredit(p) || bird.credit || bird.photoCredit || null;
-            const creditHtml = renderCreditHtml(credit);
+            const creditHtml = renderCreditHtml(p.author);
             carouselHtml += `
                 <div class="photo-slide">
                     <img src="${src}" class="loading" onload="this.classList.remove('loading');this.classList.add('loaded')" onerror="this.style.display='none'">
