@@ -10,7 +10,7 @@ window.AUTHORS = {
         name: "Сергей Жгилёв",
         community: "Фотограф дикой природы: Сергей Жгилёв",
         url: "https://vk.ru/sergeyzhgilevfotowild",
-        tag: "@sergeyzhgilevfotowild"
+        tag: "@zhgilevwild"
     },
 
     // Заглушка для фото из открытых источников / без подтверждённого автора.
