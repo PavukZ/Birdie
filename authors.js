@@ -9,7 +9,7 @@ window.AUTHORS = {
         id: "zhgilev",
         name: "Сергей Жгилёв",
         community: "Фотограф дикой природы: Сергей Жгилёв",
-        url: "https://vk.ru/sergeyzhgilevfotowild",
+        url: "https://vk.ru/zhgilevwild",
         tag: "@zhgilevwild"
     },
 
