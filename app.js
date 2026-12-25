@@ -181,6 +181,7 @@ function renderCreditHtml(authorId) {
 /* ===== Навигация по экранам ===== */
 function showScreen(id, saveToStorage = true) {
     stopAudio();
+    closeKkInfo();
 
     if (id === 'screen-main') {
         document.body.removeAttribute('data-section');
@@ -422,10 +423,22 @@ function openFullCard(index, save = true) {
     items.forEach((bird, i) => {
         let note = adminNotes[bird.id] || "";
         let kkHtml = '';
-        if (bird.kk) {
-            let trendClass = bird.trend === 'up' ? 'trend-up' : (bird.trend === 'down' ? 'trend-down' : '');
-            let trendHtml = trendClass ? `<div class="trend-icon ${trendClass}"></div>` : '';
-            kkHtml = `<div class="kk-container btn-interactive" onclick="event.stopPropagation(); showKkInfo('${bird.kk}')">${trendHtml}<div class="kk-shield kk-${bird.kk}">${bird.kk}</div></div>`;
+        if (hasKkValue(bird.kk)) {
+            const kkVal = String(bird.kk);
+            const trendVal = getKkTrendState(bird.trend);
+            const trendLabel = getKkTrendLabel(trendVal);
+            const trendHtml = buildKkTrendHtml(bird.trend);
+
+            kkHtml = `<button type="button" class="kk-container btn-interactive" onclick="event.stopPropagation(); showKkInfo('${kkVal}', '${trendVal}', this)" aria-label="Красная книга: категория ${kkVal}${trendLabel ? ', ' + trendLabel : ''}">
+                <span class="kk-shield kk-${kkVal}">
+                    <svg class="kk-shield-svg" viewBox="0 0 60 66" aria-hidden="true">
+                        <path class="kk-shield-outer" d="M30 4.5 C31.5 4.5 33 5 34.3 5.7 L51.5 13.8 C54.2 15.1 56 17.8 56 20.9 V33.5 C56 45.2 45.6 54.8 31.8 61.3 C30.6 61.9 29.4 61.9 28.2 61.3 C14.4 54.8 4 45.2 4 33.5 V20.9 C4 17.8 5.8 15.1 8.5 13.8 L25.7 5.7 C27 5 28.5 4.5 30 4.5 Z"/>
+                        <path class="kk-shield-inner" d="M30 8 C31.1 8 32.2 8.3 33.2 8.9 L49 16.4 C50.8 17.3 52 19.1 52 21.1 V33.3 C52 43.3 43 52 30.8 57.8 C30.3 58.1 29.7 58.1 29.2 57.8 C17 52 8 43.3 8 33.3 V21.1 C8 19.1 9.2 17.3 11 16.4 L26.8 8.9 C27.8 8.3 28.9 8 30 8 Z"/>
+                    </svg>
+                    <span class="kk-shield-num">${kkVal}</span>
+                </span>
+                ${trendHtml}
+            </button>`;
         }
         const photos = bird.photos || [];
         const firstSrc = getPhotoSrc(photos[0]);
@@ -519,27 +532,179 @@ function updateDots(carousel) {
     dots.forEach((dot, i) => { dot.classList.toggle('active', i === index); });
 }
 
-function showKkInfo(category) {
+/* ===== Красная книга ===== */
+const KK_CATEGORIES = {
+    "0": "Категория 0 — Вероятно исчезнувшие.",
+    "1": "Категория 1 — Находящиеся под угрозой исчезновения.",
+    "2": "Категория 2 — Сокращающиеся в численности.",
+    "3": "Категория 3 — Редкие.",
+    "4": "Категория 4 — Неопределенные по статусу.",
+    "5": "Категория 5 — Восстанавливаемые и восстанавливающиеся.",
+    "6": "Категория 6 — Редкие с нерегулярным пребыванием.",
+    "7": "Категория 7 — Вне опасности."
+};
+
+const KK_CATEGORY_DESCRIPTIONS = {
+    "0": "Вид не регистрировался в природе длительное время, но полное исчезновение пока не подтверждено.",
+    "1": "Вид находится под угрозой исчезновения: численность критически низкая или ареал стремительно сокращается.",
+    "2": "Численность вида устойчиво сокращается и требует постоянного наблюдения и охраны.",
+    "3": "Вид имеет небольшую численность или ограниченный ареал и относится к редким.",
+    "4": "Статус вида недостаточно изучен: данных для точной оценки численности пока нет.",
+    "5": "Вид восстанавливается: численность растёт благодаря природоохранным мерам.",
+    "6": "Вид встречается редко и нерегулярно на данной территории.",
+    "7": "Вид не находится под угрозой исчезновения."
+};
+
+const KK_TREND_INFO = {
+    up: {
+        title: "Популяция увеличивается",
+        desc: "Численность вида растёт."
+    },
+    down: {
+        title: "Популяция сокращается",
+        desc: "Численность вида снижается."
+    },
+    stable: {
+        title: "Популяция стабильна",
+        desc: "Численность вида остаётся без существенных изменений."
+    },
+    unknown: {
+        title: "Данные о динамике отсутствуют",
+        desc: "Информация о тренде популяции не указана."
+    }
+};
+
+const KK_COLORS = {
+    "0": "#94a3b8",
+    "1": "#ef4444",
+    "2": "#ff7043",
+    "3": "#f59e0b",
+    "4": "#a3e635",
+    "5": "#10b981",
+    "6": "#94a3b8",
+    "7": "#94a3b8"
+};
+
+let activeKkTrigger = null;
+
+function hasKkValue(kk) {
+    return kk !== undefined && kk !== null && String(kk).trim() !== '';
+}
+
+function getKkTrendState(trend) {
+    if (trend === 'up' || trend === 'down' || trend === 'stable') return trend;
+    return 'unknown';
+}
+
+function getKkTrendLabel(trend) {
+    const state = getKkTrendState(trend);
+    if (state === 'unknown') return '';
+    return KK_TREND_INFO[state]?.title || '';
+}
+
+function buildKkTrendHtml(trend) {
+    const state = getKkTrendState(trend);
+    if (state === 'up') {
+        return `<span class="trend-indicator trend-up" aria-hidden="true"><svg viewBox="0 0 12 10"><path d="M6 1.2 L11 8.8 H1 Z"/></svg></span>`;
+    }
+    if (state === 'down') {
+        return `<span class="trend-indicator trend-down" aria-hidden="true"><svg viewBox="0 0 12 10"><path d="M6 8.8 L1 1.2 H11 Z"/></svg></span>`;
+    }
+    if (state === 'stable') {
+        return `<span class="trend-indicator trend-stable" aria-hidden="true"><svg viewBox="0 0 12 10"><rect x="1.5" y="4" width="9" height="2" rx="1"/></svg></span>`;
+    }
+    return '';
+}
+
+function positionKkPopup(triggerEl) {
+    const popup = document.getElementById('kk-info-popup');
+    const content = popup?.querySelector('.overlay-content');
+    if (!popup || !content || !triggerEl) return;
+
+    const rect = triggerEl.getBoundingClientRect();
+    const popupWidth = content.offsetWidth;
+    const popupHeight = content.offsetHeight;
+    const margin = 12;
+
+    let left = rect.right - popupWidth;
+    if (left < margin) left = margin;
+    if (left + popupWidth > window.innerWidth - margin) {
+        left = window.innerWidth - popupWidth - margin;
+    }
+
+    let top = rect.bottom + 10;
+    if (top + popupHeight > window.innerHeight - margin) {
+        top = rect.top - popupHeight - 10;
+    }
+    if (top < margin) top = margin;
+
+    content.style.left = `${Math.round(left)}px`;
+    content.style.top = `${Math.round(top)}px`;
+}
+
+function centerKkPopup() {
+    const popup = document.getElementById('kk-info-popup');
+    const content = popup?.querySelector('.overlay-content');
+    if (!content) return;
+    const width = content.offsetWidth;
+    const height = content.offsetHeight;
+    const left = Math.max(12, (window.innerWidth - width) / 2);
+    const top = Math.max(12, (window.innerHeight - height) / 2);
+    content.style.left = `${Math.round(left)}px`;
+    content.style.top = `${Math.round(top)}px`;
+}
+
+function showKkInfo(category, trend, triggerEl) {
+    const popup = document.getElementById('kk-info-popup');
+    if (!popup) return;
+
+    // Повторное нажатие на тот же индикатор закрывает окно
+    if (popup.style.display === 'flex' && triggerEl && activeKkTrigger === triggerEl) {
+        closeKkInfo();
+        return;
+    }
+
+    const catKey = String(category ?? '');
     const titleEl = document.getElementById('kk-popup-title');
     const textEl = document.getElementById('kk-popup-text');
-    const categories = {
-        "0": "Категория 0 — Вероятно исчезнувшие.",
-        "1": "Категория 1 — Находящиеся под угрозой исчезновения.",
-        "2": "Категория 2 — Сокращающиеся в численности.",
-        "3": "Категория 3 — Редкие.",
-        "4": "Категория 4 — Неопределенные по статусу.",
-        "5": "Категория 5 — Восстанавливаемые и восстанавливающиеся.",
-        "6": "Категория 6 — Редкие с нерегулярным пребыванием.",
-        "7": "Категория 7 — Вне опасности."
-    };
-    if (titleEl) titleEl.innerText = "Красная книга";
-    if (textEl) textEl.innerText = categories[category] || "Информация отсутствует.";
-    const popup = document.getElementById('kk-info-popup');
-    if (popup) popup.style.display = 'flex';
+    const trendEl = document.getElementById('kk-popup-trend');
+    const badgeEl = document.getElementById('kk-popup-badge');
+
+    if (titleEl) {
+        titleEl.innerText = KK_CATEGORIES[catKey] || "Категория не определена";
+    }
+    if (badgeEl) {
+        badgeEl.innerText = catKey !== '' ? catKey : '—';
+    }
+    if (textEl) {
+        textEl.innerText = KK_CATEGORY_DESCRIPTIONS[catKey] || "Описание категории отсутствует.";
+    }
+
+    const trendState = getKkTrendState(trend);
+    const trendInfo = KK_TREND_INFO[trendState] || KK_TREND_INFO.unknown;
+    if (trendEl) {
+        trendEl.dataset.trend = trendState;
+        trendEl.innerHTML = `
+            <div class="kk-popup-trend-title">${trendInfo.title}</div>
+            <div class="kk-popup-trend-desc">${trendInfo.desc}</div>
+        `;
+    }
+
+    popup.style.setProperty('--kk-popup-color', KK_COLORS[catKey] || '#10b981');
+    popup.style.display = 'flex';
+    activeKkTrigger = triggerEl || null;
+
+    if (triggerEl) {
+        positionKkPopup(triggerEl);
+    } else {
+        centerKkPopup();
+    }
 }
+
 function closeKkInfo() {
     const popup = document.getElementById('kk-info-popup');
     if (popup) popup.style.display = 'none';
+    activeKkTrigger = null;
 }
 
 /* ===== АУДИО: компактный временный плеер ===== */
@@ -710,8 +875,27 @@ document.addEventListener('DOMContentLoaded', () => {
 
 document.addEventListener('click', (e) => {
     const popup = document.getElementById('kk-info-popup');
-    if (popup && popup.style.display === 'flex' && e.target === popup) closeKkInfo();
+    if (popup && popup.style.display === 'flex' && !e.target.closest('.overlay-content')) {
+        closeKkInfo();
+    }
 });
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+        const popup = document.getElementById('kk-info-popup');
+        if (popup && popup.style.display === 'flex') closeKkInfo();
+    }
+});
+
+window.addEventListener('resize', () => {
+    const popup = document.getElementById('kk-info-popup');
+    if (popup && popup.style.display === 'flex') closeKkInfo();
+});
+
+document.getElementById('full-card-container')?.addEventListener('scroll', () => {
+    const popup = document.getElementById('kk-info-popup');
+    if (popup && popup.style.display === 'flex') closeKkInfo();
+}, { passive: true });
 
 /* ===== Остановка звука при свайпе между карточками ===== */
 function initCardScrollAudioStop() {
