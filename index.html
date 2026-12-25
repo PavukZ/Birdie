@@ -14,12 +14,12 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800;850&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
     <div id="app">
         <div id="screen-main" class="screen active">
-            <h1>Мир Природы</h1>
+            <h1><span class="logo-leaf" aria-hidden="true"></span>Мир Природы</h1>
             <p class="subtitle">Полевые анкеты</p>
             <div class="menu-card">
                 <button class="btn gold" onclick="startTest('ALL')">🌿 Тест по ВСЕМ разделам</button>
@@ -92,12 +92,25 @@
             </div>
         </div>
 
+        <!-- Временный аудиоплеер: появляется только во время воспроизведения -->
+        <div id="audio-player" class="audio-player" aria-hidden="true" role="status" aria-live="off">
+            <div class="audio-player-character" aria-hidden="true"></div>
+            <div class="audio-player-track">
+                <div class="audio-player-topline">
+                    <span class="audio-player-name"></span>
+                    <span class="audio-player-time"><span class="audio-player-elapsed">0:00</span><span class="audio-player-time-separator"> / </span><span class="audio-player-duration">0:00</span></span>
+                </div>
+                <div class="audio-player-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                <div class="audio-player-progress-track"><span class="audio-player-progress"></span></div>
+            </div>
+        </div>
+
         <div id="success-sticker">💚</div>
     </div>
 
     <script src="birds.js?v=19"></script>
     <script src="mammals.js?v=1"></script>
     <script src="authors.js?v=1"></script>
-    <script src="app.js?v=10"></script>
+    <script src="app.js?v=12"></script>
 </body>
 </html>
