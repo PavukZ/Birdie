@@ -483,3 +483,247 @@ h2 { font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 22px; marg
     .photo-credit { font-size: 10.5px; padding: 4px 8px 6px; }
     .kk-container { bottom: 32px; right: 8px; }
 }
+/* =========================================================
+   REFERENCE VISUAL UPDATE
+   ========================================================= */
+
+/* --- Логотип-лист --- */
+.logo-leaf {
+    display: inline-block;
+    width: 30px; height: 30px;
+    margin-right: 10px;
+    vertical-align: -4px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M27 4C14 4 6 12 6 24c0 2 2 4 4 4 12 0 20-8 20-20 0-2-1-4-3-4Z' fill='%2310b981'/%3E%3Cpath d='M8 26C14 18 20 12 27 5' stroke='%23065f46' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3Cpath d='M12 20c4 0 8-4 10-9' stroke='%2334d399' stroke-width='1.5' fill='none' opacity='.7'/%3E%3C/svg%3E") center/contain no-repeat;
+    filter: drop-shadow(0 0 10px rgba(16, 185, 129, .5));
+}
+
+#screen-main h1 {
+    background: linear-gradient(135deg, #f0fdf4 0%, #6ee7b7 55%, #10b981 100%);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* --- Главное меню: стеклянные изумрудные кнопки --- */
+.menu-card .btn {
+    position: relative;
+    justify-content: flex-start;
+    text-align: left;
+    padding: 16px 46px 16px 18px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, rgba(16,185,129,.12), rgba(12,22,28,.72));
+    border: 1px solid rgba(52,211,153,.28);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 10px 28px rgba(0,0,0,.22);
+    color: var(--text);
+    font-weight: 700;
+    letter-spacing: -.01em;
+}
+.menu-card .btn:not(select)::after {
+    content: "";
+    position: absolute;
+    right: 18px; top: 50%;
+    width: 8px; height: 8px;
+    border-top: 2px solid currentColor;
+    border-right: 2px solid currentColor;
+    transform: translateY(-50%) rotate(45deg);
+    opacity: .65;
+}
+.menu-card .btn.primary {
+    background: linear-gradient(135deg, rgba(16,185,129,.26), rgba(5,150,105,.10));
+    border-color: rgba(52,211,153,.5);
+    box-shadow: 0 0 26px rgba(16,185,129,.14), inset 0 1px 0 rgba(255,255,255,.10);
+}
+.menu-card .btn.gold {
+    background: linear-gradient(135deg, rgba(16,185,129,.30), rgba(5,150,105,.12));
+    border-color: rgba(110,231,183,.55);
+    color: #f0fdf4;
+    box-shadow: 0 0 30px rgba(16,185,129,.18), inset 0 1px 0 rgba(255,255,255,.12);
+}
+.menu-card .btn.secondary {
+    background: linear-gradient(135deg, rgba(255,255,255,.06), rgba(12,22,28,.7));
+    border-color: rgba(148,163,184,.22);
+}
+.menu-card .btn.outline {
+    background: rgba(16,185,129,.06);
+    border-color: rgba(52,211,153,.35);
+}
+.menu-card .btn.disabled {
+    background: rgba(255,255,255,.03);
+    border-color: rgba(255,255,255,.08);
+    color: var(--text-mute);
+    box-shadow: none;
+}
+.menu-card .btn.disabled:not(select)::after {
+    content: "🔒";
+    border: 0; width: auto; height: auto;
+    transform: translateY(-50%);
+    font-size: 14px; opacity: .5;
+}
+.menu-card .btn:not(.disabled):hover {
+    border-color: rgba(110,231,183,.65);
+    box-shadow: 0 0 34px rgba(16,185,129,.18), inset 0 1px 0 rgba(255,255,255,.12);
+}
+
+/* --- Карточка: персонаж слева + название/латынь справа --- */
+.card-head {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 12px;
+}
+.audio-control {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    flex: 0 0 88px;
+}
+.audio-control-label {
+    font-size: 11px;
+    line-height: 1.25;
+    color: var(--text-dim);
+    text-align: center;
+    letter-spacing: .01em;
+    font-weight: 600;
+}
+.card-titles { min-width: 0; flex: 1; }
+.card-titles .card-name { margin: 0 0 4px; }
+.card-titles .card-latin { margin-bottom: 0; }
+
+.full-card {
+    border-color: color-mix(in srgb, var(--section-accent) 28%, rgba(255,255,255,.08));
+    box-shadow: 0 18px 46px rgba(0,0,0,.42), 0 0 38px color-mix(in srgb, var(--section-accent) 10%, transparent);
+}
+.full-card-content {
+    background: linear-gradient(180deg, rgba(20,31,44,.98), rgba(10,17,25,.99));
+}
+.action-btns {
+    justify-content: flex-end;
+    padding-top: 10px;
+}
+
+/* --- Подпись семейства с иконкой --- */
+.admin-notes i {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-dim);
+    font-size: 11px;
+    letter-spacing: .08em;
+}
+body[data-section="birds"] .admin-notes i::before { content: "🐦"; font-size: 12px; }
+body[data-section="mammals"] .admin-notes i::before { content: "🐾"; font-size: 12px; }
+
+/* --- Кнопки-персонажи: стеклянный круг с цветным свечением --- */
+.animal-btn--pig {
+    background: radial-gradient(circle at 35% 30%, rgba(255,182,213,.22), rgba(20,12,20,.72) 70%);
+    border: 2px solid rgba(249,168,212,.75);
+    box-shadow: 0 0 0 5px rgba(244,114,182,.10), 0 10px 30px rgba(236,72,153,.30), inset 0 1px 0 rgba(255,255,255,.25);
+}
+.animal-btn--chicken {
+    background: radial-gradient(circle at 35% 30%, rgba(253,224,71,.22), rgba(22,18,8,.72) 70%);
+    border: 2px solid rgba(253,224,71,.8);
+    box-shadow: 0 0 0 5px rgba(245,158,11,.10), 0 10px 30px rgba(245,158,11,.30), inset 0 1px 0 rgba(255,255,255,.25);
+}
+.animal-btn--pig::before {
+    background: radial-gradient(circle, rgba(244,114,182,.38) 0%, transparent 70%);
+}
+.animal-btn--chicken::before {
+    background: radial-gradient(circle, rgba(245,158,11,.40) 0%, transparent 70%);
+}
+
+/* --- Плеер под референс: волна+тайм в одной строке, ползунок прогресса --- */
+.audio-player {
+    background: linear-gradient(135deg, rgba(16,34,40,.94), rgba(8,16,22,.96));
+    border-width: 1.5px;
+}
+.audio-player--pig {
+    border-color: rgba(249,168,212,.55);
+    box-shadow: 0 18px 48px rgba(0,0,0,.5), 0 0 34px rgba(244,114,182,.18), inset 0 1px 0 rgba(255,255,255,.14);
+}
+.audio-player--chick {
+    border-color: rgba(253,224,71,.55);
+    box-shadow: 0 18px 48px rgba(0,0,0,.5), 0 0 34px rgba(245,158,11,.18), inset 0 1px 0 rgba(255,255,255,.14);
+}
+.audio-player-character {
+    width: 56px; height: 56px; flex-basis: 56px;
+    border-width: 2px;
+}
+.audio-player-character .pig-svg { width: 42px; height: 42px; }
+.audio-player-character .chicken-svg { width: 34px; height: 42px; }
+
+.audio-player-track {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "wave time" "progress progress";
+    column-gap: 12px;
+    row-gap: 7px;
+    align-items: center;
+    min-width: 0;
+    flex: 1;
+}
+.audio-player-topline {
+    grid-area: time;
+    margin: 0;
+    justify-content: flex-end;
+}
+.audio-player-name { display: none; }
+.audio-player-wave {
+    grid-area: wave;
+    margin: 0;
+    height: 20px;
+    justify-content: flex-start;
+}
+.audio-player-progress-track {
+    grid-area: progress;
+    overflow: visible;
+    height: 5px;
+}
+.audio-player-time {
+    font-size: 11px;
+    color: var(--text-dim);
+}
+.audio-player-time-separator { opacity: .5; margin: 0 2px; }
+
+.audio-player-wave i:nth-child(5n+1) { height: 8px; }
+.audio-player-wave i:nth-child(5n+2) { height: 14px; }
+.audio-player-wave i:nth-child(5n+3) { height: 10px; }
+.audio-player-wave i:nth-child(5n+4) { height: 16px; }
+.audio-player-wave i:nth-child(5n+5) { height: 6px; }
+.audio-player--pig .audio-player-wave i {
+    background: linear-gradient(180deg, #fbcfe8, #ec4899);
+}
+.audio-player--chick .audio-player-wave i {
+    background: linear-gradient(180deg, #fef3c7, #f59e0b);
+}
+
+.audio-player-progress {
+    position: relative;
+    overflow: visible;
+}
+.audio-player-progress::after {
+    content: "";
+    position: absolute;
+    top: 50%; right: -6px;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    transform: translate(50%, -50%);
+    background: #fff;
+    border: 2px solid rgba(255,255,255,.9);
+    box-shadow: 0 0 12px rgba(16,185,129,.8);
+}
+.audio-player--pig .audio-player-progress::after {
+    background: #f9a8d4;
+    box-shadow: 0 0 14px rgba(244,114,182,.9);
+}
+.audio-player--chick .audio-player-progress::after {
+    background: #fcd34d;
+    box-shadow: 0 0 14px rgba(245,158,11,.9);
+}
+
+/* --- Адаптив под новую карточку --- */
+@media (max-width: 380px) {
+    .card-head { gap: 12px; }
+    .audio-control { flex-basis: 76px; }
+    .audio-control-label { font-size: 10px; }
+    .logo-leaf { width: 26px; height: 26px; margin-right: 8px; }
+}
