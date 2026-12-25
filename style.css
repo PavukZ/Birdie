@@ -353,3 +353,23 @@ h2 { font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 22px; marg
     .carousel-dots { top: 6px; padding: 4px 8px; }
     .photo-credit { font-size: 10.5px; padding: 2px 52px 4px 8px; }
 }
+.animal-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+}
+.animal-btn--pig {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border-radius: 50%;
+    overflow: hidden;
+}
+.pig-svg {
+    width: 62%;
+    height: 62%;
+    display: block;
+    flex: 0 0 auto;
+}
