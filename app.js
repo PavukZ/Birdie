@@ -63,44 +63,77 @@ const PARTICLE_GROUP_BY_CATEGORY = {
     'PLANTS': 'FLOWERS'
 };
 
-const CHICKEN_SVG = `
-<svg class="chicken-svg" viewBox="0 0 100 130" xmlns="http://www.w3.org/2000/svg">
+const PIG_SVG = `
+<svg class="pig-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
     <defs>
-        <radialGradient id="bodyGrad" cx="40%" cy="35%" r="70%"><stop offset="0%" stop-color="#fff176"/><stop offset="50%" stop-color="#fdd835"/><stop offset="100%" stop-color="#f9a825"/></radialGradient>
-        <radialGradient id="headGrad" cx="45%" cy="40%" r="65%"><stop offset="0%" stop-color="#fff59d"/><stop offset="100%" stop-color="#fbc02d"/></radialGradient>
+        <radialGradient id="pigFace" cx="35%" cy="28%" r="80%">
+            <stop offset="0%" stop-color="#ffd6e6"/>
+            <stop offset="45%" stop-color="#ff9cc2"/>
+            <stop offset="100%" stop-color="#ff5c99"/>
+        </radialGradient>
+        <linearGradient id="pigEar" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ffb3d1"/>
+            <stop offset="100%" stop-color="#ff6fa5"/>
+        </linearGradient>
+        <radialGradient id="pigSnout" cx="45%" cy="35%" r="70%">
+            <stop offset="0%" stop-color="#ffc2d9"/>
+            <stop offset="70%" stop-color="#ff6f9f"/>
+            <stop offset="100%" stop-color="#e8437a"/>
+        </radialGradient>
     </defs>
-    <path d="M38 110 L36 126 L30 128 M36 126 L38 129 M36 126 L42 128" stroke="#c62828" stroke-width="3" fill="none" stroke-linecap="round"/>
-    <path d="M62 110 L64 126 L58 128 M64 126 L62 129 M64 126 L70 128" stroke="#c62828" stroke-width="3" fill="none" stroke-linecap="round"/>
-    <ellipse cx="50" cy="85" rx="26" ry="30" fill="url(#bodyGrad)"/>
-    <circle cx="38" cy="78" r="1.2" fill="#f57f17" opacity="0.5"/><circle cx="45" cy="72" r="1.2" fill="#f57f17" opacity="0.5"/><circle cx="55" cy="70" r="1.2" fill="#f57f17" opacity="0.5"/><circle cx="62" cy="78" r="1.2" fill="#f57f17" opacity="0.5"/><circle cx="42" cy="88" r="1.2" fill="#f57f17" opacity="0.5"/><circle cx="58" cy="88" r="1.2" fill="#f57f17" opacity="0.5"/><circle cx="50" cy="95" r="1.2" fill="#f57f17" opacity="0.5"/><circle cx="35" cy="85" r="1.2" fill="#f57f17" opacity="0.5"/><circle cx="65" cy="85" r="1.2" fill="#f57f17" opacity="0.5"/>
-    <path d="M26 80 Q20 85 24 95 Q30 92 30 85 Z" fill="url(#bodyGrad)" stroke="#f57f17" stroke-width="0.8"/>
-    <path d="M74 80 Q80 85 76 95 Q70 92 70 85 Z" fill="url(#bodyGrad)" stroke="#f57f17" stroke-width="0.8"/>
-    <path d="M42 62 Q42 48 45 38 L55 38 Q58 48 58 62 Z" fill="url(#headGrad)"/>
-    <ellipse cx="50" cy="28" rx="18" ry="16" fill="url(#headGrad)"/>
-    <path d="M42 16 Q44 6 48 10 Q50 4 52 10 Q56 6 58 16 Z" fill="#d32f2f"/>
-    <circle cx="50" cy="11" r="2.5" fill="#ef5350"/>
-    <circle cx="44" cy="25" r="4" fill="#fff"/><circle cx="56" cy="25" r="4" fill="#fff"/>
-    <circle cx="44" cy="26" r="2" fill="#1a1a1a"/><circle cx="56" cy="26" r="2" fill="#1a1a1a"/>
-    <circle cx="45" cy="25" r="0.8" fill="#fff"/><circle cx="57" cy="25" r="0.8" fill="#fff"/>
-    <circle cx="50" cy="34" r="5" fill="#c62828"/><circle cx="50" cy="34" r="3" fill="#7f1d1d"/>
-    <ellipse cx="40" cy="34" rx="2.5" ry="3.5" fill="#d32f2f"/><ellipse cx="60" cy="34" rx="2.5" ry="3.5" fill="#d32f2f"/>
-    <path d="M42 58 L50 62 L58 58 L56 64 L50 62 L44 64 Z" fill="#d32f2f"/>
-    <circle cx="50" cy="61" r="1.8" fill="#ef5350"/>
+    <path d="M22 34 L14 12 Q13 8 18 10 L38 22 Z" fill="url(#pigEar)" stroke="#273c8f" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M78 34 L86 12 Q87 8 82 10 L62 22 Z" fill="url(#pigEar)" stroke="#273c8f" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M24 30 L19 17 L33 24 Z" fill="#e8437a" opacity=".45"/>
+    <path d="M76 30 L81 17 L67 24 Z" fill="#e8437a" opacity=".45"/>
+    <path d="M50 18 C72 18 86 34 86 55 C86 76 70 90 50 90 C30 90 14 76 14 55 C14 34 28 18 50 18 Z" fill="url(#pigFace)" stroke="#273c8f" stroke-width="4"/>
+    <ellipse cx="35" cy="34" rx="9" ry="5" fill="#fff" opacity=".55" transform="rotate(-25 35 34)"/>
+    <ellipse cx="68" cy="70" rx="7" ry="4" fill="#fff" opacity=".25" transform="rotate(20 68 70)"/>
+    <circle cx="35" cy="48" r="5.5" fill="#1b2559"/>
+    <circle cx="65" cy="48" r="5.5" fill="#1b2559"/>
+    <circle cx="36.8" cy="46" r="1.8" fill="#fff"/>
+    <circle cx="66.8" cy="46" r="1.8" fill="#fff"/>
+    <ellipse cx="50" cy="66" rx="18" ry="13" fill="url(#pigSnout)" stroke="#b92b62" stroke-width="2"/>
+    <ellipse cx="50" cy="64" rx="12" ry="6" fill="#fff" opacity=".18"/>
+    <ellipse cx="43" cy="67" rx="3" ry="4.5" fill="#5b1238"/>
+    <ellipse cx="57" cy="67" rx="3" ry="4.5" fill="#5b1238"/>
+    <path d="M38 82 Q50 89 62 82" fill="none" stroke="#273c8f" stroke-width="3.2" stroke-linecap="round"/>
 </svg>`;
 
-const PIG_SVG = `
-<svg class="pig-svg" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-    <path d="M49 45 Q55 43 54 48 Q53 51 49 50" fill="none" stroke="#ff87b2" stroke-width="3" stroke-linecap="round"/>
-    <rect x="20" y="47" width="7" height="9" rx="3.5" fill="#ff9fc2"/>
-    <rect x="37" y="47" width="7" height="9" rx="3.5" fill="#ff9fc2"/>
-    <path d="M12 20 L8 4 L26 14 Z" fill="#ff87b2"/>
-    <path d="M52 20 L56 4 L38 14 Z" fill="#ff87b2"/>
-    <ellipse cx="32" cy="32" rx="22" ry="19" fill="#ffb3cd"/>
-    <ellipse cx="32" cy="37" rx="11" ry="8" fill="#ff87b2"/>
-    <ellipse cx="28" cy="37" rx="1.8" ry="2.4" fill="#6b2540"/>
-    <ellipse cx="36" cy="37" rx="1.8" ry="2.4" fill="#6b2540"/>
-    <circle cx="23" cy="26" r="2.5" fill="#3d1526"/>
-    <circle cx="41" cy="26" r="2.5" fill="#3d1526"/>
+const CHICKEN_SVG = `
+<svg class="chicken-svg" viewBox="0 0 100 118" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <defs>
+        <radialGradient id="chickBody" cx="40%" cy="30%" r="80%">
+            <stop offset="0%" stop-color="#fff6c2"/>
+            <stop offset="45%" stop-color="#fcd34d"/>
+            <stop offset="100%" stop-color="#e08a00"/>
+        </radialGradient>
+        <radialGradient id="chickHead" cx="45%" cy="35%" r="75%">
+            <stop offset="0%" stop-color="#fffbe0"/>
+            <stop offset="55%" stop-color="#fde047"/>
+            <stop offset="100%" stop-color="#eab308"/>
+        </radialGradient>
+        <linearGradient id="chickBeak" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fed7aa"/>
+            <stop offset="100%" stop-color="#ea580c"/>
+        </linearGradient>
+    </defs>
+    <path d="M38 98 L36 111 M36 111 L30 114 M36 111 L40 115 M36 111 L42 110" stroke="#c2410c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M62 98 L64 111 M64 111 L58 114 M64 111 L68 115 M64 111 L70 110" stroke="#c2410c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="50" cy="72" rx="30" ry="31" fill="url(#chickBody)"/>
+    <path d="M22 68 Q15 72 21 78 M78 68 Q85 72 79 78" stroke="#fbbf24" stroke-width="2" fill="none" opacity=".7"/>
+    <ellipse cx="23" cy="72" rx="9" ry="13" fill="#fbbf24" stroke="#d97706" stroke-width="1.5" transform="rotate(18 23 72)"/>
+    <ellipse cx="77" cy="72" rx="9" ry="13" fill="#fbbf24" stroke="#d97706" stroke-width="1.5" transform="rotate(-18 77 72)"/>
+    <circle cx="50" cy="38" r="22" fill="url(#chickHead)"/>
+    <path d="M44 18 Q46 8 50 12 Q54 6 56 18" fill="#fde047" stroke="#d97706" stroke-width="1.5" stroke-linejoin="round"/>
+    <ellipse cx="40" cy="27" rx="7" ry="4" fill="#fff" opacity=".55" transform="rotate(-25 40 27)"/>
+    <circle cx="40" cy="38" r="4.8" fill="#1f2937"/>
+    <circle cx="60" cy="38" r="4.8" fill="#1f2937"/>
+    <circle cx="41.6" cy="36.4" r="1.6" fill="#fff"/>
+    <circle cx="61.6" cy="36.4" r="1.6" fill="#fff"/>
+    <circle cx="32" cy="47" r="4" fill="#fb923c" opacity=".25"/>
+    <circle cx="68" cy="47" r="4" fill="#fb923c" opacity=".25"/>
+    <path d="M44 47 Q50 43 56 47 Q54 55 50 57 Q46 55 44 47 Z" fill="url(#chickBeak)" stroke="#b45309" stroke-width="1.5"/>
+    <path d="M42 60 Q50 64 58 60" stroke="#fff" stroke-width="1.5" opacity=".35" fill="none"/>
 </svg>`;
 
 const HAND_SVG = `
