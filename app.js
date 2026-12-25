@@ -15,43 +15,24 @@ const DECORATIONS = {
         `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><ellipse cx="50" cy="58" rx="22" ry="18" fill="%238b5e3c"/><circle cx="28" cy="36" r="9" fill="%238b5e3c"/><circle cx="42" cy="28" r="9" fill="%238b5e3c"/><circle cx="58" cy="28" r="9" fill="%238b5e3c"/><circle cx="72" cy="36" r="9" fill="%238b5e3c"/><ellipse cx="50" cy="66" rx="10" ry="7" fill="%23a8734a"/></svg>`
     ],
     'FISH': [
-        `data:image/svg+xml;utf8,<svg viewBox="0 0 100 60" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="koiRedBody" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="%23ffffff"/><stop offset="100%" stop-color="%23e5e7eb"/></linearGradient></defs><path d="M20 30 C 30 14, 60 14, 76 30 C 60 46, 30 46, 20 30 Z" fill="url(%23koiRedBody)"/><path d="M20 30 L6 18 L6 42 Z" fill="%23f3f4f6"/><ellipse cx="48" cy="26" rx="9" ry="6" fill="%23ef4444"/><ellipse cx="62" cy="34" rx="7" ry="5" fill="%23ef4444"/><ellipse cx="36" cy="34" rx="6" ry="4" fill="%23dc2626"/><circle cx="72" cy="27" r="2.5" fill="%231e293b"/><path d="M58 30 Q64 34 58 38" stroke="%239ca3af" stroke-width="1" fill="none" opacity="0.6"/></svg>`,
-        `data:image/svg+xml;utf8,<svg viewBox="0 0 100 60" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="koiGoldBody" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="%23fde68a"/><stop offset="100%" stop-color="%23d97706"/></linearGradient></defs><path d="M20 30 C 30 14, 60 14, 76 30 C 60 46, 30 46, 20 30 Z" fill="url(%23koiGoldBody)"/><path d="M20 30 L6 18 L6 42 Z" fill="%23fbbf24"/><ellipse cx="50" cy="28" rx="8" ry="5" fill="%23f97316" opacity="0.55"/><ellipse cx="38" cy="34" rx="6" ry="4" fill="%23f59e0b" opacity="0.6"/><circle cx="72" cy="27" r="2.5" fill="%231e293b"/><path d="M58 30 Q64 34 58 38" stroke="%23b45309" stroke-width="1" fill="none" opacity="0.5"/></svg>`,
-        `data:image/svg+xml;utf8,<svg viewBox="0 0 100 60" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="koiOrangeBody" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="%23fed7aa"/><stop offset="100%" stop-color="%23ea580c"/></linearGradient></defs><path d="M20 30 C 30 14, 60 14, 76 30 C 60 46, 30 46, 20 30 Z" fill="url(%23koiOrangeBody)"/><path d="M20 30 L6 18 L6 42 Z" fill="%23fb923c"/><ellipse cx="48" cy="26" rx="8" ry="5" fill="%23dc2626" opacity="0.5"/><ellipse cx="62" cy="34" rx="6" ry="4" fill="%23f97316" opacity="0.6"/><circle cx="72" cy="27" r="2.5" fill="%231e293b"/></svg>`,
-        `data:image/svg+xml;utf8,<svg viewBox="0 0 100 60" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="koiShowaBody" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="%23ffffff"/><stop offset="100%" stop-color="%23d1d5db"/></linearGradient></defs><path d="M20 30 C 30 14, 60 14, 76 30 C 60 46, 30 46, 20 30 Z" fill="url(%23koiShowaBody)"/><path d="M20 30 L6 18 L6 42 Z" fill="%23e5e7eb"/><ellipse cx="44" cy="24" rx="8" ry="5" fill="%231f2937"/><ellipse cx="60" cy="32" rx="7" ry="5" fill="%23ef4444"/><ellipse cx="36" cy="36" rx="6" ry="4" fill="%23dc2626"/><ellipse cx="68" cy="24" rx="5" ry="4" fill="%23111827"/><circle cx="72" cy="27" r="2.5" fill="%230f172a"/><path d="M58 30 Q64 34 58 38" stroke="%236b7280" stroke-width="1" fill="none" opacity="0.6"/></svg>`,
-        `data:image/svg+xml;utf8,<svg viewBox="0 0 100 60" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="koiShiroBody" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="%23ffffff"/><stop offset="100%" stop-color="%23cbd5e1"/></linearGradient></defs><path d="M20 30 C 30 14, 60 14, 76 30 C 60 46, 30 46, 20 30 Z" fill="url(%23koiShiroBody)"/><path d="M20 30 L6 18 L6 42 Z" fill="%23e2e8f0"/><ellipse cx="46" cy="26" rx="9" ry="6" fill="%231f2937"/><ellipse cx="62" cy="34" rx="7" ry="5" fill="%23111827"/><ellipse cx="36" cy="34" rx="5" ry="4" fill="%23374151"/><circle cx="72" cy="27" r="2.5" fill="%230f172a"/><path d="M58 30 Q64 34 58 38" stroke="%236b7280" stroke-width="1" fill="none" opacity="0.6"/></svg>`
+        `data:image/svg+xml;utf8,<svg viewBox="0 0 100 60" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="koiRedBody" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="%23ffffff"/><stop offset="100%" stop-color="%23e5e7eb"/></linearGradient></defs><path d="M20 30 C 30 14, 60 14, 76 30 C 60 46, 30 46, 20 30 Z" fill="url(%23koiRedBody)"/><path d="M20 30 L6 18 L6 42 Z" fill="%23f3f4f6"/><ellipse cx="48" cy="26" rx="9" ry="6" fill="%23ef4444"/><ellipse cx="62" cy="34" rx="7" ry="5" fill="%23ef4444"/><ellipse cx="36" cy="34" rx="6" ry="4" fill="%23dc2626"/><circle cx="72" cy="27" r="2.5" fill="%231e293b"/></svg>`,
+        `data:image/svg+xml;utf8,<svg viewBox="0 0 100 60" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="koiGoldBody" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="%23fde68a"/><stop offset="100%" stop-color="%23d97706"/></linearGradient></defs><path d="M20 30 C 30 14, 60 14, 76 30 C 60 46, 30 46, 20 30 Z" fill="url(%23koiGoldBody)"/><path d="M20 30 L6 18 L6 42 Z" fill="%23fbbf24"/><ellipse cx="50" cy="28" rx="8" ry="5" fill="%23f97316" opacity="0.55"/><ellipse cx="38" cy="34" rx="6" ry="4" fill="%23f59e0b" opacity="0.6"/><circle cx="72" cy="27" r="2.5" fill="%231e293b"/></svg>`
     ],
     'LEAVES_TREES': [
-        `data:image/svg+xml;utf8,<svg viewBox="0 0 60 80" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="leafG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="%2386efac"/><stop offset="100%" stop-color="%2315803d"/></linearGradient></defs><path d="M30 6 Q52 24 50 52 Q44 70 30 76 Q16 70 10 52 Q8 24 30 6 Z" fill="url(%23leafG)"/><path d="M30 10 L30 74" stroke="%23166534" stroke-width="1.2"/><path d="M30 24 L20 30 M30 38 L18 44 M30 52 L20 58 M30 64 L24 68" stroke="%23166534" stroke-width="0.7" opacity="0.6"/><path d="M30 24 L40 30 M30 38 L42 44 M30 52 L40 58 M30 64 L36 68" stroke="%23166534" stroke-width="0.7" opacity="0.6"/></svg>`,
-        `data:image/svg+xml;utf8,<svg viewBox="0 0 60 80" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="leafL" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="%23d9f99d"/><stop offset="100%" stop-color="%2365a30d"/></linearGradient></defs><path d="M30 6 Q52 24 50 52 Q44 70 30 76 Q16 70 10 52 Q8 24 30 6 Z" fill="url(%23leafL)"/><path d="M30 10 L30 74" stroke="%233f6212" stroke-width="1.2"/><path d="M30 24 L20 30 M30 38 L18 44 M30 52 L20 58 M30 64 L24 68" stroke="%233f6212" stroke-width="0.7" opacity="0.5"/><path d="M30 24 L40 30 M30 38 L42 44 M30 52 L40 58 M30 64 L36 68" stroke="%233f6212" stroke-width="0.7" opacity="0.5"/></svg>`,
-        `data:image/svg+xml;utf8,<svg viewBox="0 0 60 80" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="leafY" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="%23fef08a"/><stop offset="100%" stop-color="%23ca8a04"/></linearGradient></defs><path d="M30 6 Q52 24 50 52 Q44 70 30 76 Q16 70 10 52 Q8 24 30 6 Z" fill="url(%23leafY)"/><path d="M30 10 L30 74" stroke="%23854d0e" stroke-width="1.2"/><path d="M30 24 L20 30 M30 38 L18 44 M30 52 L20 58 M30 64 L24 68" stroke="%23854d0e" stroke-width="0.7" opacity="0.5"/><path d="M30 24 L40 30 M30 38 L42 44 M30 52 L40 58 M30 64 L36 68" stroke="%23854d0e" stroke-width="0.7" opacity="0.5"/></svg>`,
-        `data:image/svg+xml;utf8,<svg viewBox="0 0 60 80" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="leafO" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="%23fdba74"/><stop offset="100%" stop-color="%23c2410c"/></linearGradient></defs><path d="M30 4 L38 18 L48 14 L44 28 L56 32 L46 42 L52 54 L38 50 L36 66 L30 76 L24 66 L22 50 L8 54 L14 42 L4 32 L16 28 L12 14 L22 18 Z" fill="url(%23leafO)"/><path d="M30 12 L30 74" stroke="%237c2d12" stroke-width="1"/></svg>`,
-        `data:image/svg+xml;utf8,<svg viewBox="0 0 60 80" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="leafR" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="%23fca5a5"/><stop offset="100%" stop-color="%23991b1b"/></linearGradient></defs><path d="M30 6 Q50 26 46 54 Q40 72 30 76 Q20 72 14 54 Q10 26 30 6 Z" fill="url(%23leafR)"/><path d="M30 10 L30 74" stroke="%237f1d1d" stroke-width="1.2"/></svg>`,
-        `data:image/svg+xml;utf8,<svg viewBox="0 0 60 80" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="leafC" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="%23dc2626"/><stop offset="100%" stop-color="%23450a0a"/></linearGradient></defs><path d="M30 6 Q50 26 46 54 Q40 72 30 76 Q20 72 14 54 Q10 26 30 6 Z" fill="url(%23leafC)"/><path d="M30 10 L30 74" stroke="%23450a0a" stroke-width="1.2"/></svg>`
+        `data:image/svg+xml;utf8,<svg viewBox="0 0 60 80" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="leafG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="%2386efac"/><stop offset="100%" stop-color="%2315803d"/></linearGradient></defs><path d="M30 6 Q52 24 50 52 Q44 70 30 76 Q16 70 10 52 Q8 24 30 6 Z" fill="url(%23leafG)"/><path d="M30 10 L30 74" stroke="%23166534" stroke-width="1.2"/></svg>`,
+        `data:image/svg+xml;utf8,<svg viewBox="0 0 60 80" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="leafL" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="%23d9f99d"/><stop offset="100%" stop-color="%2365a30d"/></linearGradient></defs><path d="M30 6 Q52 24 50 52 Q44 70 30 76 Q16 70 10 52 Q8 24 30 6 Z" fill="url(%23leafL)"/><path d="M30 10 L30 74" stroke="%233f6212" stroke-width="1.2"/></svg>`
     ],
     'LEAVES_OTHER': [
-        `data:image/svg+xml;utf8,<svg viewBox="0 0 60 100" xmlns="http://www.w3.org/2000/svg"><path d="M30 4 L30 96" stroke="%2315803d" stroke-width="1.5"/><g fill="%2322c55e"><path d="M30 14 L16 20 L30 22 Z"/><path d="M30 14 L44 20 L30 22 Z"/><path d="M30 28 L14 34 L30 36 Z"/><path d="M30 28 L46 34 L30 36 Z"/><path d="M30 42 L14 48 L30 50 Z"/><path d="M30 42 L46 48 L30 50 Z"/><path d="M30 56 L16 62 L30 64 Z"/><path d="M30 56 L44 62 L30 64 Z"/><path d="M30 70 L18 76 L30 78 Z"/><path d="M30 70 L42 76 L30 78 Z"/><path d="M30 84 L22 90 L30 92 Z"/><path d="M30 84 L38 90 L30 92 Z"/></g></svg>`,
-        `data:image/svg+xml;utf8,<svg viewBox="0 0 60 100" xmlns="http://www.w3.org/2000/svg"><path d="M30 4 L30 96" stroke="%23a16207" stroke-width="1.5"/><g fill="%23eab308"><path d="M30 14 L16 20 L30 22 Z"/><path d="M30 14 L44 20 L30 22 Z"/><path d="M30 28 L14 34 L30 36 Z"/><path d="M30 28 L46 34 L30 36 Z"/><path d="M30 42 L14 48 L30 50 Z"/><path d="M30 42 L46 48 L30 50 Z"/><path d="M30 56 L16 62 L30 64 Z"/><path d="M30 56 L44 62 L30 64 Z"/><path d="M30 70 L18 76 L30 78 Z"/><path d="M30 70 L42 76 L30 78 Z"/><path d="M30 84 L22 90 L30 92 Z"/><path d="M30 84 L38 90 L30 92 Z"/></g></svg>`,
-        `data:image/svg+xml;utf8,<svg viewBox="0 0 60 80" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="oak" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="%23f59e0b"/><stop offset="100%" stop-color="%2392400e"/></linearGradient></defs><path d="M30 5 Q42 12 40 20 Q50 22 46 32 Q56 36 50 46 Q58 54 48 60 Q52 70 40 72 Q34 78 30 76 Q26 78 20 72 Q8 70 12 60 Q2 54 10 46 Q4 36 14 32 Q10 22 20 20 Q18 12 30 5 Z" fill="url(%23oak)"/><path d="M30 10 L30 74" stroke="%237c2d12" stroke-width="1.2"/></svg>`,
-        `data:image/svg+xml;utf8,<svg viewBox="0 0 60 80" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="oakB" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="%23b45309"/><stop offset="100%" stop-color="%23451a03"/></linearGradient></defs><path d="M30 5 Q42 12 40 20 Q50 22 46 32 Q56 36 50 46 Q58 54 48 60 Q52 70 40 72 Q34 78 30 76 Q26 78 20 72 Q8 70 12 60 Q2 54 10 46 Q4 36 14 32 Q10 22 20 20 Q18 12 30 5 Z" fill="url(%23oakB)"/><path d="M30 10 L30 74" stroke="%23451a03" stroke-width="1.2"/></svg>`
+        `data:image/svg+xml;utf8,<svg viewBox="0 0 60 100" xmlns="http://www.w3.org/2000/svg"><path d="M30 4 L30 96" stroke="%2315803d" stroke-width="1.5"/><g fill="%2322c55e"><path d="M30 14 L16 20 L30 22 Z"/><path d="M30 14 L44 20 L30 22 Z"/><path d="M30 28 L14 34 L30 36 Z"/><path d="M30 28 L46 34 L30 36 Z"/></g></svg>`,
+        `data:image/svg+xml;utf8,<svg viewBox="0 0 60 100" xmlns="http://www.w3.org/2000/svg"><path d="M30 4 L30 96" stroke="%23a16207" stroke-width="1.5"/><g fill="%23eab308"><path d="M30 14 L16 20 L30 22 Z"/><path d="M30 14 L44 20 L30 22 Z"/><path d="M30 28 L14 34 L30 36 Z"/><path d="M30 28 L46 34 L30 36 Z"/></g></svg>`
     ],
     'FLOWERS': [
         `data:image/svg+xml;utf8,<svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="flowerPink" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="%23fbcfe8"/><stop offset="100%" stop-color="%23ec4899"/></radialGradient></defs><circle cx="30" cy="18" r="10" fill="url(%23flowerPink)"/><circle cx="42" cy="30" r="10" fill="url(%23flowerPink)"/><circle cx="30" cy="42" r="10" fill="url(%23flowerPink)"/><circle cx="18" cy="30" r="10" fill="url(%23flowerPink)"/><circle cx="30" cy="30" r="6" fill="%23fbbf24"/></svg>`,
-        `data:image/svg+xml;utf8,<svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lotus" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="%23fce7f3"/><stop offset="100%" stop-color="%23db2777"/></linearGradient></defs><path d="M30 50 Q14 40 12 24 Q22 30 30 36 Z" fill="url(%23lotus)"/><path d="M30 50 Q46 40 48 24 Q38 30 30 36 Z" fill="url(%23lotus)"/><path d="M30 50 Q20 34 22 16 Q28 26 30 34 Z" fill="url(%23lotus)"/><path d="M30 50 Q40 34 38 16 Q32 26 30 34 Z" fill="url(%23lotus)"/><path d="M30 50 Q30 30 30 12 Q34 30 30 50 Z" fill="%23fbcfe8"/><circle cx="30" cy="46" r="4" fill="%23fbbf24"/></svg>`,
-        `data:image/svg+xml;utf8,<svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="sakura" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="%23fdf2f8"/><stop offset="100%" stop-color="%23f9a8d4"/></radialGradient></defs><g fill="url(%23sakura)"><ellipse cx="30" cy="14" rx="6" ry="10"/><ellipse cx="44" cy="24" rx="10" ry="6" transform="rotate(36 44 24)"/><ellipse cx="44" cy="40" rx="10" ry="6" transform="rotate(-36 44 40)"/><ellipse cx="16" cy="40" rx="10" ry="6" transform="rotate(36 16 40)"/><ellipse cx="16" cy="24" rx="10" ry="6" transform="rotate(-36 16 24)"/></g><circle cx="30" cy="30" r="4" fill="%23f472b6"/></svg>`,
-        `data:image/svg+xml;utf8,<svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="rose" cx="45%" cy="40%" r="60%"><stop offset="0%" stop-color="%23fda4af"/><stop offset="100%" stop-color="%239f1239"/></radialGradient></defs><circle cx="30" cy="30" r="22" fill="url(%23rose)"/><path d="M30 14 Q40 22 36 30 Q44 38 34 44 Q26 50 20 42 Q12 34 20 26 Q24 18 30 14 Z" fill="none" stroke="%237f1d1d" stroke-width="1.2" opacity="0.6"/><path d="M30 22 Q34 26 32 30 Q36 34 30 36 Q24 36 26 30 Q26 26 30 22 Z" fill="%23fb7185"/></svg>`,
-        `data:image/svg+xml;utf8,<svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="flowerW" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="%23ffffff"/><stop offset="100%" stop-color="%23e5e7eb"/></linearGradient></defs><g fill="url(%23flowerW)"><ellipse cx="30" cy="12" rx="5" ry="10"/><ellipse cx="46" cy="22" rx="10" ry="5" transform="rotate(30 46 22)"/><ellipse cx="46" cy="38" rx="10" ry="5" transform="rotate(-30 46 38)"/><ellipse cx="14" cy="38" rx="10" ry="5" transform="rotate(30 14 38)"/><ellipse cx="14" cy="22" rx="10" ry="5" transform="rotate(-30 14 22)"/></g><circle cx="30" cy="30" r="6" fill="%23fbbf24"/></svg>`,
-        `data:image/svg+xml;utf8,<svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="flowerY" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="%23fef08a"/><stop offset="100%" stop-color="%23eab308"/></radialGradient></defs><g fill="url(%23flowerY)"><ellipse cx="30" cy="12" rx="5" ry="10"/><ellipse cx="46" cy="22" rx="10" ry="5" transform="rotate(30 46 22)"/><ellipse cx="46" cy="38" rx="10" ry="5" transform="rotate(-30 46 38)"/><ellipse cx="14" cy="38" rx="10" ry="5" transform="rotate(30 14 38)"/><ellipse cx="14" cy="22" rx="10" ry="5" transform="rotate(-30 14 22)"/></g><circle cx="30" cy="30" r="6" fill="%23d97706"/></svg>`,
-        `data:image/svg+xml;utf8,<svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="flowerV" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="%23e9d5ff"/><stop offset="100%" stop-color="%237e22ce"/></radialGradient></defs><g fill="url(%23flowerV)"><ellipse cx="30" cy="12" rx="5" ry="10"/><ellipse cx="46" cy="22" rx="10" ry="5" transform="rotate(30 46 22)"/><ellipse cx="46" cy="38" rx="10" ry="5" transform="rotate(-30 46 38)"/><ellipse cx="14" cy="38" rx="10" ry="5" transform="rotate(30 14 38)"/><ellipse cx="14" cy="22" rx="10" ry="5" transform="rotate(-30 14 22)"/></g><circle cx="30" cy="30" r="6" fill="%23fbbf24"/></svg>`
+        `data:image/svg+xml;utf8,<svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lotus" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="%23fce7f3"/><stop offset="100%" stop-color="%23db2777"/></linearGradient></defs><path d="M30 50 Q14 40 12 24 Q22 30 30 36 Z" fill="url(%23lotus)"/><path d="M30 50 Q46 40 48 24 Q38 30 30 36 Z" fill="url(%23lotus)"/><path d="M30 50 Q20 34 22 16 Q28 26 30 34 Z" fill="url(%23lotus)"/><path d="M30 50 Q40 34 38 16 Q32 26 30 34 Z" fill="url(%23lotus)"/><circle cx="30" cy="46" r="4" fill="%23fbbf24"/></svg>`
     ],
     'PETALS': [
-        `data:image/svg+xml;utf8,<svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="petPink" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="%23fdf2f8"/><stop offset="100%" stop-color="%23f472b6"/></linearGradient></defs><path d="M18 20 Q26 12 30 20 Q26 28 18 20 Z" fill="url(%23petPink)"/><path d="M36 14 Q46 18 42 26 Q34 24 36 14 Z" fill="url(%23petPink)" opacity="0.85"/><path d="M40 36 Q48 42 42 48 Q36 42 40 36 Z" fill="url(%23petPink)" opacity="0.75"/><path d="M16 40 Q24 48 18 52 Q12 46 16 40 Z" fill="url(%23petPink)" opacity="0.8"/></svg>`,
-        `data:image/svg+xml;utf8,<svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="petLotus" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="%23fff1f2"/><stop offset="100%" stop-color="%23f472b6"/></linearGradient></defs><path d="M20 16 Q28 10 30 18 Q24 24 20 16 Z" fill="url(%23petLotus)"/><path d="M38 20 Q46 24 40 32 Q34 28 38 20 Z" fill="url(%23petLotus)" opacity="0.85"/><path d="M34 40 Q42 46 36 52 Q30 46 34 40 Z" fill="url(%23petLotus)" opacity="0.75"/><path d="M18 36 Q24 44 18 48 Q12 42 18 36 Z" fill="url(%23petLotus)" opacity="0.8"/></svg>`,
-        `data:image/svg+xml;utf8,<svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="petSakura" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="%23ffffff"/><stop offset="100%" stop-color="%23f9a8d4"/></linearGradient></defs><path d="M16 18 Q24 12 28 20 Q22 26 16 18 Z" fill="url(%23petSakura)"/><path d="M36 14 Q44 18 40 26 Q32 22 36 14 Z" fill="url(%23petSakura)" opacity="0.9"/><path d="M42 34 Q48 40 42 46 Q36 40 42 34 Z" fill="url(%23petSakura)" opacity="0.85"/><path d="M20 40 Q26 48 20 52 Q14 46 20 40 Z" fill="url(%23petSakura)" opacity="0.9"/></svg>`,
-        `data:image/svg+xml;utf8,<svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="petRose" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="%23fecdd3"/><stop offset="100%" stop-color="%23be123c"/></linearGradient></defs><path d="M18 20 Q26 14 30 22 Q24 28 18 20 Z" fill="url(%23petRose)"/><path d="M38 16 Q46 20 42 28 Q34 24 38 16 Z" fill="url(%23petRose)" opacity="0.85"/><path d="M42 38 Q48 44 42 50 Q36 44 42 38 Z" fill="url(%23petRose)" opacity="0.8"/><path d="M18 40 Q24 48 18 52 Q12 46 18 40 Z" fill="url(%23petRose)" opacity="0.85"/></svg>`,
-        `data:image/svg+xml;utf8,<svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="petWhite" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="%23ffffff"/><stop offset="100%" stop-color="%23d1d5db"/></linearGradient></defs><path d="M18 18 Q26 12 30 20 Q24 26 18 18 Z" fill="url(%23petWhite)"/><path d="M38 14 Q46 18 42 26 Q34 22 38 14 Z" fill="url(%23petWhite)" opacity="0.9"/><path d="M42 36 Q48 42 42 48 Q36 42 42 36 Z" fill="url(%23petWhite)" opacity="0.85"/><path d="M18 40 Q24 48 18 52 Q12 46 18 40 Z" fill="url(%23petWhite)" opacity="0.9"/></svg>`,
-        `data:image/svg+xml;utf8,<svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="petYellow" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="%23fef9c3"/><stop offset="100%" stop-color="%23eab308"/></linearGradient></defs><path d="M18 18 Q26 12 30 20 Q24 26 18 18 Z" fill="url(%23petYellow)"/><path d="M38 14 Q46 18 42 26 Q34 22 38 14 Z" fill="url(%23petYellow)" opacity="0.9"/><path d="M42 36 Q48 42 42 48 Q36 42 42 36 Z" fill="url(%23petYellow)" opacity="0.85"/><path d="M18 40 Q24 48 18 52 Q12 46 18 40 Z" fill="url(%23petYellow)" opacity="0.9"/></svg>`,
-        `data:image/svg+xml;utf8,<svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="petViolet" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="%23f3e8ff"/><stop offset="100%" stop-color="%238b5cf6"/></linearGradient></defs><path d="M18 18 Q26 12 30 20 Q24 26 18 18 Z" fill="url(%23petViolet)"/><path d="M38 14 Q46 18 42 26 Q34 22 38 14 Z" fill="url(%23petViolet)" opacity="0.9"/><path d="M42 36 Q48 42 42 48 Q36 42 42 36 Z" fill="url(%23petViolet)" opacity="0.85"/><path d="M18 40 Q24 48 18 52 Q12 46 18 40 Z" fill="url(%23petViolet)" opacity="0.9"/></svg>`
+        `data:image/svg+xml;utf8,<svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="petPink" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="%23fdf2f8"/><stop offset="100%" stop-color="%23f472b6"/></linearGradient></defs><path d="M18 20 Q26 12 30 20 Q26 28 18 20 Z" fill="url(%23petPink)"/><path d="M36 14 Q46 18 42 26 Q34 24 36 14 Z" fill="url(%23petPink)" opacity="0.85"/></svg>`,
+        `data:image/svg+xml;utf8,<svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="petLotus" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="%23fff1f2"/><stop offset="100%" stop-color="%23f472b6"/></linearGradient></defs><path d="M20 16 Q28 10 30 18 Q24 24 20 16 Z" fill="url(%23petLotus)"/><path d="M38 20 Q46 24 40 32 Q34 28 38 20 Z" fill="url(%23petLotus)" opacity="0.85"/></svg>`
     ]
 };
 
@@ -63,6 +44,7 @@ const PARTICLE_GROUP_BY_CATEGORY = {
     'PLANTS': 'FLOWERS'
 };
 
+/* ===== SVG персонажей ===== */
 const PIG_SVG = `
 <svg class="pig-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
     <defs>
@@ -120,7 +102,6 @@ const CHICKEN_SVG = `
     <path d="M38 98 L36 111 M36 111 L30 114 M36 111 L40 115 M36 111 L42 110" stroke="#c2410c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
     <path d="M62 98 L64 111 M64 111 L58 114 M64 111 L68 115 M64 111 L70 110" stroke="#c2410c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
     <ellipse cx="50" cy="72" rx="30" ry="31" fill="url(#chickBody)"/>
-    <path d="M22 68 Q15 72 21 78 M78 68 Q85 72 79 78" stroke="#fbbf24" stroke-width="2" fill="none" opacity=".7"/>
     <ellipse cx="23" cy="72" rx="9" ry="13" fill="#fbbf24" stroke="#d97706" stroke-width="1.5" transform="rotate(18 23 72)"/>
     <ellipse cx="77" cy="72" rx="9" ry="13" fill="#fbbf24" stroke="#d97706" stroke-width="1.5" transform="rotate(-18 77 72)"/>
     <circle cx="50" cy="38" r="22" fill="url(#chickHead)"/>
@@ -144,9 +125,9 @@ const HAND_SVG = `
     <path d="M26 14 Q26 6 32 6 Q36 8 34 16" fill="url(#skinGrad)" stroke="#c9967a" stroke-width="0.8"/>
     <path d="M34 12 Q36 5 42 7 Q45 10 42 18" fill="url(#skinGrad)" stroke="#c9967a" stroke-width="0.8"/>
     <path d="M10 30 Q4 28 6 34 Q8 40 14 40" fill="url(#skinGrad)" stroke="#c9967a" stroke-width="0.8"/>
-    <ellipse cx="22" cy="9" rx="2" ry="1.5" fill="#f5d5c0"/><ellipse cx="32" cy="7" rx="2" ry="1.5" fill="#f5d5c0"/><ellipse cx="42" cy="8" rx="2" ry="1.5" fill="#f5d5c0"/>
 </svg>`;
 
+/* ===== Категории и состояние ===== */
 const CATEGORIES = {
     'BIRDS': { name: "Птицы", items: window.BIRDS || [] },
     'MAMMALS': { name: "Млекопитающие", items: window.MAMMALS || [] },
@@ -169,29 +150,23 @@ let isReviewMode = false;
 let answered = false;
 let currentCardIndex = 0;
 
-// === ПАТЧ 1: getPhotoAuthor → null (не 'unknown') ===
+/* ===== Фото и авторы ===== */
 function getPhotoSrc(p) {
     if (typeof p === 'string') return p;
     if (p && typeof p === 'object') return p.src || p.url || p.path || '';
     return '';
 }
-
 function getPhotoAuthor(p) {
     if (p && typeof p === 'object' && p.author) return p.author;
     return null;
 }
-
 function getAuthorData(authorId) {
     if (!authorId) return null;
     if (AUTHORS[authorId]) return AUTHORS[authorId];
     console.warn("Автор не найден в AUTHORS:", authorId);
     return null;
 }
-
-// === ПАТЧ 2: renderCreditHtml — tag как label, noreferrer, без дубля имени ===
 function renderCreditHtml(authorId) {
-    // Контейнер рендерим всегда — он резервирует высоту полосы под фото,
-    // чтобы картинка не «прыгала» при перелистывании между слайдами.
     if (!authorId || authorId === 'unknown') return '<div class="photo-credit"></div>';
     const a = getAuthorData(authorId);
     if (!a || !a.name) return '<div class="photo-credit"></div>';
@@ -203,6 +178,7 @@ function renderCreditHtml(authorId) {
     return `<div class="photo-credit">${prefix}${link}</div>`;
 }
 
+/* ===== Навигация по экранам ===== */
 function showScreen(id, saveToStorage = true) {
     stopAudio();
 
@@ -232,7 +208,6 @@ function restoreLastScreen() {
         showScreen('screen-birds', false);
         return;
     }
-
     if (lastScreen === 'screen-glossary') {
         if (!CATEGORIES[currentCategory] || !CATEGORIES[currentCategory].items.length) {
             showScreen('screen-main', true);
@@ -241,7 +216,6 @@ function restoreLastScreen() {
         openGlossary(false);
         return;
     }
-
     if (lastScreen === 'screen-card') {
         if (!CATEGORIES[currentCategory] || !CATEGORIES[currentCategory].items.length) {
             showScreen('screen-main', true);
@@ -257,24 +231,29 @@ function restoreLastScreen() {
             div.innerHTML = `<div class="mini-card-img-box"><img src="${firstSrc}" class="loading" onload="this.classList.remove('loading');this.classList.add('loaded')" onerror="this.style.display='none'"></div><div class="mini-card-info"><div class="mini-card-title">${bird.ru}</div></div>`;
             grid.appendChild(div);
         });
-        // === ПАТЧ 3: клампинг индекса ===
         const savedIndex = parseInt(localStorage.getItem('natureAppCardIndex')) || 0;
         const maxIdx = CATEGORIES[currentCategory].items.length - 1;
         openFullCard(Math.min(Math.max(savedIndex, 0), maxIdx), false);
         return;
     }
-
     if (lastScreen === 'screen-test') {
         showScreen('screen-birds', false);
         return;
     }
-
     showScreen('screen-main', true);
 }
 
-function saveData() { localStorage.setItem('natureAppProgress', JSON.stringify(progress)); localStorage.setItem('natureAppNotes', JSON.stringify(adminNotes)); updateMenuStats(); }
-function updateMenuStats() { let m = 0; for (let id in progress) if (progress[id].inMistakes) m++; const el = document.getElementById('mistakes-count'); if (el) el.innerText = m; }
-
+function saveData() {
+    localStorage.setItem('natureAppProgress', JSON.stringify(progress));
+    localStorage.setItem('natureAppNotes', JSON.stringify(adminNotes));
+    updateMenuStats();
+}
+function updateMenuStats() {
+    let m = 0;
+    for (let id in progress) if (progress[id].inMistakes) m++;
+    const el = document.getElementById('mistakes-count');
+    if (el) el.innerText = m;
+}
 function initFilters() {
     const filter = document.getElementById('family-filter');
     if (!filter) return;
@@ -290,6 +269,7 @@ function initFilters() {
     updateMenuStats();
 }
 
+/* ===== Тесты ===== */
 function startTest(mode) {
     localStorage.setItem('natureAppCurrentCategory', currentCategory);
     testMode = mode === 'ALL' ? 'mixed' : mode;
@@ -303,7 +283,9 @@ function startTest(mode) {
     let testItems = pool.length >= targetLength ? pool.sort(() => Math.random() - 0.5).slice(0, targetLength) : [...pool];
     while (testItems.length < targetLength) testItems.push(pool[Math.floor(Math.random() * pool.length)]);
     currentTestItems = testItems.sort(() => Math.random() - 0.5);
-    currentIndex = 0; score = 0; showScreen('screen-test', true); showQuestion();
+    currentIndex = 0; score = 0;
+    showScreen('screen-test', true);
+    showQuestion();
 }
 
 function startReview() {
@@ -313,7 +295,11 @@ function startReview() {
     let targetLength = Math.max(100, Math.ceil(pool.length / 10) * 10);
     let testItems = [...pool];
     while (testItems.length < targetLength) testItems.push(pool[Math.floor(Math.random() * pool.length)]);
-    currentTestItems = testItems.sort(() => Math.random() - 0.5); currentIndex = 0; score = 0; testMode = 'mixed'; showScreen('screen-test', true); showQuestion();
+    currentTestItems = testItems.sort(() => Math.random() - 0.5);
+    currentIndex = 0; score = 0;
+    testMode = 'mixed';
+    showScreen('screen-test', true);
+    showQuestion();
 }
 
 function showQuestion() {
@@ -330,7 +316,6 @@ function showQuestion() {
     img.classList.add('loading');
     img.onload = () => { img.classList.remove('loading'); img.classList.add('loaded'); };
     img.style.display = 'block';
-    // === ПАТЧ 4: защита bird.photos ===
     img.src = getPhotoSrc(bird.photos && bird.photos[0]);
 
     let askLatin = testMode === 'latin' || (testMode === 'mixed' && Math.random() > 0.5);
@@ -343,53 +328,78 @@ function showQuestion() {
         if (!options.includes(randAnswer)) options.push(randAnswer);
     }
     options.sort(() => Math.random() - 0.5);
-    const container = document.getElementById('options-container'); container.innerHTML = '';
+    const container = document.getElementById('options-container');
+    container.innerHTML = '';
     options.forEach(opt => {
-        let btn = document.createElement('button'); btn.className = 'option'; btn.innerText = opt;
-        btn.onclick = () => checkAnswer(btn, opt, correctAnswer, bird); container.appendChild(btn);
+        let btn = document.createElement('button');
+        btn.className = 'option';
+        btn.innerText = opt;
+        btn.onclick = () => checkAnswer(btn, opt, correctAnswer, bird);
+        container.appendChild(btn);
     });
 }
 
 function checkAnswer(btn, selected, correct, bird) {
-    if (answered) return; answered = true;
-    document.querySelectorAll('.option').forEach(b => { if (b.innerText === correct) b.classList.add('correct'); b.style.pointerEvents = 'none'; });
+    if (answered) return;
+    answered = true;
+    document.querySelectorAll('.option').forEach(b => {
+        if (b.innerText === correct) b.classList.add('correct');
+        b.style.pointerEvents = 'none';
+    });
     if (!progress[bird.id]) progress[bird.id] = { correct: 0, wrong: 0, inMistakes: false, reviewStreak: 0 };
     if (selected === correct) {
-        score++; btn.classList.add('correct'); progress[bird.id].correct++;
+        score++;
+        btn.classList.add('correct');
+        progress[bird.id].correct++;
         if (isReviewMode) {
             progress[bird.id].reviewStreak = (progress[bird.id].reviewStreak || 0) + 1;
-            if (progress[bird.id].reviewStreak >= 2) { progress[bird.id].inMistakes = false; progress[bird.id].reviewStreak = 0; }
+            if (progress[bird.id].reviewStreak >= 2) {
+                progress[bird.id].inMistakes = false;
+                progress[bird.id].reviewStreak = 0;
+            }
         }
         saveData();
         const sticker = document.getElementById('success-sticker');
-        sticker.style.display = 'block'; sticker.style.animation = 'none'; sticker.offsetHeight;
+        sticker.style.display = 'block';
+        sticker.style.animation = 'none';
+        sticker.offsetHeight;
         sticker.style.animation = 'popHeart 0.9s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards';
         setTimeout(() => { sticker.style.display = 'none'; currentIndex++; showQuestion(); }, 1000);
     } else {
-        btn.classList.add('wrong'); progress[bird.id].wrong++; progress[bird.id].inMistakes = true; progress[bird.id].reviewStreak = 0;
+        btn.classList.add('wrong');
+        progress[bird.id].wrong++;
+        progress[bird.id].inMistakes = true;
+        progress[bird.id].reviewStreak = 0;
         let mistakePool = CATEGORIES[currentCategory === 'ALL' ? 'BIRDS' : currentCategory].items.filter(b => progress[b.id] && progress[b.id].inMistakes);
         if (mistakePool.length === 0) mistakePool = [bird];
         for (let i = 0; i < 2; i++) {
             let extraBird = mistakePool[Math.floor(Math.random() * mistakePool.length)];
             let remaining = currentTestItems.slice(currentIndex + 1, currentIndex + 6);
             let attempts = 0;
-            while (remaining.includes(extraBird) && attempts < 15) { extraBird = mistakePool[Math.floor(Math.random() * mistakePool.length)]; attempts++; }
+            while (remaining.includes(extraBird) && attempts < 15) {
+                extraBird = mistakePool[Math.floor(Math.random() * mistakePool.length)];
+                attempts++;
+            }
             let remainingLength = currentTestItems.length - currentIndex;
             let insertPos = currentIndex + 1 + Math.floor(Math.random() * remainingLength);
             currentTestItems.splice(insertPos, 0, extraBird);
         }
         document.getElementById('error-correct-answer').innerHTML = `Правильный ответ:<br><strong>${bird.ru}</strong><br><i>${bird.latin}</i>`;
-        document.getElementById('error-popup').style.display = 'flex'; saveData();
+        document.getElementById('error-popup').style.display = 'flex';
+        saveData();
     }
 }
-
 function nextQuestionManual() { currentIndex++; showQuestion(); }
 
+/* ===== Глоссарий ===== */
 function openGlossary(save = true) {
     localStorage.setItem('natureAppCurrentCategory', currentCategory);
-    const grid = document.getElementById('glossary-grid'); grid.innerHTML = '';
+    const grid = document.getElementById('glossary-grid');
+    grid.innerHTML = '';
     CATEGORIES[currentCategory].items.forEach((bird, index) => {
-        let div = document.createElement('div'); div.className = 'mini-card'; div.onclick = () => openFullCard(index);
+        let div = document.createElement('div');
+        div.className = 'mini-card';
+        div.onclick = () => openFullCard(index);
         const firstSrc = getPhotoSrc(bird.photos && bird.photos[0]);
         div.innerHTML = `<div class="mini-card-img-box"><img src="${firstSrc}" class="loading" onload="this.classList.remove('loading');this.classList.add('loaded')" onerror="this.style.display='none'"></div><div class="mini-card-info"><div class="mini-card-title">${bird.ru}</div></div>`;
         grid.appendChild(div);
@@ -397,8 +407,10 @@ function openGlossary(save = true) {
     showScreen('screen-glossary', save);
 }
 
+/* ===== Полная карточка ===== */
 function openFullCard(index, save = true) {
-    const container = document.getElementById('full-card-container'); container.innerHTML = '';
+    const container = document.getElementById('full-card-container');
+    container.innerHTML = '';
     const items = CATEGORIES[currentCategory].items;
     const audioFolder = currentCategory === 'MAMMALS' ? 'mammals' : 'birds';
     const hasAudioCategory = currentCategory === 'BIRDS' || currentCategory === 'MAMMALS';
@@ -415,7 +427,6 @@ function openFullCard(index, save = true) {
             let trendHtml = trendClass ? `<div class="trend-icon ${trendClass}"></div>` : '';
             kkHtml = `<div class="kk-container btn-interactive" onclick="event.stopPropagation(); showKkInfo('${bird.kk}')">${trendHtml}<div class="kk-shield kk-${bird.kk}">${bird.kk}</div></div>`;
         }
-
         const photos = bird.photos || [];
         const firstSrc = getPhotoSrc(photos[0]);
 
@@ -441,7 +452,8 @@ function openFullCard(index, save = true) {
 
         let mailtoLink = `mailto:${MY_EMAIL}?subject=Правка для ${bird.ru}&body=Вид: ${bird.ru}`;
 
-        let card = document.createElement('div'); card.className = 'full-card';
+        let card = document.createElement('div');
+        card.className = 'full-card';
         card.innerHTML = `
             <div class="full-card-img-wrapper" style="--bg-img: url('${firstSrc}')">
                 <style>.full-card:nth-child(${i+1}) .full-card-img-wrapper::before { background-image: url('${firstSrc}'); }</style>
@@ -525,13 +537,66 @@ function showKkInfo(category) {
     const popup = document.getElementById('kk-info-popup');
     if (popup) popup.style.display = 'flex';
 }
-
 function closeKkInfo() {
     const popup = document.getElementById('kk-info-popup');
     if (popup) popup.style.display = 'none';
 }
 
-// === АУДИО ===
+/* ===== АУДИО: компактный временный плеер ===== */
+let activeAudioButton = null;
+let playerDismissLock = false;
+
+function getAudioPlayer() { return document.getElementById('audio-player'); }
+
+function showAudioPlayer(birdId, button) {
+    const player = getAudioPlayer();
+    if (!player) return;
+    const isMammal = currentCategory === 'MAMMALS';
+    const icon = player.querySelector('.audio-player-character');
+    const name = player.querySelector('.audio-player-name');
+    const elapsed = player.querySelector('.audio-player-elapsed');
+    const duration = player.querySelector('.audio-player-duration');
+    const progress = player.querySelector('.audio-player-progress');
+
+    player.dataset.trackId = birdId;
+    player.dataset.category = currentCategory;
+    player.classList.toggle('audio-player--pig', isMammal);
+    player.classList.toggle('audio-player--chick', !isMammal);
+    icon.innerHTML = isMammal ? PIG_SVG : CHICKEN_SVG;
+    name.textContent = button.closest('.full-card')?.querySelector('.card-name')?.textContent || '';
+    elapsed.textContent = '0:00';
+    duration.textContent = '0:00';
+    progress.style.width = '0%';
+    player.classList.add('is-visible');
+    player.setAttribute('aria-hidden', 'false');
+}
+
+function hideAudioPlayer() {
+    const player = getAudioPlayer();
+    if (!player) return;
+    player.classList.remove('is-visible');
+    player.setAttribute('aria-hidden', 'true');
+}
+
+function formatAudioTime(seconds) {
+    if (!Number.isFinite(seconds)) return '0:00';
+    const value = Math.max(0, Math.floor(seconds));
+    return `${Math.floor(value / 60)}:${String(value % 60).padStart(2, '0')}`;
+}
+
+function syncAudioPlayer() {
+    const player = getAudioPlayer();
+    if (!player || !currentAudio) return;
+    const elapsed = player.querySelector('.audio-player-elapsed');
+    const duration = player.querySelector('.audio-player-duration');
+    const progress = player.querySelector('.audio-player-progress');
+    elapsed.textContent = formatAudioTime(currentAudio.currentTime);
+    duration.textContent = formatAudioTime(currentAudio.duration);
+    const percent = Number.isFinite(currentAudio.duration) && currentAudio.duration > 0
+        ? (currentAudio.currentTime / currentAudio.duration) * 100 : 0;
+    progress.style.width = `${Math.min(100, Math.max(0, percent))}%`;
+}
+
 function stopAudio() {
     if (currentAudio) {
         currentAudio.onended = null;
@@ -544,25 +609,63 @@ function stopAudio() {
     activeAudioButton = null;
     hideAudioPlayer();
 }
+
 function playAudio(birdId, btn) {
     if (!btn || btn.disabled || btn.classList.contains('disabled-audio')) return;
     const folder = currentCategory === 'MAMMALS' ? 'mammals' : 'birds';
     const url = `audio/${folder}/${birdId}.mp3`;
-    if (currentAudio.src && currentAudio.src.endsWith(url)) {
-        if (!currentAudio.paused) { stopAudio(); return; }
+
+    // Повторное нажатие на ту же иконку — остановить и скрыть плеер
+    if (currentAudio.src && currentAudio.src.endsWith(url) && !currentAudio.paused) {
+        stopAudio();
+        return;
     }
+
     stopAudio();
+    activeAudioButton = btn;
     currentAudio = new Audio(url);
     currentAudio.preload = 'auto';
     btn.classList.add('squeezing');
-    currentAudio.play().catch(() => {
+    showAudioPlayer(birdId, btn);
+    playerDismissLock = true;
+
+    currentAudio.addEventListener('timeupdate', syncAudioPlayer);
+    currentAudio.addEventListener('loadedmetadata', syncAudioPlayer);
+
+    currentAudio.play().then(() => {
+        syncAudioPlayer();
+        setTimeout(() => { playerDismissLock = false; }, 0);
+    }).catch(() => {
+        playerDismissLock = false;
         btn.classList.remove('squeezing');
-        showToast("Голос не загружен");
+        activeAudioButton = null;
+        hideAudioPlayer();
+        showToast('Голос не загружен');
     });
-    currentAudio.onended = () => btn.classList.remove('squeezing');
+
+    currentAudio.onended = () => {
+        if (activeAudioButton) activeAudioButton.classList.remove('squeezing');
+        activeAudioButton = null;
+        hideAudioPlayer();
+    };
 }
 
-// === TOAST ===
+/* Тап в любом месте закрывает только панель — звук продолжает играть */
+document.addEventListener('click', (event) => {
+    const player = getAudioPlayer();
+    if (!player?.classList.contains('is-visible') || playerDismissLock) return;
+    if (event.target.closest('.animal-btn')) return;
+    hideAudioPlayer();
+}, true);
+
+document.addEventListener('touchend', (event) => {
+    const player = getAudioPlayer();
+    if (!player?.classList.contains('is-visible') || playerDismissLock) return;
+    if (event.target.closest('.animal-btn')) return;
+    hideAudioPlayer();
+}, { capture: true, passive: true });
+
+/* ===== TOAST ===== */
 function showToast(msg) {
     let toast = document.getElementById('toast');
     if (!toast) {
@@ -576,7 +679,7 @@ function showToast(msg) {
     toastTimeout = setTimeout(() => toast.classList.remove('show'), 2500);
 }
 
-// === ЧАСТИЦЫ ===
+/* ===== ЧАСТИЦЫ ===== */
 function launchParticles() {
     const groupKey = PARTICLE_GROUP_BY_CATEGORY[currentCategory] || 'BIRDS';
     const pool = DECORATIONS[groupKey] || DECORATIONS['BIRDS'];
@@ -599,7 +702,7 @@ function launchParticles() {
     }
 }
 
-// === ИНИЦИАЛИЗАЦИЯ ===
+/* ===== ИНИЦИАЛИЗАЦИЯ ===== */
 document.addEventListener('DOMContentLoaded', () => {
     restoreLastScreen();
     updateMenuStats();
@@ -610,8 +713,7 @@ document.addEventListener('click', (e) => {
     if (popup && popup.style.display === 'flex' && e.target === popup) closeKkInfo();
 });
 
-// === Остановка звука при свайпе между карточками ===
-function initCardScrollAudioStop() {
+/* ===== Остановка звука при свайпе между карточками ===== */
 function initCardScrollAudioStop() {
     const container = document.getElementById('full-card-container');
     if (!container) return;
