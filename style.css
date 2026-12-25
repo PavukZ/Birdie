@@ -214,36 +214,119 @@ h2 { font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 22px; marg
 .photo-credit a:hover, .photo-credit a:active {
     color: var(--section-accent); border-bottom-color: var(--section-accent); }
 
-/* ===== Красная книга ===== */
-.kk-container { position: absolute; bottom: 40px; right: 12px; z-index: 10;
-    display: flex; align-items: flex-end; gap: 1px; cursor: pointer; }
-.kk-shield { position: relative; width: 38px; height: 46px;
-    clip-path: polygon(50% 0%, 100% 14%, 100% 68%, 50% 100%, 0% 68%, 0% 14%);
-    display: flex; justify-content: center; align-items: center;
-    color: #fff; font-size: 17px; font-weight: 900; font-family: 'Manrope', sans-serif;
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9), 0 0 6px rgba(0, 0, 0, 0.6);
-    box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.35),
-                inset 0 -3px 6px rgba(0, 0, 0, 0.5),
-                0 4px 12px rgba(0, 0, 0, 0.7); border: none; }
-.kk-shield::before { content: ""; position: absolute; top: 3px; right: 3px; bottom: 3px; left: 3px;
-    clip-path: polygon(50% 0%, 100% 14%, 100% 68%, 50% 100%, 0% 68%, 0% 14%);
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, transparent 35%, rgba(0, 0, 0, 0.25) 100%);
-    pointer-events: none; }
-.kk-shield::after { content: ""; position: absolute; top: 8px; left: 50%; transform: translateX(-50%);
-    width: 3px; height: 3px; border-radius: 50%;
-    background: rgba(255, 255, 255, 0.7); box-shadow: 0 0 4px rgba(255, 255, 255, 0.8); }
-.kk-0 { background: linear-gradient(160deg, #2a2a2a 0%, #4a4a4a 45%, #0a0a0a 100%); }
-.kk-1 { background: linear-gradient(160deg, #ff4757 0%, #c0392b 50%, #7f1d1d 100%); }
-.kk-2 { background: linear-gradient(160deg, #ff7043 0%, #e65100 50%, #bf360c 100%); }
-.kk-3 { background: linear-gradient(160deg, #ffd54f 0%, #f57f17 50%, #e65100 100%); }
-.kk-4 { background: linear-gradient(160deg, #66bb6a 0%, #2e7d32 50%, #1b5e20 100%); }
-.kk-5 { background: linear-gradient(160deg, #4fc3f7 0%, #0277bd 50%, #01579b 100%); }
+/* ===== Красная книга: премиальный индикатор ===== */
+.kk-container {
+    position: absolute;
+    bottom: 40px;
+    right: 12px;
+    z-index: 10;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    font: inherit;
+    line-height: 1;
+    outline: none;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    color: inherit;
+    box-shadow: none;
+    transition: transform var(--dur-fast) var(--ease-out);
+}
+.kk-container:active { transform: scale(0.94); }
+.kk-container:focus-visible {
+    outline: 2px solid var(--emerald);
+    outline-offset: 4px;
+    border-radius: 10px;
+}
 
-.trend-icon { width: 0; height: 0;
-    border-left: 7px solid transparent; border-right: 7px solid transparent;
-    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.7)); margin-bottom: 4px; }
-.trend-up { border-bottom: 12px solid var(--correct); }
-.trend-down { border-top: 12px solid var(--wrong); }
+.kk-shield {
+    --kk-color: #94a3b8;
+    --kk-glow: rgba(148, 163, 184, 0.45);
+    position: relative;
+    width: 40px;
+    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    color: #f8fafc;
+    font-family: 'Manrope', sans-serif;
+    transition: filter var(--dur-base) var(--ease-out);
+}
+.kk-container:hover .kk-shield,
+.kk-container:focus-visible .kk-shield {
+    filter: drop-shadow(0 0 10px var(--kk-glow));
+}
+
+.kk-shield-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    overflow: visible;
+    pointer-events: none;
+}
+.kk-shield-outer {
+    fill: rgba(13, 21, 29, 0.78);
+    stroke: var(--kk-color);
+    stroke-width: 2.2;
+    stroke-linejoin: round;
+    filter: drop-shadow(0 0 6px var(--kk-glow));
+}
+.kk-shield-inner {
+    fill: rgba(255, 255, 255, 0.04);
+    stroke: rgba(255, 255, 255, 0.14);
+    stroke-width: 0.8;
+    stroke-linejoin: round;
+    pointer-events: none;
+}
+.kk-shield-num {
+    position: relative;
+    z-index: 2;
+    font-size: 22px;
+    font-weight: 850;
+    line-height: 1;
+    color: #ffffff;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+    margin-top: -1px;
+}
+
+/* Категории Красной книги 0–5 */
+.kk-0 { --kk-color: #94a3b8; --kk-glow: rgba(148, 163, 184, 0.45); }
+.kk-1 { --kk-color: #ef4444; --kk-glow: rgba(239, 68, 68, 0.50); }
+.kk-2 { --kk-color: #ff7043; --kk-glow: rgba(255, 112, 67, 0.50); }
+.kk-3 { --kk-color: #f59e0b; --kk-glow: rgba(245, 158, 11, 0.50); }
+.kk-4 { --kk-color: #a3e635; --kk-glow: rgba(163, 230, 53, 0.48); }
+.kk-5 { --kk-color: #10b981; --kk-glow: rgba(16, 185, 129, 0.50); }
+.kk-6, .kk-7 { --kk-color: #94a3b8; --kk-glow: rgba(148, 163, 184, 0.45); }
+
+/* Динамика популяции — отдельный элемент справа, не зависит от категории */
+.trend-indicator {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 10px;
+    height: 9px;
+    flex: 0 0 auto;
+    filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.65));
+}
+.trend-indicator svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    overflow: visible;
+}
+.trend-indicator.trend-up path { fill: #34d399; }
+.trend-indicator.trend-down path { fill: #f87171; }
+.trend-indicator.trend-stable rect { fill: #94a3b8; }
 
 /* ===== Контент анкеты ===== */
 .full-card-content { padding: 22px 20px 20px; height: 45%; flex: 0 0 45%;
@@ -409,12 +492,91 @@ h2 { font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 22px; marg
     30% { opacity: 1; }
     100% { opacity: 0; transform: scale(1.2) translate(var(--tx), var(--ty)) rotate(var(--rot)); } }
 
-/* ===== Модалка КК ===== */
-.kk-info-title { font-family: 'Manrope', sans-serif; font-weight: 800; font-size: 22px;
-    margin: 0 0 10px; color: var(--text); }
-.kk-info-text { font-size: 15px; line-height: 1.5; color: var(--text-dim);
-    margin-bottom: 20px; text-align: left; }
-.kk-info-text b { color: var(--text); }
+/* ===== Всплывающее окно Красной книги ===== */
+#kk-info-popup {
+    background: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding: 0;
+}
+#kk-info-popup .overlay-content {
+    position: fixed;
+    width: min(290px, calc(100vw - 24px));
+    max-width: 290px;
+    padding: 16px 18px 15px;
+    border-radius: 20px;
+    text-align: left;
+    background: linear-gradient(145deg, rgba(18, 32, 40, 0.92), rgba(10, 18, 25, 0.96));
+    border: 1px solid color-mix(in srgb, var(--kk-popup-color, var(--emerald)) 48%, rgba(255, 255, 255, 0.14));
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55),
+                0 0 28px color-mix(in srgb, var(--kk-popup-color, var(--emerald)) 22%, transparent),
+                inset 0 1px 0 rgba(255, 255, 255, 0.10);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    animation: kkPopIn 180ms var(--ease-out);
+}
+@keyframes kkPopIn {
+    from { opacity: 0; transform: translateY(6px) scale(0.97); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+.kk-popup-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+.kk-popup-badge {
+    width: 30px;
+    height: 34px;
+    flex: 0 0 30px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 850;
+    font-size: 16px;
+    color: #fff;
+    background: rgba(15, 23, 32, 0.8);
+    border: 1px solid var(--kk-popup-color, var(--emerald));
+    box-shadow: 0 0 12px color-mix(in srgb, var(--kk-popup-color, var(--emerald)) 35%, transparent);
+}
+.kk-info-title {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 800;
+    font-size: 15px;
+    line-height: 1.25;
+    margin: 0;
+    color: var(--text);
+    letter-spacing: -0.01em;
+}
+.kk-info-text {
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--text-dim);
+    margin: 0 0 12px;
+    text-align: left;
+}
+.kk-popup-trend {
+    padding-top: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.10);
+    font-size: 12.5px;
+    line-height: 1.4;
+}
+.kk-popup-trend-title {
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 3px;
+}
+.kk-popup-trend[data-trend="up"] .kk-popup-trend-title { color: #34d399; }
+.kk-popup-trend[data-trend="down"] .kk-popup-trend-title { color: #f87171; }
+.kk-popup-trend[data-trend="stable"] .kk-popup-trend-title { color: #cbd5e1; }
+.kk-popup-trend[data-trend="unknown"] .kk-popup-trend-title { color: #94a3b8; }
+.kk-popup-trend-desc {
+    color: var(--text-dim);
+    font-size: 12px;
+}
 
 /* ===== Toast ===== */
 #toast { position: fixed; bottom: 30px; left: 50%;
@@ -448,7 +610,10 @@ h2 { font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 22px; marg
     .full-card-content { padding: 16px 14px 14px; }
     .carousel-dots { top: 6px; padding: 4px 8px; }
     .photo-credit { font-size: 10.5px; padding: 4px 8px 6px; }
-    .kk-container { bottom: 32px; right: 8px; }
+    .kk-container { bottom: 32px; right: 8px; gap: 3px; }
+    .kk-shield { width: 36px; height: 40px; }
+    .kk-shield-num { font-size: 19px; }
+    .trend-indicator { width: 9px; height: 8px; }
 }
 
 /* =========================================================
