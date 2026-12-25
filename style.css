@@ -353,23 +353,125 @@ h2 { font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 22px; marg
     .carousel-dots { top: 6px; padding: 4px 8px; }
     .photo-credit { font-size: 10.5px; padding: 2px 52px 4px 8px; }
 }
+/* =========================================================
+   ФИКС №2: SVG-иконка животного съезжает с центра кнопки
+   Решение: кнопка — block-контейнер, SVG — absolute + inset:0 + margin:auto.
+   Это классическое центрирование, не зависящее от flex/padding/line-height.
+   ========================================================= */
+
+.full-card .animal-btn,
 .animal-btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    /* сброс дефолтов <button> */
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    -webkit-tap-highlight-color: transparent;
     padding: 0;
-}
-.animal-btn--pig {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0;
-    border-radius: 50%;
-    overflow: hidden;
-}
-.pig-svg {
-    width: 62%;
-    height: 62%;
-    display: block;
+    margin: 0;
+    border: 0;
+    font: inherit;
+    color: inherit;
+    line-height: 0;
+    text-decoration: none;
+    outline: none;
+
+    /* геометрия */
+    position: relative;
+    display: block;            /* НЕ flex — центрируем absolute-детей */
     flex: 0 0 auto;
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    overflow: visible;
+    cursor: pointer;
+    background: none;
+    box-shadow: none;
+    z-index: 1;
+    transition: transform var(--dur-fast) var(--ease-out);
+    -webkit-user-select: none;
+    user-select: none;
+}
+.animal-btn:active { transform: scale(0.92); }
+
+/* Главный SVG (курица / свинка) — строго по центру */
+.animal-btn > svg,
+.animal-btn > .chicken-svg,
+.animal-btn > .pig-svg {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    display: block;
+    max-width: none;
+    max-height: none;
+    pointer-events: none;
+    transform-origin: 50% 50%;
+    z-index: 2;
+}
+.animal-btn > .chicken-svg {
+    width: 52px;
+    height: 62px;
+    filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.40));
+    animation: chickenIdle 2.8s ease-in-out infinite;
+}
+.animal-btn > .pig-svg {
+    width: 56px;
+    height: 56px;
+    filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.35));
+    animation: pigIdle 2.8s ease-in-out infinite;
+}
+
+/* Ручка — в правом нижнем углу, вне центрирования */
+.animal-btn > .squeezing-hand {
+    position: absolute;
+    inset: auto -6px -2px auto;   /* top:auto right:-6px bottom:-2px left:auto */
+    margin: 0;
+    width: 38px;
+    height: 38px;
+    opacity: 0;
+    transform: translateX(12px) rotate(25deg);
+    pointer-events: none;
+    transition: opacity var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-spring);
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
+    z-index: 3;
+}
+.animal-btn.squeezing > .squeezing-hand {
+    opacity: 1;
+    transform: translateX(-4px) rotate(0deg);
+}
+
+/* Фон/бордер модификаторов — с повышенной специфичностью */
+.full-card .animal-btn--chicken {
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.25) 0%, rgba(245, 158, 11, 0.08) 100%);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    box-shadow: 0 8px 24px rgba(245, 158, 11, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+}
+.full-card .animal-btn--pig {
+    background: linear-gradient(135deg, rgba(255, 182, 193, 0.28) 0%, rgba(255, 105, 180, 0.14) 100%);
+    border: 1px solid rgba(255, 182, 193, 0.45);
+    box-shadow: 0 8px 24px var(--pig-shadow, rgba(255, 105, 180, 0.35)), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+/* Ореол-пульсация — за SVG */
+.animal-btn::before {
+    content: "";
+    position: absolute;
+    inset: -5px;
+    border-radius: 50%;
+    z-index: 0;
+    animation: animalPulse 2.2s ease-in-out infinite;
+    pointer-events: none;
+}
+.animal-btn--chicken::before {
+    background: radial-gradient(circle, rgba(245, 158, 11, 0.35) 0%, transparent 70%);
+}
+.animal-btn--pig::before {
+    background: radial-gradient(circle, var(--pig-glow, rgba(255, 182, 193, 0.30)) 0%, transparent 70%);
+}
+
+/* Адаптив 380px */
+@media (max-width: 380px) {
+    .animal-btn { width: 66px; height: 66px; }
+    .animal-btn > .chicken-svg { width: 44px; height: 54px; }
+    .animal-btn > .pig-svg { width: 50px; height: 50px; }
+    .animal-btn > .squeezing-hand { width: 30px; height: 30px; }
 }
