@@ -89,34 +89,18 @@ const CHICKEN_SVG = `
 </svg>`;
 
 const PIG_SVG = `
-<svg class="pig-svg" viewBox="0 0 100 130" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-        <radialGradient id="pigBody" cx="40%" cy="35%" r="70%">
-            <stop offset="0%" stop-color="#ffd1dc"/>
-            <stop offset="50%" stop-color="#ff9fb5"/>
-            <stop offset="100%" stop-color="#ff6f91"/>
-        </radialGradient>
-        <radialGradient id="pigHead" cx="45%" cy="40%" r="65%">
-            <stop offset="0%" stop-color="#ffe0e8"/>
-            <stop offset="100%" stop-color="#ff9fb5"/>
-        </radialGradient>
-    </defs>
-    <path d="M35 112 L33 126 L28 128 M33 126 L35 129 M33 126 L39 128" stroke="#c2185b" stroke-width="3" fill="none" stroke-linecap="round"/>
-    <path d="M65 112 L67 126 L62 128 M67 126 L65 129 M67 126 L72 128" stroke="#c2185b" stroke-width="3" fill="none" stroke-linecap="round"/>
-    <ellipse cx="50" cy="85" rx="30" ry="28" fill="url(#pigBody)"/>
-    <ellipse cx="50" cy="68" rx="12" ry="9" fill="url(#pigHead)" stroke="#e91e63" stroke-width="1"/>
-    <circle cx="46" cy="68" r="2" fill="#c2185b"/>
-    <circle cx="54" cy="68" r="2" fill="#c2185b"/>
-    <ellipse cx="50" cy="34" rx="22" ry="20" fill="url(#pigHead)"/>
-    <path d="M30 22 Q26 8 38 14 Z" fill="#ff6f91" stroke="#e91e63" stroke-width="1"/>
-    <path d="M70 22 Q74 8 62 14 Z" fill="#ff6f91" stroke="#e91e63" stroke-width="1"/>
-    <circle cx="42" cy="30" r="3" fill="#fff"/>
-    <circle cx="58" cy="30" r="3" fill="#fff"/>
-    <circle cx="42" cy="31" r="1.5" fill="#1a1a1a"/>
-    <circle cx="58" cy="31" r="1.5" fill="#1a1a1a"/>
-    <path d="M46 40 Q50 44 54 40" stroke="#c2185b" stroke-width="1.5" fill="none" stroke-linecap="round"/>
-    <path d="M42 56 L50 60 L58 56 L56 62 L50 60 L44 62 Z" fill="#e91e63"/>
-    <circle cx="50" cy="59" r="1.8" fill="#ff6f91"/>
+<svg class="pig-svg" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <path d="M49 45 Q55 43 54 48 Q53 51 49 50" fill="none" stroke="#ff87b2" stroke-width="3" stroke-linecap="round"/>
+    <rect x="20" y="47" width="7" height="9" rx="3.5" fill="#ff9fc2"/>
+    <rect x="37" y="47" width="7" height="9" rx="3.5" fill="#ff9fc2"/>
+    <path d="M12 20 L8 4 L26 14 Z" fill="#ff87b2"/>
+    <path d="M52 20 L56 4 L38 14 Z" fill="#ff87b2"/>
+    <ellipse cx="32" cy="32" rx="22" ry="19" fill="#ffb3cd"/>
+    <ellipse cx="32" cy="37" rx="11" ry="8" fill="#ff87b2"/>
+    <ellipse cx="28" cy="37" rx="1.8" ry="2.4" fill="#6b2540"/>
+    <ellipse cx="36" cy="37" rx="1.8" ry="2.4" fill="#6b2540"/>
+    <circle cx="23" cy="26" r="2.5" fill="#3d1526"/>
+    <circle cx="41" cy="26" r="2.5" fill="#3d1526"/>
 </svg>`;
 
 const HAND_SVG = `
@@ -571,3 +555,34 @@ document.addEventListener('click', (e) => {
     const popup = document.getElementById('kk-info-popup');
     if (popup && popup.style.display === 'flex' && e.target === popup) closeKkInfo();
 });
+
+// === Остановка звука при свайпе между карточками ===
+function initCardScrollAudioStop() {
+    const container = document.getElementById('full-card-container');
+    if (!container) return;
+    let scrollTimer = null;
+    container.addEventListener('scroll', () => {
+        clearTimeout(scrollTimer);
+        scrollTimer = setTimeout(() => {
+            const cards = container.querySelectorAll('.full-card');
+            if (!cards.length) return;
+            const containerRect = container.getBoundingClientRect();
+            const containerCenter = containerRect.left + containerRect.width / 2;
+            let closestIndex = 0;
+            let minDist = Infinity;
+            cards.forEach((card, idx) => {
+                const rect = card.getBoundingClientRect();
+                const cardCenter = rect.left + rect.width / 2;
+                const dist = Math.abs(cardCenter - containerCenter);
+                if (dist < minDist) { minDist = dist; closestIndex = idx; }
+            });
+            if (closestIndex !== currentCardIndex) {
+                currentCardIndex = closestIndex;
+                localStorage.setItem('natureAppCardIndex', currentCardIndex);
+                stopAudio();
+            }
+        }, 120);
+    }, { passive: true });
+}
+
+initCardScrollAudioStop();
