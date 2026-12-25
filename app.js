@@ -401,6 +401,11 @@ function openFullCard(index, save = true) {
     const container = document.getElementById('full-card-container'); container.innerHTML = '';
     const items = CATEGORIES[currentCategory].items;
     const audioFolder = currentCategory === 'MAMMALS' ? 'mammals' : 'birds';
+    const hasAudioCategory = currentCategory === 'BIRDS' || currentCategory === 'MAMMALS';
+
+    if (CATEGORIES[currentCategory]) {
+        document.body.dataset.section = currentCategory.toLowerCase();
+    }
 
     items.forEach((bird, i) => {
         let note = adminNotes[bird.id] || "";
@@ -445,24 +450,30 @@ function openFullCard(index, save = true) {
                 ${kkHtml}
             </div>
             <div class="full-card-content">
-                <div class="card-name">${bird.ru}</div>
-                <div class="card-latin">${bird.latin}</div>
+                <div class="card-head">
+                    ${hasAudioCategory ? `
+                    <div class="audio-control">
+                        <button class="animal-btn animal-btn--${currentCategory === 'MAMMALS' ? 'pig' : 'chicken'} btn-interactive" data-id="${bird.id}" onclick="playAudio('${bird.id}', this)" title="Голос животного" aria-label="Прослушать голос">
+                            ${currentCategory === 'MAMMALS' ? PIG_SVG : CHICKEN_SVG}
+                            ${HAND_SVG}
+                        </button>
+                        <span class="audio-control-label">Прослушать голос</span>
+                    </div>` : ''}
+                    <div class="card-titles">
+                        <div class="card-name">${bird.ru}</div>
+                        <div class="card-latin">${bird.latin}</div>
+                    </div>
+                </div>
                 <div class="admin-notes"><i>Семейство · ${bird.family}</i><br>${note ? note : ''}</div>
                 <div class="action-btns">
                     <a href="${mailtoLink}" class="round-btn mail btn-interactive" title="Сообщить об ошибке">✉️</a>
-                    <button class="animal-btn animal-btn--${currentCategory === 'MAMMALS' ? 'pig' : 'chicken'} btn-interactive" data-id="${bird.id}" onclick="playAudio('${bird.id}', this)" title="Голос животного">
-                        ${currentCategory === 'MAMMALS' ? PIG_SVG : CHICKEN_SVG}
-                        ${HAND_SVG}
-                    </button>
                 </div>
             </div>
         `;
         container.appendChild(card);
 
-        // === ПАТЧ 5: гейт аудио по категории ===
-        const hasAudioCategory = currentCategory === 'BIRDS' || currentCategory === 'MAMMALS';
-        const audioUrl = hasAudioCategory ? `audio/${audioFolder}/${bird.id}.mp3` : null;
-        if (audioUrl) {
+        if (hasAudioCategory) {
+            const audioUrl = `audio/${audioFolder}/${bird.id}.mp3`;
             fetch(audioUrl, { method: 'HEAD' })
                 .then(res => {
                     if (!res.ok) {
@@ -475,18 +486,17 @@ function openFullCard(index, save = true) {
                     }
                 })
                 .catch(() => {});
-        } else {
-            const btn = container.querySelector(`.animal-btn[data-id="${bird.id}"]`);
-            if (btn) {
-                btn.classList.add('disabled-audio');
-                btn.disabled = true;
-                btn.title = "Голос не загружен";
-            }
         }
     });
 
-    setTimeout(() => { const cards = container.querySelectorAll('.full-card'); if(cards[index]) cards[index].scrollIntoView({ behavior: 'instant', inline: 'start' }); }, 50);
-    currentCardIndex = index; localStorage.setItem('natureAppCardIndex', currentCardIndex); showScreen('screen-card', save);
+    setTimeout(() => {
+        const cards = container.querySelectorAll('.full-card');
+        if (cards[index]) cards[index].scrollIntoView({ behavior: 'instant', inline: 'start' });
+    }, 50);
+
+    currentCardIndex = index;
+    localStorage.setItem('natureAppCardIndex', currentCardIndex);
+    showScreen('screen-card', save);
 }
 
 function updateDots(carousel) {
@@ -524,12 +534,16 @@ function closeKkInfo() {
 // === АУДИО ===
 function stopAudio() {
     if (currentAudio) {
+        currentAudio.onended = null;
+        currentAudio.removeEventListener('timeupdate', syncAudioPlayer);
+        currentAudio.removeEventListener('loadedmetadata', syncAudioPlayer);
         currentAudio.pause();
-        currentAudio.currentTime = 0;
+        try { currentAudio.currentTime = 0; } catch (_) {}
     }
-    document.querySelectorAll('.animal-btn.squeezing').forEach(b => b.classList.remove('squeezing'));
+    if (activeAudioButton) activeAudioButton.classList.remove('squeezing');
+    activeAudioButton = null;
+    hideAudioPlayer();
 }
-
 function playAudio(birdId, btn) {
     if (!btn || btn.disabled || btn.classList.contains('disabled-audio')) return;
     const folder = currentCategory === 'MAMMALS' ? 'mammals' : 'birds';
@@ -598,28 +612,39 @@ document.addEventListener('click', (e) => {
 
 // === Остановка звука при свайпе между карточками ===
 function initCardScrollAudioStop() {
+function initCardScrollAudioStop() {
     const container = document.getElementById('full-card-container');
     if (!container) return;
+
     let scrollTimer = null;
     container.addEventListener('scroll', () => {
         clearTimeout(scrollTimer);
         scrollTimer = setTimeout(() => {
             const cards = container.querySelectorAll('.full-card');
             if (!cards.length) return;
+
             const containerRect = container.getBoundingClientRect();
             const containerCenter = containerRect.left + containerRect.width / 2;
             let closestIndex = 0;
             let minDist = Infinity;
+
             cards.forEach((card, idx) => {
                 const rect = card.getBoundingClientRect();
                 const cardCenter = rect.left + rect.width / 2;
                 const dist = Math.abs(cardCenter - containerCenter);
                 if (dist < minDist) { minDist = dist; closestIndex = idx; }
             });
+
             if (closestIndex !== currentCardIndex) {
                 currentCardIndex = closestIndex;
                 localStorage.setItem('natureAppCardIndex', currentCardIndex);
-                stopAudio();
+
+                const player = getAudioPlayer();
+                const newBirdId = cards[closestIndex].querySelector('.animal-btn')?.dataset.id;
+                const sameTrackAlreadyPlaying =
+                    player?.dataset.trackId === newBirdId && !currentAudio.paused;
+
+                if (!sameTrackAlreadyPlaying) stopAudio();
             }
         }, 120);
     }, { passive: true });
