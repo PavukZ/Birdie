@@ -14,7 +14,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800;850&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="style.css?v=13">
+    <link rel="stylesheet" href="style.css?v=14">
 </head>
 <body>
     <div id="app">
@@ -87,8 +87,12 @@
 
         <div class="overlay" id="kk-info-popup">
             <div class="overlay-content">
-                <div class="kk-info-title" id="kk-popup-title">Красная книга</div>
+                <div class="kk-popup-header">
+                    <span class="kk-popup-badge" id="kk-popup-badge"></span>
+                    <div class="kk-info-title" id="kk-popup-title">Красная книга</div>
+                </div>
                 <div class="kk-info-text" id="kk-popup-text"></div>
+                <div class="kk-popup-trend" id="kk-popup-trend"></div>
             </div>
         </div>
 
@@ -111,6 +115,6 @@
     <script src="birds.js?v=19"></script>
     <script src="mammals.js?v=1"></script>
     <script src="authors.js?v=1"></script>
-    <script src="app.js?v=13"></script>
+    <script src="app.js?v=14"></script>
 </body>
 </html>
