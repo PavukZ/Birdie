@@ -205,6 +205,13 @@ function renderCreditHtml(authorId) {
 
 function showScreen(id, saveToStorage = true) {
     stopAudio();
+
+    if (id === 'screen-main') {
+        document.body.removeAttribute('data-section');
+    } else if (CATEGORIES[currentCategory]) {
+        document.body.dataset.section = currentCategory.toLowerCase();
+    }
+
     document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
     document.getElementById(id).classList.add('active');
     if (saveToStorage) localStorage.setItem('natureAppCurrentScreen', id);
